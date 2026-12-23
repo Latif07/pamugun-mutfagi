@@ -32,39 +32,6 @@ const face = (x, y, s = 1) => `<g class="eyes">${eye(x - 10 * s, y, 4.2 * s)}${e
 const bowl = (food, side) => floor(91, 36) + shape('M8 48h84q-3 42-42 42T8 48z', g(side)) + oval(50, 48, 42, 13, g('white')) + oval(50, 49, 36, 9, g(food)) + shine(22, 66, 4, 11, 30);
 const steam = `<g class="puff">${line('M36 30q-9-8 0-16M52 26q-9-9 0-19M68 30q-9-8 0-16', '#fff', 6)}</g>`;
 
-// Elif, about nine: side ponytail, tulip apron and a wooden spoon.
-const elif = (() => {
-  const skin = '#fbcba4';
-  const limb = (d, w = 5) => line(d, INK, w + 3.6) + line(d, skin, w);
-  const hand = (x, y) => dot(x, y, 3.8, g('skin'));
-  const eyes = `<g class="eyes">${eye(43.5, 34, 2.9)}${eye(56.5, 34, 2.9)}</g>`;
-  return floor(96, 25) +
-    // ponytail behind the head
-    shape('M65 23q21-3 20 17q0 11 8 17q-17 3-21-12q-2-9-10-12z', g('hair')) +
-    // legs and shoes
-    limb('M43 76v15', 5.5) + limb('M57 76v15', 5.5) +
-    shape('M36 96q-1-7 7-7h4v7zM64 96q1-7-7-7h-4v7z', g('red')) +
-    // raised spoon and arms
-    line('M21 56L14 31', INK, 6) + line('M21 56L14 31', '#d08c48', 2.8) + oval(12.5, 26, 5.5, 8, g('wood'), -16) +
-    limb('M39 56Q27 66 21 53') + limb('M61 56q11 7 12 21') + hand(21, 53) + hand(73, 78) +
-    // dress, sleeves, apron
-    shape('M41 49h18q6 2 7 8l-5 3 6 21q-17 6-34 0l6-21-5-3q1-6 7-8z', g('teal')) +
-    shape('M44 51v10h-5l-4 20q15 5 30 0l-4-20h-5V51', g('cream')) + line('M39 62q11 3 22 0', '#e5323d', 2.6) +
-    shape('M45.5 68l2.5 2 2-3 2 3 2.5-2q1 8-4.5 8t-4.5-8z', g('red')) + line('M50 76v3', '#2f7a36', 2) +
-    // head
-    `<g transform="translate(50 52.2) scale(1.05) translate(-50 -50)">` +
-    dot(32.5, 35, 3.6, g('skin')) + dot(67.5, 35, 3.6, g('skin')) +
-    shape('M33 29q0-13 17-13t17 13q1 21-17 21t-17-21z', g('skin')) +
-    shape('M32 36q-4-22 18-22t18 22q-4-4-5-12q-13 1-20-5q-3 8-11 17z', g('hair')) +
-    dot(68, 24, 3.6, g('pink')) +
-    // chef hat
-    shape('M37 17q-11-2-7-10q5-6 12-2q7-7 16 0q8-4 12 2q4 8-7 10q-13-3-26 0z', g('white')) + line('M43 10v5M50 8v6M57 10v5', '#c9d5e6', 1.5) +
-    // face
-    eyes + line('M40 29.5q3-2 6.5-.5M53.5 29q3.5-1.5 6.5.5', '#6d3418', 1.5) + line('M49 39q1 1 2 0', '#c9795a', 1.4) +
-    shape('M44.5 42q5.5 2 11 0q-1 5-5.5 5t-5.5-5z', '#b3303a') +
-    bare(oval(39, 40.5, 3.2, 2, '#ff6f7d') + oval(61, 40.5, 3.2, 2, '#ff6f7d')).replace(/\/>/g, ' opacity=".5"/>') + '</g>';
-})();
-
 // Pamuk the cat.
 const cat = floor(94, 34) +
   `<g class="tail">${line('M70 84q24 4 20-26', INK, 13)}${line('M70 84q24 4 20-26', '#f9a14a', 9)}</g>` +
@@ -81,7 +48,7 @@ const scarf = tone => shape('M14 82q-7-72 36-72t36 72q-13 8-36 8t-36-8z', g(tone
 const fringe = tone => shape('M24 40q7-23 26-23t26 23q-25-12-52 0z', g(tone));
 
 const ART = {
-  elif, cat,
+  elif: '', cat,
   auntie: person('skin', 'purple', scarf('pink'), fringe('purple') + dot(68, 22, 5, g('yellow'))),
   grandpa: person('tan', 'blue', '', shape('M25 36q2-24 25-24t25 24q-25-9-50 0z', g('white')) + line('M31 40h12M57 40h12', '#fff', 3) +
     shape('M28 60q10-7 22 2q12-9 22-2q-3 24-22 24t-22-24z', g('white'))),
@@ -173,6 +140,10 @@ const ART = {
   semolina: floor(92, 36) + shape('M24 26q26-10 52 0q14 34 12 62q-38 9-76 0q-2-28 12-62z', g('yellow')) + shape('M24 26q26 15 52 0l-7-15q-19 9-38 0z', g('orange')) + shape('M24 48h52v26H24z', g('white')) + word('KUSKUS', 66, 11),
   bread: floor(88, 40) + shape('M10 60q0-34 40-34t40 34q0 22-40 22T10 60z', g('bread')) + line('M32 36l10 18M50 31l10 20M68 36l6 14', '#c9741f', 4) + shine(26, 48, 6, 10),
   globe: floor() + dot(50, 52, 38, g('blue')) + shape('M24 34q14-16 30-10q6 10-8 14q2 14-10 14q-4-14-12-18zM58 52q16-6 24 4q-4 20-20 26q-10-8 0-16q-12-4-4-14z', g('green')) + face(50, 54),
+  fish: oval(46, 54, 34, 21, g('blue')) + shape('M76 54l20-18v36z', g('blue')) + shape('M38 35q12-16 22 2z', g('teal')) + eye(28, 49, 4.5) + line('M16 60q8 5 14 0', INK, 2) + line('M50 44q6 10 0 20M62 45q5 9 0 18', '#2f6fd0', 2),
+  chicken: floor(90, 36) + oval(42, 46, 30, 26, g('bread'), -30) + line('M60 62l20 18', INK, 15) + line('M60 62l20 18', '#fffdf2', 9) + dot(84, 78, 7, g('white')) + dot(77, 85, 7, g('white')) + shine(30, 34, 6, 11, 30),
+  chocolate: floor(92, 30) + shape('M24 14h52v72H24z', g('brown')) + line('M50 14v72M24 38h52M24 62h52', '#4d2212', 3) + shape('M20 62h60v28H20z', g('red')),
+  replay: dot(50, 52, 38, g('gold')) + line('M68 36a22 22 0 1 0 4 22', INK, 9) + shape('M76 22v24H52z', INK),
 };
 
 function art(key, size = '1em') {

@@ -25,6 +25,9 @@ function market() {
 function marketDone() {
   if (!run) return;
   const stars = run.mistakes === 0 ? 3 : run.mistakes < 3 ? 2 : 1;
+  snackBreak(stars);
+}
+function marketReward(stars) {
   save.stars += stars; store(); run = null;
   screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">Alışveriş tamam. Hayırlı işler!</div>
     <button class="big" id="again">Yine pazara</button><button class="big" id="hub">Ana sayfa</button>`, 'party');
