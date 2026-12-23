@@ -2,7 +2,6 @@
 // Coins exist only inside the game.
 const coins = () => save.coins || 0;
 const earn = n => { save.coins = coins() + n; store(); };
-const HOUSES = [['auntie', 'Ayşe Teyze'], ['grandpa', 'Mehmet Dede'], ['family', 'Yeni komşular']];
 const PRICES = [['icecream', 5], ['toast', 5], ['baklava', 8], ['pide', 8], ['kofte', 10], ['manti', 10]];
 const dishById = id => DISHES.find(d => d.id === id);
 const purse = () => `<div class="bubble purse">${art('coin')} <b>${coins()}</b></div>`;
@@ -16,7 +15,7 @@ function delivery() {
 }
 function takeOrder() {
   run = null;
-  const [face, name] = shuffle(HOUSES)[0], [dish, ...others] = shuffle(DISHES).slice(0, 3);
+  const [face, name] = shuffle(NEIGHBOURS)[0], [dish, ...others] = shuffle(DISHES).slice(0, 3);
   screen(`<div class="friends"><span class="buyer">${art(face, '100%')}</span></div>
     <div class="bubble">${name} bunu istiyor:</div><div class="wish">${art(dish.icon)}</div>
     <div class="choices">${shuffle([dish, ...others]).map(d => `<button class="card" id="t-${d.id}"><b>${art(d.icon)}</b>${d.name}</button>`).join('')}</div>`, 'bazaar');

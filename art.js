@@ -52,7 +52,9 @@ const ART = {
   auntie: person('skin', 'purple', scarf('pink'), fringe('purple') + dot(68, 22, 5, g('yellow'))),
   grandpa: person('tan', 'blue', '', shape('M25 36q2-24 25-24t25 24q-25-9-50 0z', g('white')) + line('M31 40h12M57 40h12', '#fff', 3) +
     shape('M28 60q10-7 22 2q12-9 22-2q-3 24-22 24t-22-24z', g('white'))),
-  family: `<g transform="translate(-9 14) scale(.72)">${person('tan', 'red', '', shape('M23 46q-2-32 27-32t27 32q-27-20-54 0z', g('hair')))}</g><g transform="translate(37 20) scale(.72)">${person('skin', 'teal', scarf('orange'), fringe('yellow'))}</g>`,
+  grandpa2: person('skin', 'green', '', shape('M24 36q2-24 26-24t26 24q-26-10-52 0z', g('brown')) + line('M27 28h46', '#f4ddb0', 4) +
+    `<g fill="none" stroke="#3b4a8c" stroke-width="2.4"><circle cx="40" cy="48" r="8.5"/><circle cx="60" cy="48" r="8.5"/><path d="M48.5 47q1.5-2 3 0"/></g>` + shape('M34 62q8-7 16 0q8-7 16 0q-8 7-16 1q-8 6-16-1z', g('steel'))),
+  abla: person('skin', 'orange', shape('M22 76q-12-62 28-62t28 62q-10 4-14-6l-28 0q-4 10-14 6z', g('hair')), shape('M24 42q6-24 26-24t26 24q-18-2-28-14q-8 12-24 14z', g('hair')) + dot(72, 30, 5, g('pink'))),
 
   soup: steam + bowl('orange', 'teal') + bare(line('M36 49q9 5 19 0', '#c9302c', 4) + dot(63, 47, 3, '#3f9a41') + dot(57, 52, 2.5, '#3f9a41')) + face(50, 67),
   pide: floor(84, 40) + oval(50, 58, 46, 29, g('bread')) + oval(50, 53, 34, 20, g('yellow')) + line('M32 42l34 23M48 35l30 19M23 52l27 18M68 40l-34 26', '#c9741f', 3) +

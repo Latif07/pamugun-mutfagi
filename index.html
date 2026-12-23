@@ -63,6 +63,7 @@ const inRamadan = () => { const now = new Date(); return now >= new Date(2027, 1
 const EXTRAS = ['strawberry','banana','sock','ball','corn','grape'];
 const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Süt mısır','grape':'Üzüm','date':'Hurma','olive':'Zeytin','meat':'Kıyma','rice':'Pirinç','carrot':'Havuç','chickpea':'Nohut','lemon':'Limon','garlic':'Sarımsak','yogurt':'Yoğurt','tahini':'Tahin','pasta':'Makarna','semolina':'Kuskus','bread':'Ekmek içi'};
 const label = (dish, icon) => icon === 'bread' && (dish.id === 'sandwich' || dish.id === 'toast') ? 'Ekmek' : dish.id === 'gullac' && icon === 'sheet' ? 'Güllaç yaprağı' : dish.id === 'plov' && icon === 'meat' ? 'Et' : NAMES[icon];
+const NEIGHBOURS = [['auntie','Reyhan Teyze'],['grandpa','Şaban Dede'],['grandpa2','Hüseyin Dede'],['abla','Zeynep Abla']];
 const STICKERS = ['moon','star','lantern','mosque','tulip','cat','gift','teapot'];
 const KEY = 'ramazanKitchen';
 const $ = id => document.getElementById(id);
@@ -239,7 +240,7 @@ function eat() {
 }
 function share() {
   if (!run) return;
-  const who = [['auntie','Ayşe Teyze'],['grandpa','Mehmet Dede'],['family','Yeni komşular']];
+  const who = NEIGHBOURS;
   screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${art(w[0])}</b>${w[1]}</button>`).join('')}</div>`, !run.ramadan ? 'home' : run.sahur ? 'sahur' : 'iftar');
   who.forEach((w, i) => on('w' + i, () => finish(w[1])));
 }
