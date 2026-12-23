@@ -223,3 +223,26 @@ main:has(.hub) h1{font-size:1.7rem;line-height:1.1}
 @media (orientation:landscape) and (max-height:900px){.hub{grid-template-columns:5rem 1fr 5rem}.menu{min-height:3.4rem}.menu b .art{width:2.1rem;height:2.1rem}.stagehome .friends>span,.stagehome .friends>span#eater{width:9rem}.stagehome .pet{width:5rem}.feast .art{max-width:3.2rem}.pairs{grid-template-columns:repeat(6,1fr)}}
 .mirror{margin-top:1.6rem}
 .card.decor b .art[class*="art-hat-"]{width:3.8rem;height:3.8rem}
+/* clearer text and room for hats */
+header{max-width:40rem;width:100%;margin:0 auto;position:relative;z-index:2}
+main{padding-top:1.6rem}
+main:has(.hub){padding-top:1.2rem}
+.hub{grid-template-columns:5rem 1fr 5rem}
+.menu{font-size:.92rem;min-height:4.4rem}
+.stagehome .friends{margin-top:2rem}
+.stagehome .stickers .art{width:1.8rem;height:1.8rem}
+.feast{max-width:28rem}
+.counter{width:min(100%,22rem);height:1.6rem;margin-top:-1rem;background:linear-gradient(#e8ac66,#a4622c);border:4px solid #6a3524;border-radius:.6rem;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;width:100%}
+.chip{min-height:46px;padding:.1rem .8rem;border-radius:99px;background:#fffbe9;border:3px solid #fff;box-shadow:0 4px 0 #c9782f88;font-weight:800;font-size:.95rem}
+.chip.used{background:#d9fff6;outline:4px solid #16a394}
+.mirror{margin-top:1.8rem}
+#note .progress{display:block;height:.9rem;margin-top:.3rem;background:#eee;border-radius:99px;overflow:hidden;min-width:12rem}
+#note .progress i{display:block;height:100%;background:linear-gradient(90deg,#ffd45c,#f08a2c)}
+.kid{cursor:pointer}
+.kid.giggle{animation:giggle .8s ease;transform-origin:50% 90%}
+@keyframes giggle{20%{transform:translateY(-12%) rotate(-7deg)}45%{transform:translateY(0) rotate(7deg)}70%{transform:translateY(-6%) rotate(-4deg)}}
+.pot.stirrable{touch-action:none;cursor:grab}
+@media (orientation:landscape) and (max-height:900px){main,main:has(.hub){padding-top:.8rem}.stagehome .friends{margin-top:1.2rem}.hub{grid-template-columns:6rem 1fr 6rem}.feast{max-width:22rem}}
+.meow{white-space:nowrap;font-size:1.05rem}
+@media (max-width:380px){#app{padding-left:.5rem;padding-right:.5rem}header{gap:.15rem;font-size:.95rem}.pill{min-width:44px;min-height:46px;padding:.2rem .4rem}.pill .art{width:1.3rem;height:1.3rem}.meow{font-size:.9rem;padding:.2rem .5rem}.meow .art{display:none}.cta .big{font-size:1rem;white-space:nowrap}.cta .art{width:1.6rem;height:1.6rem}}

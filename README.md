@@ -7,7 +7,8 @@
 - **Yerler:** Pazar, Bakkal, Piknik, Kamp, Tatlıcı, Bayram.
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
 - **Karakterler:** yemeğe Elif, Ali ya da Baba yardım eder; karıştırır, yer, el sallar.
-- **Dolabım:** başlık, elbise, toka ve önlük; yıldız ya da oyunda kazanılan elmasla açılır.
+- **Dolabım:** Elif, Ali ve Baba için başlık, kıyafet, önlük ve toka (yıldız ya da oyunda kazanılan elmasla açılır, önce denenebilir); ten, saç ve gözlük seçimi ücretsiz.
+- **Okumayı bilmeyenler için:** dokunulan düğme adını söyler; karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
 - **Dekor ve eşleştirme oyunu.**
 - **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.
@@ -23,6 +24,7 @@
 | `fx.js` | Sahneler, kaplar, hareket ve ses efektleri |
 | `modes.js`, `play.js` | Pazar, dekor, bakkal, eşleştirme ve ek yemekler |
 | `life.js`, `closet.js` | Kedi, mola, Anne-Baba Köşesi, dolap ve çark |
+| `touch.js` | Dokunma: ad söyleme, gülme, daireyle karıştırma |
 | `i18n.js` | İngilizce metinler |
 | `style.css` | Görünüm |
 

@@ -7,7 +7,7 @@ const TONES = {
   teal: ['#55e0cf', '#0b8f91'], blue: ['#8fd4ff', '#2f6fd0'], purple: ['#cf9cf5', '#6f3aa8'], pink: ['#ffb3cc', '#e8528a'],
   cream: ['#fffdf2', '#f4ddb0'], bread: ['#ffd584', '#d98a2b'], wood: ['#e8ac66', '#a4622c'], brown: ['#b9724a', '#6d3418'],
   white: ['#ffffff', '#dbe7f5'], skin: ['#ffe4cc', '#f7b98c'], tan: ['#f8d0a8', '#dc9a6c'], dark: ['#6d6a85', '#2c2a3f'],
-  hair: ['#8a4b2c', '#4d2212'], glass: ['#f4fcff', '#b9e2f7'], steel: ['#f1f5fb', '#93a3ba'], gold: ['#fff3a0', '#e99a06'],
+  hair: ['#8a4b2c', '#4d2212'], blonde: ['#ffe69a', '#d9a030'], ginger: ['#ff9a54', '#b84a12'], glass: ['#f4fcff', '#b9e2f7'], steel: ['#f1f5fb', '#93a3ba'], gold: ['#fff3a0', '#e99a06'],
 };
 const g = name => `url(#g-${name})`;
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${
@@ -151,7 +151,7 @@ const ART = {
   flower: [0, 72, 144, 216, 288].map(a => dot(50 + 24 * Math.cos(a * Math.PI / 180), 52 + 24 * Math.sin(a * Math.PI / 180), 18, g('pink'))).join('') + dot(50, 52, 15, g('yellow')),
   crown: shape('M16 76L10 26l22 22 18-32 18 32 22-22-6 50z', g('gold')) + dot(50, 62, 7, g('red')),
   heart: shape('M50 86Q2 56 16 30q16-20 34 4q18-24 34-4q14 26-34 56z', g('red')),
-  ...Object.fromEntries(['teal', 'pink', 'purple', 'yellow'].map(c => ['dress-' + c, shape('M34 14h32l18 16-12 14-6-6 16 50q-32 12-64 0l16-50-6 6-12-14z', g(c)) + line('M36 46h28', '#fff', 4)])),
+  ...Object.fromEntries(['teal', 'pink', 'purple', 'yellow', 'blue', 'green', 'red'].map(c => ['dress-' + c, shape('M34 14h32l18 16-12 14-6-6 16 50q-32 12-64 0l16-50-6 6-12-14z', g(c)) + line('M36 46h28', '#fff', 4)])),
   stall: floor(92, 40) + shape('M16 52h68v38H16z', g('wood')) + line('M22 52V30M78 52V30', INK, 5) + shape('M8 34l10-24h64l10 24q-10 10-21 0q-10 10-21 0q-10 10-21 0q-11 10-21 0z', g('red')) + dot(34, 66, 8, g('orange')) + dot(52, 66, 8, g('green')) + dot(69, 66, 8, g('yellow')),
   cards: shape('M14 24l36-8 12 62-36 8z', g('purple')) + shape('M44 18h40v64H44z', g('white')) + shape('M64 34l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z', g('gold')),
   sandwich: floor(90, 42) + shape('M14 66h72v8q0 12-36 12T14 74z', g('bread')) + shape('M10 60q10 10 20 3q10 9 20 2q10 9 20 0q10 6 20-5v8H10z', g('green')) + shape('M14 52h72v9H14z', g('red')) + shape('M12 46h76l-10 12-9-8-12 4z', g('yellow')) + shape('M14 48q-4-34 36-34t36 34z', g('bread')) + face(50, 30, .7),
@@ -162,6 +162,7 @@ const ART = {
   parfait: floor(94, 26) + shape('M22 24h56L66 72q-16 8-32 0z', g('glass')) + shape('M26 40h48l-4 16q-20 8-40 0z', g('pink')) + shape('M30 58q20 8 40 0l-4 14q-16 7-32 0z', g('yellow')) + line('M50 78v14M34 92h32', INK, 5) + dot(38, 22, 10, g('red')) + dot(56, 18, 11, g('white')) + dot(68, 24, 8, g('purple')),
   baklava: floor(88, 42) + oval(50, 72, 46, 17, g('white')) + [[30, 54], [58, 48], [46, 66]].map(([x, y]) => shape(`M${x} ${y - 14}l22 12-22 12-22-12z`, g('bread')) + shape(`M${x - 22} ${y - 2}l22 12 22-12v7l-22 12-22-12z`, g('wood')) + dot(x, y - 3, 4.5, g('green'))).join(''),
   cookie: floor(90, 40) + dot(36, 58, 26, g('bread')) + shape('M70 24l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z', g('gold')) + bare([[28, 50], [44, 62], [30, 70], [46, 46]].map(([x, y]) => dot(x, y, 4, '#6d3418')).join('')),
+  apron: shape('M34 18h32v18l12 6-6 48H28l-6-48 12-6z', g('cream')) + line('M26 50h48', '#e5323d', 5),
 };
 
 function art(key, size = '1em') {

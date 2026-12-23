@@ -5,6 +5,7 @@ const PEOPLE = {
   ali: {name: 'Ali', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
   baba: {name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
 };
+const SKINS = {light: '#ffe0c8', peach: '#f2c49c', tan: '#d79c6e', deep: '#9a6244'};
 const CHEF_HAT = shape('M32 15q-13-1-9-11q6-8 15-3q9-10 22-1q11-6 16 3q4 11-9 12q-17-4-35 0z', g('white')) + line('M41 8v5M50 6v7M59 8v5', '#c9d5e6', 1.5);
 // Animal and fruit hoods: the back is drawn behind the head, so only its rim and ears show.
 const HOODS = {
@@ -13,13 +14,19 @@ const HOODS = {
   berry: oval(50, 39, 38, 36, g('red')) + shape('M36 6l5-12 9 7 9-7 5 12q-14 6-28 0z', g('green')) + bare([[19, 30], [81, 30], [17, 50], [83, 50], [26, 14], [74, 14]].map(([x, y]) => oval(x, y, 1.6, 2.6, '#ffe08a')).join('')),
   kitten: shape('M14 30l2-34 28 18z', g('orange')) + shape('M86 30l-2-34-28 18z', g('orange')) + bare(shape('M19 20l1-17 14 10zM81 20l-1-17-14 10z', '#ffb3cc')) + oval(50, 39, 38, 36, g('orange')),
 };
-const HOOD_FRONT = {chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
+Object.assign(HOODS, {
+  scarf: oval(50, 40, 37, 36, g('pink')) + shape('M18 52q-6 24 8 32q24 8 48 0q14-8 8-32z', g('pink')),
+  dino: [[26, 8], [42, -2], [58, -2], [74, 8]].map(([x, y]) => shape(`M${x - 9} ${y + 8}l9-15 9 15z`, g('yellow'))).join('') + oval(50, 39, 38, 36, g('green')),
+  space: line('M50 4V-10', INK, 3) + dot(50, -12, 5, g('red')) + oval(50, 40, 43, 41, g('glass')) + oval(9, 46, 7, 13, g('steel')) + oval(91, 46, 7, 13, g('steel')),
+});
+const HOOD_FRONT = {scarf: line('M24 62q26 14 52 0', '#e8528a', 4), space: line('M20 70q30 12 60 0', '#93a3ba', 6), chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
 
 function kid(who, pose = 'hold') {
-  let p = PEOPLE[who];
-  // Elif wears what the player picked; the wardrobe is only read once the game has started.
-  const pick = slot => who === 'elif' && typeof wearing === 'function' && typeof save !== 'undefined' ? wearing(slot) : {dress: 'teal', clip: 'dot', apron: 'tulip', hat: 'chef'}[slot];
-  if (who === 'elif') p = {...p, top: pick('dress')};
+  // Everyone wears what the player picked; wardrobes are only read once the game has started.
+  const base = {hat: 'chef', dress: PEOPLE[who].top, apron: who === 'elif' ? 'tulip' : 'plain', clip: 'dot', hair: who === 'elif' ? 'hair' : 'dark', glasses: 'none'};
+  const pick = slot => typeof wearingFor === 'function' && typeof save !== 'undefined' ? wearingFor(who, slot) : base[slot];
+  const p = {...PEOPLE[who], top: pick('dress'), skin: SKINS[pick('skin')] || PEOPLE[who].skin};
+  const tone = g(pick('hair'));
   const hood = HOODS[pick('hat')];
   const limb = (d, w = 6) => line(d, INK, w + 3.4) + line(d, p.skin, w);
   const hand = (x, y) => dot(x, y, 4.4, p.skin);
@@ -48,37 +55,42 @@ function kid(who, pose = 'hold') {
     star: shape('M50 72l2.5 5 5 1-3.500 3.500 1 5-5-2.500-5 2.500 1-5-3.500-3.500 5-1z', g('gold')),
   }[pick('apron')];
 
-  const pigtail = (x, turn) => oval(x, 56, 9, 14, g('hair'), turn) + dot(x + (x < 50 ? 4 : -4), 46, 3.5, g('pink'));
+  const pigtail = (x, turn) => oval(x, 56, 9, 14, tone, turn) + dot(x + (x < 50 ? 4 : -4), 46, 3.5, g('pink'));
   const hairBack = hood || (who === 'elif' ? pigtail(18, 24) + pigtail(82, -24) : '');
   const legs = p.legs
     ? shape('M40 82h20l1 11h-8l-3-6-3 6h-8z', g(p.legs))
     : line('M44 85v7', INK, 9) + line('M44 85v7', p.skin, 5.6) + line('M56 85v7', INK, 9) + line('M56 85v7', p.skin, 5.6);
   const body = shape(p.legs ? 'M40 63h20q7 3 6 10l-5 1 1 11q-12 4-24 0l1-11-5-1q-1-7 6-10z' : 'M40 63h20q5 3 6 9l-4 2 7 13q-19 7-38 0l7-13-4-2q1-6 6-9z', g(p.top)) +
-    shape('M42 70q8-3 16 0l3 15q-11 4-22 0z', g(p.apron)) + (who === 'elif' ? emblem : shape('M45 75h10v4q-5 4-10 0z', g('white')));
+    shape('M42 70q8-3 16 0l3 15q-11 4-22 0z', g(p.apron)) + (emblem || shape('M45 75h10v4q-5 4-10 0z', g('white')));
 
   const bangs = {
     elif: 'M19 42q-4-32 31-32t31 32q-6-3-9-11q-4 8-11 5q-3-6-6-8q-4 9-13 9q-1 0 1-6q-7 9-15 6q-5 0-9 5z',
     ali: 'M20 36q-3-27 30-27t30 27q-7 0-9-7q-6 5-12 0q-6 6-13 0q-5 5-10 1q-4 6-16 6z',
     baba: 'M21 38q-4-28 29-28t29 28q-5-3-6-12q-23 7-46 0q-1 8-6 12z',
   }[who];
-  const hairFront = shape(bangs, g(who === 'elif' ? 'hair' : 'dark')) + shine(34, 19, 8, 3.5, -20, .35);
-  const beard = who === 'baba' ? shape('M22 46q3 24 28 22t28-22q-5 14-17 9q-11-6-22 0q-12 5-17-9z', g('dark')) : '';
+  const hairFront = shape(bangs, tone) + shine(34, 19, 8, 3.5, -20, .35);
+  const beard = who === 'baba' ? shape('M22 46q3 24 28 22t28-22q-5 14-17 9q-11-6-22 0q-12 5-17-9z', tone) : '';
   const eyeR = who === 'baba' ? 3.2 : 4.6;
   const eyes = pose === 'tired'
     ? line('M32 45q5 4 10 0M58 45q5 4 10 0', INK, 2.4)
     : `<g class="eyes">${eye(37, 45, eyeR)}${eye(63, 45, eyeR)}</g>` + (who === 'elif' ? line('M31.5 41.500l-3.500-2M68.500 41.500l3.500-2', INK, 1.6) : '');
+  const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#3b4a8c" stroke-width="2.4"><circle cx="37" cy="45" r="9"/><circle cx="63" cy="45" r="9"/><path d="M46 44q4-3 8 0M28 43l-8-3M72 43l8-3"/></g>` : '';
   const mouth = pose === 'tired' ? line('M46 56q4-3 8 0', '#b3303a', 2.2)
     : `<g class="${pose === 'eat' ? 'chomp' : ''}">${shape('M45.500 52q4.500 2 9 0q-.500 6-4.500 6t-4.500-6z', '#c2404a')}</g>`;
   const head = dot(20.500, 45, 4.5, p.skin) + dot(79.500, 45, 4.5, p.skin) +
-    shape('M20 38q0-26 30-26t30 26q2 29-30 29t-30-29z', p.skin) + beard + hairFront + eyes + mouth +
+    shape('M20 38q0-26 30-26t30 26q2 29-30 29t-30-29z', p.skin) + beard + hairFront + eyes + glasses + mouth +
     `<g stroke="none" opacity=".65">${oval(29, 53, 5.5, 3.6, '#ff8a96')}${oval(71, 53, 5.5, 3.6, '#ff8a96')}</g>`;
-  const hat = who === 'elif' ? (hood ? HOOD_FRONT[pick('hat')] || '' : CHEF_HAT + clip) : CHEF_HAT;
+  const hat = hood ? HOOD_FRONT[pick('hat')] || '' : CHEF_HAT + (who === 'elif' ? clip : '');
   const sweat = pose === 'tired' ? `<g class="puff">${shape('M84 22q8 10 0 13t0-13z', g('blue'))}</g>` : '';
 
   return floor(96, 27) + hairBack + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + head + hat + arms[pose] + sweat;
 }
 ART.elif = kid('elif');
 ART['hat-chef'] = `<g transform="translate(-35 25) scale(1.7)">${CHEF_HAT}${shape('M30 16h40v12H30z', g('white'))}</g>`;
+Object.entries(SKINS).forEach(([k, c]) => { ART['skin-' + k] = dot(50, 52, 34, c) + eye(39, 50, 5) + eye(61, 50, 5) + line('M42 66q8 7 16 0', INK, 3); });
+['hair', 'dark', 'blonde', 'ginger'].forEach(k => { ART['hair-' + k] = oval(50, 54, 32, 32, '#ffe0c8') + shape('M16 54q-4-40 34-40t34 40q-7-2-10-13q-22 10-48 0q-2 9-10 13z', g(k)); });
+ART['glasses-none'] = eye(34, 52, 9) + eye(66, 52, 9);
+ART['glasses-round'] = `<g fill="none" stroke="#3b4a8c" stroke-width="6"><circle cx="30" cy="52" r="18"/><circle cx="70" cy="52" r="18"/><path d="M48 50q2-3 4 0"/></g>`;
 Object.keys(HOODS).forEach(k => { ART['hat-' + k] = `<g transform="translate(-2 10) scale(1.04)">${HOODS[k]}${oval(50, 44, 24, 22, '#ffe0c8')}${eye(41, 45, 4)}${eye(59, 45, 4)}${HOOD_FRONT[k] || ''}</g>`; });
 
 // A kid drawing sized by its container.
