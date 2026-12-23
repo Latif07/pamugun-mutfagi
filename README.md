@@ -11,6 +11,6 @@
 3. Bayram, yöresel yemekler, Android uygulaması
 
 ## Eksikler
-- Yemek resimleri emoji; özgün çizimlerle değiştirilecek.
+- Çizimler `art.js` içinde, hepsi bu oyun için yapıldı.
 - İftar duası, [Diyanet Hadislerle İslam](https://hadislerleislam.diyanet.gov.tr/sayfa.php?CILT=2&SAYFA=428) sayfasıyla yalnız arama özeti üzerinden karşılaştırıldı; sayfadan harf harf kontrol edilmeli. Bu Diyanet onayı değildir.
 - Ses ve oyun gerçek bir tablette denenmedi.

@@ -21,17 +21,21 @@ button:active{transform:scale(.95)}
 .big{background:#c0392b;color:#fff;font-size:24px;font-weight:800;padding:14px 34px;box-shadow:0 5px 0 #8e271d}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .card{background:#fff;padding:14px 8px;box-shadow:0 5px 0 #0002;font-weight:800;font-size:18px}
-.card b{display:block;font-size:52px;line-height:1.2}
+.card b{display:block;font-size:68px;line-height:1.1}
 .card small{display:block;color:#b7791f;min-height:20px}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
 .pot{font-size:64px;background:#fff8;border-radius:50% 50% 44% 44%;width:220px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #d98c4a}
-.pot span{font-size:26px;min-height:32px;max-width:180px;overflow:hidden}
+.pot span{font-size:28px;min-height:32px;max-width:190px;display:flex;flex-wrap:wrap;justify-content:center}
 .bar{width:100%;height:34px;background:#fff;border-radius:99px;position:relative;overflow:hidden;border:3px solid #8a5a3b}
 .bar i{position:absolute;top:0;bottom:0}
 .wig{animation:w .35s 2}@keyframes w{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 .pop{animation:p .4s}@keyframes p{50%{transform:scale(1.18)}}
 .table{width:100%;background:#d9a066;border-radius:24px;padding:14px;min-height:120px;font-size:46px;border-bottom:10px solid #a9713f}
-.stickers{font-size:28px;min-height:34px}
+.stickers{font-size:40px;min-height:40px}
+.art{vertical-align:middle;flex:none}
+.friends{display:flex;align-items:flex-end;justify-content:center}
+.pot>.art{width:104px;height:104px}.pot span .art{width:38px;height:38px}
+.table .art{width:68px;height:68px}.big .art,h2 .art{width:36px;height:36px}.pill .art{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -39,18 +43,19 @@ button:active{transform:scale(.95)}
 <header><span class="pill" id="day"></span><span class="pill" id="stars"></span><button class="pill" id="mute" aria-label="Sesi aç veya kapat"></button><button class="pill" id="home" aria-label="Ana sayfa">🏠</button></header>
 <main id="main"></main>
 </div>
+<script src="art.js"></script>
 <script>
 const DISHES = [
- {id:'soup',name:'Mercimek Çorbası',icon:'🍲',steps:[['add','🫒','Tencereye yağ koyalım'],['add','🧅','Soğanı ekleyelim'],['tap','🥄','Soğanı kavuralım',4],['add','🫘','Şimdi kırmızı mercimek'],['add','💧','Su ekleyelim'],['add','🧂','Biraz tuz'],['tap','🥄','Karıştır!',8],['cook','🔥',"Yeşil yere gelince DUR'a bas"]]},
- {id:'pide',name:'Ramazan Pidesi',icon:'🫓',steps:[['add','🌾','Un koyalım'],['add','💧','Ilık su'],['add','🫙','Maya zamanı'],['add','🧂','Bir tutam tuz'],['tap','👐','Hamuru yoğur!',10],['tap','⏳','Mayalandı, şekil ver!',5],['add','🥚','Üstüne yumurta sür'],['add','⚫','Çörek otu serp'],['cook','🔥','Fırından tam zamanında al']]},
- {id:'gullac',name:'Güllaç',icon:'🍮',steps:[['add','🥛','Ilık süt koyalım'],['add','🍬','Şeker ekle'],['add','📄','Güllaç yaprakları'],['add','🌰','Arasına ceviz'],['tap','❄️','Soğutmak için dokun!',6],['add','🔴','Servis ederken nar serpelim']]},
- {id:'borek',name:'Sigara Böreği',icon:'🥟',steps:[['add','📄','Yufkayı serelim'],['add','🧀','Peynir koyalım'],['add','🌿','Maydanoz'],['tap','🌯','Rulo yap!',7],['add','🫒','Kızartma yağını büyüğünle koy'],['cook','🍳','Altın sarısı olunca al']]},
- {id:'menemen',name:'Sahur Menemeni',sahur:true,icon:'🍳',steps:[['add','🫒','Tavaya zeytinyağı'],['add','🫑','Biberleri koy'],['add','🍅','Domates ekle'],['add','🥚','Yumurtaları kır'],['add','🧂','Bir tutam tuz'],['tap','🥄','Yavaşça karıştır',6],['cook','🔥','Tam kıvamında al']]}
+ {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
+ {id:'pide',name:'Ramazan Pidesi',icon:'pide',steps:[['add','flour','Un koyalım'],['add','water','Ilık su'],['add','yeast','Maya zamanı'],['add','salt','Bir tutam tuz'],['tap','hands','Hamuru yoğur!',10],['tap','clock','Mayalandı, şekil ver!',5],['add','egg','Üstüne yumurta sür'],['add','nigella','Çörek otu serp'],['cook','fire','Fırından tam zamanında al']]},
+ {id:'gullac',name:'Güllaç',icon:'gullac',steps:[['add','milk','Ilık süt koyalım'],['add','sugar','Şeker ekle'],['add','sheet','Güllaç yaprakları'],['add','walnut','Arasına ceviz'],['tap','snow','Soğutmak için dokun!',6],['add','pomegranate','Servis ederken nar serpelim']]},
+ {id:'borek',name:'Sigara Böreği',icon:'borek',steps:[['add','sheet','Yufkayı serelim'],['add','cheese','Peynir koyalım'],['add','parsley','Maydanoz'],['tap','roll','Rulo yap!',7],['add','oil','Kızartma yağını büyüğünle koy'],['cook','menemen','Altın sarısı olunca al']]},
+ {id:'menemen',name:'Sahur Menemeni',sahur:true,icon:'menemen',steps:[['add','oil','Tavaya zeytinyağı'],['add','pepper','Biberleri koy'],['add','tomato','Domates ekle'],['add','egg','Yumurtaları kır'],['add','salt','Bir tutam tuz'],['tap','spoon','Yavaşça karıştır',6],['cook','fire','Tam kıvamında al']]}
 ];
-const EXTRAS = ['🍓','🍌','🧦','⚽','🌽','🍇'];
-const NAMES = {'🧅':'Soğan','🫘':'Mercimek','💧':'Su','🧂':'Tuz','🌾':'Un','🫙':'Maya','🥚':'Yumurta','⚫':'Çörek otu','🥛':'Süt','🍬':'Şeker','📄':'Yufka','🌰':'Ceviz','🔴':'Nar','🧀':'Peynir','🌿':'Maydanoz','🫒':'Zeytinyağı','🫑':'Biber','🍅':'Domates','🍓':'Çilek','🍌':'Muz','🧦':'Çorap','⚽':'Top','🌽':'Mısır','🍇':'Üzüm'};
-const label = (dish, icon) => dish.id === 'gullac' && icon === '📄' ? 'Güllaç yaprağı' : NAMES[icon];
-const STICKERS = ['🌙','⭐','🏮','🕌','🌷','🐈','🎁','🫖'];
+const EXTRAS = ['strawberry','banana','sock','ball','corn','grape'];
+const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Mısır','grape':'Üzüm'};
+const label = (dish, icon) => dish.id === 'gullac' && icon === 'sheet' ? 'Güllaç yaprağı' : NAMES[icon];
+const STICKERS = ['moon','star','lantern','mosque','tulip','cat','gift','teapot'];
 const KEY = 'ramazanKitchen';
 const $ = id => document.getElementById(id);
 const main = $('main');
@@ -76,22 +81,14 @@ function beep(freq) {
     o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .25);
   } catch (e) {}
 }
-function chef(mood) {
-  const mouth = mood === 'happy' ? 'M85 118q15 16 30 0' : 'M90 120q10 7 20 0';
-  return `<svg viewBox="0 0 260 170" width="230" role="img" aria-label="Elif ve kedisi Pamuk">
-  <path d="M55 170q5-40 45-40t45 40z" fill="#2a9d8f"/><circle cx="100" cy="95" r="45" fill="#ffd9b8"/>
-  <path d="M55 95q-4-52 45-52t45 52q-20-6-30-30q-20 28-60 30" fill="#6b3f2a"/>
-  <path d="M70 52q-22-6-12-26q10-14 26-4q14-20 32 0q20-10 26 8q5 16-12 22z" fill="#fff" stroke="#ddd" stroke-width="2"/>
-  <circle cx="83" cy="100" r="5"/><circle cx="117" cy="100" r="5"/><circle cx="70" cy="112" r="7" fill="#f7a1a1"/><circle cx="130" cy="112" r="7" fill="#f7a1a1"/>
-  <path d="${mouth}" fill="none" stroke="#8a3b2e" stroke-width="4" stroke-linecap="round"/>
-  <ellipse cx="200" cy="145" rx="34" ry="25" fill="#fff"/><path d="M175 105l3-30 20 18zM225 105l-3-30-20 18z" fill="#f4a259"/><circle cx="200" cy="110" r="28" fill="#fff"/>
-  <circle cx="190" cy="108" r="4"/><circle cx="210" cy="108" r="4"/><path d="M194 120q6 5 12 0" fill="none" stroke="#4a2f27" stroke-width="3"/></svg>`;
+function chef() {
+  return `<div class="friends" role="img" aria-label="Elif ve kedisi Pamuk">${art('elif', 150)}${art('cat', 105)}</div>`;
 }
 function screen(html, night) {
   clearInterval(timer); clearTimeout(pending);
   $('app').classList.toggle('night', !!night);
-  $('day').textContent = `🌙 Sofra ${save.day}`;
-  $('stars').textContent = `⭐ ${save.stars}`;
+  $('day').innerHTML = `${art('moon')} Sofra ${save.day}`;
+  $('stars').innerHTML = `${art('star')} ${save.stars}`;
   main.innerHTML = html;
   scrollTo(0, 0);
 }
@@ -100,15 +97,15 @@ function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] 
 
 function start() {
   run = null;
-  const got = STICKERS.slice(0, Math.min(STICKERS.length, save.day - 1)).join(' ');
-  screen(`<h1>Pamuğun<br>Mutfağı</h1>${chef('happy')}<p>Selamün aleyküm! Birlikte iftar hazırlayalım mı?</p><button class="big" id="go">Başla</button><div class="stickers">${got}</div>`);
+  const got = STICKERS.slice(0, Math.min(STICKERS.length, save.day - 1)).map(k => art(k)).join(' ');
+  screen(`<h1>Pamuğun<br>Mutfağı</h1>${chef()}<p>Selamün aleyküm! Birlikte iftar hazırlayalım mı?</p><button class="big" id="go">Başla</button><div class="stickers">${got}</div>`);
   on('go', menu);
 }
 function menu() {
   run = null;
-  screen(`<h2>Bugün ne pişirelim?</h2><div class="grid">${DISHES.map(d => `<button class="card" id="d-${d.id}"><b>${d.icon}</b>${d.name}<small>${save.done[d.id] ? '⭐'.repeat(save.done[d.id]) : ''}</small></button>`).join('')}</div>`);
+  screen(`<h2>Bugün ne pişirelim?</h2><div class="grid">${DISHES.map(d => `<button class="card" id="d-${d.id}"><b>${art(d.icon)}</b>${d.name}<small>${save.done[d.id] ? art('star').repeat(save.done[d.id]) : ''}</small></button>`).join('')}</div>`);
   DISHES.forEach(d => on('d-' + d.id, () => {
-    run = {dish:d, step:0, added:'', mistakes:0};
+    run = {dish:d, step:0, added:[], mistakes:0};
     screen(`${chef()}<div class="bubble">Başlamadan önce ne diyoruz?</div><button class="big" id="bsm">Bismillah 🤲</button>`);
     on('bsm', () => { beep(660); step(); });
   }));
@@ -119,21 +116,21 @@ function step() {
   const s = run.dish.steps[run.step];
   if (!s) return served();
   const [type, icon, text, count] = s;
-  const head = `<p>${run.dish.icon} ${run.dish.name} · ${run.step + 1}/${run.dish.steps.length}</p><div class="bubble">${type === 'add' ? `<span style="font-size:44px;vertical-align:middle">${icon}</span> ` : ''}${text}</div><div class="pot" id="pot">${run.dish.icon}<span>${run.added}</span></div>`;
+  const head = `<p>${art(run.dish.icon)} ${run.dish.name} · ${run.step + 1}/${run.dish.steps.length}</p><div class="bubble">${type === 'add' ? `<span style="font-size:52px;vertical-align:middle">${art(icon)}</span> ` : ''}${text}</div><div class="pot" id="pot">${art(run.dish.icon)}<span>${run.added.map(k => art(k)).join('')}</span></div>`;
   say(text);
   if (type === 'add') {
     const others = run.dish.steps.filter(x => x[0] === 'add' && x[1] !== icon).map(x => x[1]);
     const opts = shuffle([icon, ...shuffle([...new Set([...others.slice(run.step), ...EXTRAS])].filter(x => x !== icon)).slice(0, 2)]);
-    screen(head + `<div class="choices">${opts.map((o, i) => `<button class="card" id="c${i}"><b>${o}</b>${label(run.dish, o)}</button>`).join('')}</div>`);
+    screen(head + `<div class="choices">${opts.map((o, i) => `<button class="card" id="c${i}"><b>${art(o)}</b>${label(run.dish, o)}</button>`).join('')}</div>`);
     let picked = false;
     opts.forEach((o, i) => on('c' + i, () => {
       if (picked) return;
-      if (o === icon) { picked = true; run.added += icon; $('pot').classList.add('pop'); $('pot').querySelector('span').textContent = run.added; beep(880); next(); }
+      if (o === icon) { picked = true; run.added.push(icon); $('pot').classList.add('pop'); $('pot').querySelector('span').innerHTML = run.added.map(k => art(k)).join(''); beep(880); next(); }
       else { run.mistakes++; const b = $('c' + i); b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); beep(200); }
     }));
   } else if (type === 'tap') {
     let n = 0;
-    screen(head + `<button class="big" id="t">${icon} <span id="n">0</span>/${count}</button>`);
+    screen(head + `<button class="big" id="t">${art(icon)} <span id="n">0</span>/${count}</button>`);
     on('t', () => {
       if (n >= count) return;
       n++; $('n').textContent = n; beep(400 + n * 40);
@@ -142,7 +139,7 @@ function step() {
     });
   } else {
     let pos = 0, dir = 1, stopped = false;
-    screen(head + `<div class="bar"><i style="left:55%;width:28%;background:#7bc67b"></i><i id="mark" style="width:14px;background:#c0392b"></i></div><button class="big" id="stop">${icon} DUR!</button>`);
+    screen(head + `<div class="bar"><i style="left:55%;width:28%;background:#7bc67b"></i><i id="mark" style="width:14px;background:#c0392b"></i></div><button class="big" id="stop">${art(icon)} DUR!</button>`);
     timer = setInterval(() => { pos += dir * .7; if (pos >= 96 || pos <= 0) dir = -dir; $('mark').style.left = pos + '%'; }, 30);
     on('stop', () => {
       if (stopped) return;
@@ -152,29 +149,29 @@ function step() {
   }
 }
 function served() {
-  const items = [['🌴','Hurma'],['💧','Su'],['🫒','Zeytin'],['🥗','Salata']];
+  const items = [['date','Hurma'],['water','Su'],['olive','Zeytin'],['salad','Salata']];
   const put = new Set();
-  screen(`<h2>${run.dish.icon} Eline sağlık!</h2><div class="bubble">${run.dish.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table" id="table">${run.dish.icon}</div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${x[0]}</b>${x[1]}</button>`).join('')}</div>`, true);
+  screen(`<h2>${art(run.dish.icon)} Eline sağlık!</h2><div class="bubble">${run.dish.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table" id="table">${art(run.dish.icon)}</div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${art(x[0])}</b>${x[1]}</button>`).join('')}</div>`, true);
   items.forEach((x, i) => on('s' + i, () => {
     if (put.has(i)) return;
-    put.add(i); $('table').textContent += x[0]; $('s' + i).style.visibility = 'hidden'; beep(700);
+    put.add(i); $('table').insertAdjacentHTML('beforeend', art(x[0])); $('s' + i).style.visibility = 'hidden'; beep(700);
     if (put.size === items.length) later(run.dish.sahur ? sahur : iftar, 700);
   }));
 }
 function iftar() {
   if (!run) return;
-  screen(`<h2>🕌 İftar vakti!</h2>${chef('happy')}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble">Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">🌴💧${run.dish.icon}</div><button class="big" id="eat">Afiyet olsun 🌴</button>`, true);
+  screen(`<h2>${art('mosque')} İftar vakti!</h2>${chef()}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble">Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">${art('date')}${art('water')}${art(run.dish.icon)}</div><button class="big" id="eat">Afiyet olsun ${art('date')}</button>`, true);
   [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f), i * 180));
   on('eat', share);
 }
 function sahur() {
   if (!run) return;
-  screen(`<h2>🌙 Sahur vakti!</h2>${chef('happy')}<div class="bubble">Bismillah, ailece sahur sofrasındayız.</div><div class="table">${run.dish.icon}💧🫒🥗</div><button class="big" id="eat">Afiyet olsun</button>`, true);
+  screen(`<h2>${art('moon')} Sahur vakti!</h2>${chef()}<div class="bubble">Bismillah, ailece sahur sofrasındayız.</div><div class="table">${art(run.dish.icon)}${art('water')}${art('olive')}${art('salad')}</div><button class="big" id="eat">Afiyet olsun</button>`, true);
   on('eat', share);
 }
 function share() {
-  const who = [['👵','Ayşe Teyze'],['👴','Mehmet Dede'],['👨‍👩‍👧','Yeni komşular']];
-  screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${w[0]}</b>${w[1]}</button>`).join('')}</div>`, true);
+  const who = [['auntie','Ayşe Teyze'],['grandpa','Mehmet Dede'],['family','Yeni komşular']];
+  screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${art(w[0])}</b>${w[1]}</button>`).join('')}</div>`, true);
   who.forEach((w, i) => on('w' + i, () => finish(w[1])));
 }
 function finish(name) {
@@ -186,7 +183,7 @@ function finish(name) {
   const last = save.day >= 30;
   save.day = last ? 1 : save.day + 1;
   store(); run = null;
-  screen(`<h1>${'⭐'.repeat(stars)}</h1>${chef('happy')}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>Yeni çıkartman: <span style="font-size:40px">${sticker}</span></p>${last ? '<h2>🎉 Hayırlı bayramlar!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`);
+  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chef()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>${last ? '<h2>🎉 Hayırlı bayramlar!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`);
   on('again', menu);
 }
 function muteIcon() { $('mute').textContent = save.mute ? '🔇' : '🔊'; }
