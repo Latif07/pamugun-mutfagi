@@ -6,8 +6,8 @@
 `index.html` dosyasını tarayıcıda açın. Derleme adımı yoktur.
 
 ## Yol haritası
-1. Beş yemek, iftar, sahur, komşuya ikram, sesli yönerge (ilk taslak hazır)
-2. Pazar alışverişi, mutfağı süsleme, on yemek, internetsiz çalışma
+1. Beş yemek, iftar, sahur, komşuya ikram, sesli yönerge (hazır)
+2. Pazar alışverişi ve mutfağı süsleme (hazır); on yemek, internetsiz çalışma (sırada)
 3. Bayram, yöresel yemekler, Android uygulaması
 
 ## Eksikler

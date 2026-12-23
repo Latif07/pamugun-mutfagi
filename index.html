@@ -32,6 +32,11 @@ button:active{transform:scale(.95)}
 .pop{animation:p .4s}@keyframes p{50%{transform:scale(1.18)}}
 .table{width:100%;background:#d9a066;border-radius:24px;padding:14px;min-height:120px;font-size:46px;border-bottom:10px solid #a9713f}
 .stickers{font-size:40px;min-height:40px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.list{display:flex;gap:12px}.list .item{background:#fff;border-radius:18px;padding:6px 14px;font-size:28px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0002}
+.room{width:100%;height:auto;flex:none}
+.card.decor{font-size:15px;min-height:76px}.card.used{outline:5px solid #2a9d8f}.card.locked{opacity:.6}
+.card small .art{width:18px;height:18px}
 .art{vertical-align:middle;flex:none}
 .friends{display:flex;align-items:flex-end;justify-content:center}
 .pot>.art{width:104px;height:104px}.pot span .art{width:38px;height:38px}
@@ -44,6 +49,7 @@ button:active{transform:scale(.95)}
 <main id="main"></main>
 </div>
 <script src="art.js"></script>
+<script src="modes.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -98,8 +104,8 @@ function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] 
 function start() {
   run = null;
   const got = STICKERS.slice(0, Math.min(STICKERS.length, save.day - 1)).map(k => art(k)).join(' ');
-  screen(`<h1>Pamuğun<br>Mutfağı</h1>${chef()}<p>Selamün aleyküm! Birlikte iftar hazırlayalım mı?</p><button class="big" id="go">Başla</button><div class="stickers">${got}</div>`);
-  on('go', menu);
+  screen(`<h1>Pamuğun<br>Mutfağı</h1>${chef()}<p>Selamün aleyküm! Bugün ne yapalım?</p><div class="grid three"><button class="card" id="go"><b>${art('soup')}</b>Yemek yap</button><button class="card" id="shop"><b>${art('basket')}</b>Pazar</button><button class="card" id="decorate"><b>${art('gift')}</b>Mutfağım</button></div><div class="stickers">${got}</div>`);
+  on('go', menu); on('shop', market); on('decorate', () => kitchen());
 }
 function menu() {
   run = null;
