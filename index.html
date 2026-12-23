@@ -103,7 +103,7 @@ function step() {
     const others = run.dish.steps.filter(x => x[0] === 'add' && x[1] !== icon).map(x => x[1]);
     const opts = shuffle([icon, ...shuffle([...new Set([...others.slice(run.step), ...EXTRAS])].filter(x => x !== icon)).slice(0, 2)]);
     screen(head + `<div class="choices">${opts.map((o, i) => `<button class="card" id="c${i}"><b>${art(o)}</b>${label(run.dish, o)}</button>`).join('')}</div>`, 'cook');
-    let picked = false;
+    let picked = false, misses = 0;
     opts.forEach((o, i) => on('c' + i, () => {
       if (picked) return;
       if (o === icon) {
@@ -117,7 +117,11 @@ function step() {
         }, 480);
         next();
       }
-      else { run.mistakes++; const b = $('c' + i); b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); sfx('oops'); }
+      else {
+        run.mistakes++; oops($('c' + i), 'Bu değil! Bunu arıyoruz:', icon);
+        // After two misses the right card starts glowing, so nobody stays stuck.
+        if (++misses === 2) $('c' + opts.indexOf(icon)).classList.add('hint');
+      }
     }));
   } else if (type === 'tap') {
     let n = 0;
@@ -135,7 +139,7 @@ function step() {
     on('stop', () => {
       if (stopped) return;
       if (pos >= 52 && pos <= 83) { stopped = true; clearInterval(timer); sfx('yay'); sparkle($('stop'), 14); next(); }
-      else { run.mistakes++; sfx('oops'); $('stop').classList.remove('wig'); void $('stop').offsetWidth; $('stop').classList.add('wig'); }
+      else { run.mistakes++; oops($('stop'), pos < 52 ? 'Erken! Yeşili bekle.' : 'Geçti! Yeşili bekle.'); }
     });
   }
 }

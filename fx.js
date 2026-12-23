@@ -143,6 +143,24 @@ function confetti(count = 70) {
 }
 const clearFx = () => { document.getElementById('fx').innerHTML = ''; };
 
+// Wrong choice: readable with the sound off. The card shakes and gets a cross, and Pamuk
+// pops up showing what was picked and what is needed instead.
+function oops(target, text, wanted) {
+  sfx('oops');
+  try { navigator.vibrate?.(90); } catch (e) {}
+  if (target) {
+    target.classList.remove('wrong'); void target.offsetWidth; target.classList.add('wrong');
+    setTimeout(() => target.classList.remove('wrong'), 1100);
+  }
+  document.querySelector('.toast')?.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="who">${art('cat', '100%')}</span><span><b>${text}</b>${wanted ? `<span class="need">${art(wanted, '100%')}</span>` : ''}</span>`;
+  document.getElementById('fx').appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+}
+
 // ---------- Sounds ----------
 let audio = null;
 function tone(freq, {at = 0, len = .22, type = 'sine', vol = .14, to = 0} = {}) {

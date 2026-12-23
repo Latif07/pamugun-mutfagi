@@ -2,8 +2,6 @@
 const NUMBER_WORDS = ['', 'bir', 'iki', 'üç'];
 const PRODUCE = ['tomato', 'onion', 'pepper', 'parsley', 'egg', 'milk', 'cheese', 'date', 'olive', 'walnut', 'banana', 'grape', 'corn', 'strawberry'];
 
-function wiggle(el) { el.classList.remove('wig'); void el.offsetWidth; el.classList.add('wig'); sfx('oops'); }
-
 function market() {
   const stall = shuffle(PRODUCE.slice()).slice(0, 6);
   const wanted = shuffle(stall.slice()).slice(0, 3).map(key => ({key, need: 1 + Math.floor(Math.random() * 3), got: 0}));
@@ -17,7 +15,7 @@ function market() {
   on('hear', readList);
   stall.forEach(k => on('m-' + k, () => {
     const w = wanted.find(x => x.key === k);
-    if (!w || w.got === w.need) { if (wanted.some(x => x.got < x.need)) { run.mistakes++; wiggle($('m-' + k)); } return; }
+    if (!w || w.got === w.need) { if (wanted.some(x => x.got < x.need)) { run.mistakes++; oops($('m-' + k), w ? 'Bundan yeter!' : 'Bu listede yok!'); } return; }
     w.got++; beep(500 + w.got * 150); fly(k, $('m-' + k), $('basket')); say(NUMBER_WORDS[w.got]);
     $('basket').insertAdjacentHTML('beforeend', art(k));
     $('w-' + k).querySelector('b').textContent = w.need - w.got || '✓';
@@ -72,7 +70,7 @@ function kitchen(message = 'Mutfağını süsle!') {
     return `<button class="card decor${used ? ' used' : ''}${open ? '' : ' locked'}" id="k${i}">${d.name}<small>${open ? (used ? '✓' : '') : art('lock') + ' ' + d.stars + ' ' + art('star')}</small></button>`;
   }).join('')}</div>`);
   DECOR.forEach((d, i) => on('k' + i, () => {
-    if (save.stars < d.stars) { wiggle($('k' + i)); const text = `${d.stars} yıldız toplayınca açılır`; $('note').textContent = text; say(text); return; }
+    if (save.stars < d.stars) { const text = `${d.stars} yıldız toplayınca açılır`; $('note').textContent = text; oops($('k' + i), text, 'lock'); say(text); return; }
     has[d.slot] = has[d.slot] === d.id ? null : d.id;
     store(); beep(880); say(d.name);
     const y = scrollY; kitchen(has[d.slot] ? 'Çok güzel oldu!' : 'Kaldırdık.'); scrollTo(0, y);

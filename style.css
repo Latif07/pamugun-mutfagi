@@ -61,6 +61,18 @@ button:active{transform:translateY(4px) scale(.95)}
 .card.cuisine em{display:block;font-style:normal;font-size:1rem;color:#ffd83d}
 .country{font-size:.85rem;font-weight:600;opacity:.75}
 
+.wrong,main .card.wrong,.big.wrong{animation:wig .3s 3;outline:7px solid #e1342f;outline-offset:2px}
+.card{position:relative}
+.card.wrong{background:#ffd3cc}
+.card.wrong::after{content:'✕';position:absolute;top:-.7rem;right:-.5rem;width:2.4rem;height:2.4rem;border-radius:50%;background:#e1342f;color:#fff;border:3px solid #fff;font:800 1.4rem/2.1rem system-ui,sans-serif}
+.hint,main .card.hint{animation:glow .7s infinite alternate;outline:7px solid #2bb34a;outline-offset:2px}
+.toast{position:absolute;left:50%;top:5.2rem;transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;width:max-content;max-width:94%;background:#fff;border:5px solid #e1342f;border-radius:1.6rem;padding:.4rem 1rem .4rem .5rem;box-shadow:0 10px 24px #0006;font-size:1.2rem;font-weight:800;line-height:1.2;animation:drop .3s}
+.toast>span:last-child{display:flex;align-items:center;gap:.5rem;text-align:left}
+.toast .who{width:4.4rem;height:4.4rem;flex:none}
+.toast .need{width:3.8rem;height:3.8rem;flex:none}
+@keyframes glow{to{transform:scale(1.08);box-shadow:0 0 0 10px #2bb34a55}}
+@keyframes drop{from{transform:translate(-50%,-30px) scale(.6);opacity:0}}
+
 /* scenery */
 #bg,#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #bg{z-index:0}#fx{z-index:5}
