@@ -152,6 +152,16 @@ const ART = {
   crown: shape('M16 76L10 26l22 22 18-32 18 32 22-22-6 50z', g('gold')) + dot(50, 62, 7, g('red')),
   heart: shape('M50 86Q2 56 16 30q16-20 34 4q18-24 34-4q14 26-34 56z', g('red')),
   ...Object.fromEntries(['teal', 'pink', 'purple', 'yellow'].map(c => ['dress-' + c, shape('M34 14h32l18 16-12 14-6-6 16 50q-32 12-64 0l16-50-6 6-12-14z', g(c)) + line('M36 46h28', '#fff', 4)])),
+  stall: floor(92, 40) + shape('M16 52h68v38H16z', g('wood')) + line('M22 52V30M78 52V30', INK, 5) + shape('M8 34l10-24h64l10 24q-10 10-21 0q-10 10-21 0q-10 10-21 0q-11 10-21 0z', g('red')) + dot(34, 66, 8, g('orange')) + dot(52, 66, 8, g('green')) + dot(69, 66, 8, g('yellow')),
+  cards: shape('M14 24l36-8 12 62-36 8z', g('purple')) + shape('M44 18h40v64H44z', g('white')) + shape('M64 34l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z', g('gold')),
+  sandwich: floor(90, 42) + shape('M14 66h72v8q0 12-36 12T14 74z', g('bread')) + shape('M10 60q10 10 20 3q10 9 20 2q10 9 20 0q10 6 20-5v8H10z', g('green')) + shape('M14 52h72v9H14z', g('red')) + shape('M12 46h76l-10 12-9-8-12 4z', g('yellow')) + shape('M14 48q-4-34 36-34t36 34z', g('bread')) + face(50, 30, .7),
+  fruit: bowl('cream', 'pink') + dot(32, 42, 11, g('red')) + dot(52, 36, 10, g('purple')) + dot(70, 43, 11, g('yellow')) + oval(48, 48, 12, 7, g('green'), -20),
+  maize: floor(92, 36) + line('M14 90l24-22', INK, 10) + line('M14 90l24-22', '#d08c48', 5) + oval(58, 46, 22, 38, g('yellow'), 45) + line('M42 36l32 34M52 26l30 32M36 48l28 28M38 66l36-42M50 72l34-36', '#d98a0c', 2) + face(58, 46, .7),
+  toast: floor(90, 40) + shape('M12 40q0-20 20-20h36q20 0 20 20q0 8-6 10v32H18V50q-6-2-6-10z', g('bread')) + line('M20 60q10 12 18 0q8 14 18 0q10 12 26 0', '#ffd45c', 7) + face(50, 42, .8),
+  icecream: floor(94, 24) + shape('M32 54h36L50 94z', g('bread')) + line('M38 62l18 18M62 62L44 80', '#c9741f', 2) + dot(36, 46, 17, g('pink')) + dot(64, 46, 17, g('cream')) + dot(50, 28, 19, g('white')) + face(50, 29, .7) + dot(52, 9, 6, g('red')),
+  parfait: floor(94, 26) + shape('M22 24h56L66 72q-16 8-32 0z', g('glass')) + shape('M26 40h48l-4 16q-20 8-40 0z', g('pink')) + shape('M30 58q20 8 40 0l-4 14q-16 7-32 0z', g('yellow')) + line('M50 78v14M34 92h32', INK, 5) + dot(38, 22, 10, g('red')) + dot(56, 18, 11, g('white')) + dot(68, 24, 8, g('purple')),
+  baklava: floor(88, 42) + oval(50, 72, 46, 17, g('white')) + [[30, 54], [58, 48], [46, 66]].map(([x, y]) => shape(`M${x} ${y - 14}l22 12-22 12-22-12z`, g('bread')) + shape(`M${x - 22} ${y - 2}l22 12 22-12v7l-22 12-22-12z`, g('wood')) + dot(x, y - 3, 4.5, g('green'))).join(''),
+  cookie: floor(90, 40) + dot(36, 58, 26, g('bread')) + shape('M70 24l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z', g('gold')) + bare([[28, 50], [44, 62], [30, 70], [46, 46]].map(([x, y]) => dot(x, y, 4, '#6d3418')).join('')),
 };
 
 function art(key, size = '1em') {

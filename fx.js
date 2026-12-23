@@ -78,7 +78,7 @@ const FILLS = {oil: '#f7cb3d', onion: '#eab368', lentil: '#ef7424', water: '#8fd
   tahini: '#d9b77a', pasta: '#f2c35c', semolina: '#f4cf62', garlic: '#f3e9d2', lemon: '#f4e27a', cheese: '#fff0c4', pepper: '#c4a62e', tomato: '#e2492f'};
 
 function vessel(dishId, added) {
-  const kind = COOKWARE[dishId];
+  const kind = COOKWARE[dishId] || DISHES.find(d => d.id === dishId).ware;
   let fill = added.map(k => FILLS[k]).filter(Boolean).pop();
   if (dishId === 'soup' && added.includes('lentil')) fill = FILLS.lentil;
   return svg('0 0 200 150', VESSELS[kind](fill), 'vessel');

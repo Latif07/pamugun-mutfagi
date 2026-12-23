@@ -146,10 +146,10 @@ h1{font-size:2.4rem}h2{font-size:1.6rem}
 
 /* people who move */
 .kid{width:100%;height:100%;overflow:visible}
-.kid.baba{transform:scale(1.14);transform-origin:bottom}
-.arm-idle{transform-origin:39px 56px;animation:swayarm 1.6s ease-in-out infinite alternate}
-.arm-wave{transform-origin:61px 56px;animation:wave .5s ease-in-out infinite alternate}
-.arm-stir{transform-origin:61px 56px;animation:stir 1.6s ease-in-out infinite}
+.kid.baba{transform:scale(1.07);transform-origin:bottom}
+.arm-idle{transform-origin:41px 69px;animation:swayarm 1.6s ease-in-out infinite alternate}
+.arm-wave{transform-origin:59px 69px;animation:wave .5s ease-in-out infinite alternate}
+.arm-stir{transform-origin:59px 69px;animation:stir 1.6s ease-in-out infinite}
 .stirring .arm-stir{animation-duration:.35s}
 .stirring .vessel{animation:jiggle .2s linear infinite}
 .arm-eat{animation:bite .7s ease-in-out infinite alternate}
@@ -185,9 +185,6 @@ h1{font-size:2.4rem}h2{font-size:1.6rem}
 .bar .go{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:1.3rem}
 header{gap:.25rem}.pill{padding:.25rem .55rem}
 @media (orientation:landscape) and (max-height:900px){.stage .cook,.friends>span#eater{width:6.5rem;height:6.5rem}.stage .vessel{width:12rem}.helper .kid{width:4rem;height:4rem}}
-.grid.home .card{font-size:.95rem}.grid.home .card b .art{width:3.8rem;height:3.8rem}
-.grid.home .card:nth-child(n+4){background:linear-gradient(#fffefa,#ffe9bd)}
-.grid.home .card.ready{outline:5px solid #ff5a4d;animation:glow 1.4s ease-in-out infinite alternate}@keyframes glow{to{outline-color:#ffd45c}}
 .mirror{display:block;width:10rem;height:10rem}
 .card.decor b .art{width:3rem;height:3rem}
 .pill .art-gem{margin-left:.2rem}
@@ -195,16 +192,34 @@ header{gap:.25rem}.pill{padding:.25rem .55rem}
 .wheel{width:100%;height:100%;border-radius:50%;background:#fff;border:6px solid #fff;box-shadow:0 10px 20px #0005;transition:transform 3s cubic-bezier(.15,.8,.2,1)}
 .pointer{position:absolute;z-index:1;left:50%;top:-.6rem;margin-left:-1.1rem;border:1.1rem solid transparent;border-top:2rem solid #e1342f;filter:drop-shadow(0 3px 0 #fff)}
 .levels{display:flex;gap:.8rem;justify-content:center}.levels .used{outline:5px solid #16a394;background:#d9fff6}
-@media (orientation:landscape) and (max-height:900px){.grid.home{grid-template-columns:repeat(6,1fr)}.grid.home .card b .art{width:3rem;height:3rem}.wheelbox{width:13rem}.mirror{width:6rem;height:6rem}}
 .choices:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
-/* the whole home screen fits a phone */
-main:has(.grid.home){gap:.45rem}
-main:has(.grid.home) h1{font-size:2.3rem;line-height:1}
-main:has(.grid.home) .window{width:min(100%,27rem,30vh);margin-bottom:-3.4rem}
-main:has(.grid.home) .friends>span,main:has(.grid.home) .friends>span#eater{width:8rem;height:8rem}
-main:has(.grid.home) .pet{width:5.6rem;height:5.6rem}
-.grid.home{gap:.5rem}
-.grid.home .card{font-size:.85rem;min-height:0;padding:.25rem}
-.grid.home .card b .art{width:2.8rem;height:2.8rem}
-.grid.home~.stickers:empty{display:none}
-@media (orientation:landscape){main:has(.grid.home) .friends>span,main:has(.grid.home) .friends>span#eater{width:6rem;height:6rem}main:has(.grid.home) .pet{width:4.4rem;height:4.4rem}}
+/* home: menus down both sides, friends and their table in the middle */
+main:has(.hub){gap:.4rem}
+main:has(.hub) h1{font-size:1.7rem;line-height:1.1}
+.hub{display:grid;grid-template-columns:4.6rem 1fr 4.6rem;gap:.2rem;width:100%}
+.side{display:flex;flex-direction:column;gap:.35rem;justify-content:space-between}
+.menu{background:#fffbe9e6;border:3px solid #fff;border-radius:1.1rem;box-shadow:0 4px 0 #c9782f88;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.78rem;line-height:1.1;padding:.2rem 0 .25rem;min-height:4.1rem}
+.menu b .art{width:2.7rem;height:2.7rem;display:block}
+.menu.ready{outline:4px solid #ff5a4d;animation:glow 1.4s ease-in-out infinite alternate}@keyframes glow{to{outline-color:#ffd45c}}
+.stagehome{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-width:0}
+.stagehome .friends{width:100%}
+.stagehome .friends>span,.stagehome .friends>span#eater{width:min(68%,19rem);height:auto;aspect-ratio:1}
+.stagehome .pet{width:min(36%,9rem);height:auto;aspect-ratio:1;margin-left:-.8rem}
+.feast{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;width:100%;background:radial-gradient(#fff2b8,#ffd45c);border:4px solid #fff;border-radius:50% / 42%;padding:.5rem .2rem;margin-top:-.6rem;position:relative}
+.feast .art{width:30%;max-width:5rem;height:auto;aspect-ratio:1}
+.stagehome .stickers .art{width:1.3rem;height:1.3rem}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:100%}
+.cta .big{display:flex;align-items:center;justify-content:center;gap:.3rem;font-size:1.15rem;padding:.4rem .3rem;width:100%;min-height:3.6rem}
+.cta .art{width:2.2rem;height:2.2rem;flex:none}
+.cta .alt{background:linear-gradient(#c79bff,#8b52d6);box-shadow:0 6px 0 #5c2f9e}
+.foot{display:flex;gap:.6rem;justify-content:center}.foot .quiet{min-height:44px}
+/* corner shop and matching game */
+.friends .buyer{width:7.5rem;height:7.5rem;display:block}.friends .clerk{width:8.5rem;height:8.5rem;display:block}
+.item.done{opacity:.45;filter:grayscale(1)}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;width:100%}
+.card.flip{min-height:5.6rem;background:linear-gradient(#cf9cf5,#8b52d6)}
+.card.flip b .art{width:3.6rem;height:3.6rem}
+.card.flip.up{background:#fffbe9}.card.matched{outline:5px solid #16a394}
+@media (orientation:landscape) and (max-height:900px){.hub{grid-template-columns:5rem 1fr 5rem}.menu{min-height:3.4rem}.menu b .art{width:2.1rem;height:2.1rem}.stagehome .friends>span,.stagehome .friends>span#eater{width:9rem}.stagehome .pet{width:5rem}.feast .art{max-width:3.2rem}.pairs{grid-template-columns:repeat(6,1fr)}}
+.mirror{margin-top:1.6rem}
+.card.decor b .art[class*="art-hat-"]{width:3.8rem;height:3.8rem}

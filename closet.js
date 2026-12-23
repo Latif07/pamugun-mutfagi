@@ -1,5 +1,10 @@
 // Elif's wardrobe and the daily wheel. Stars unlock by total; diamonds are only won in the game and spent here.
 const WARDROBE = [
+  {slot: 'hat', id: 'chef', name: 'Aşçı şapkası'},
+  {slot: 'hat', id: 'bunny', name: 'Tavşan başlığı', stars: 3},
+  {slot: 'hat', id: 'chick', name: 'Civciv başlığı', stars: 10},
+  {slot: 'hat', id: 'berry', name: 'Çilek başlığı', gems: 4},
+  {slot: 'hat', id: 'kitten', name: 'Kedi başlığı', gems: 6},
   {slot: 'dress', id: 'teal', name: 'Turkuaz elbise'},
   {slot: 'dress', id: 'pink', name: 'Pembe elbise', stars: 8},
   {slot: 'dress', id: 'purple', name: 'Mor elbise', stars: 20},
@@ -13,7 +18,7 @@ const WARDROBE = [
   {slot: 'apron', id: 'strawberry', name: 'Çilekli önlük', gems: 3},
   {slot: 'apron', id: 'star', name: 'Yıldızlı önlük', gems: 5},
 ];
-const SLOT_DEFAULT = {dress: 'teal', clip: 'dot', apron: 'tulip'};
+const SLOT_DEFAULT = {hat: 'chef', dress: 'teal', clip: 'dot', apron: 'tulip'};
 const wearing = slot => save.outfit?.[slot] || SLOT_DEFAULT[slot];
 const owns = item => (!item.stars && !item.gems) || (item.stars && save.stars >= item.stars) || (save.owned || []).includes(item.slot + ':' + item.id);
 const price = item => item.gems ? `${item.gems} ${art('gem')}` : `${item.stars} ${art('star')}`;
@@ -22,7 +27,7 @@ function closet(message = 'Ne giyeyim?') {
   run = null;
   ART.elif = kid('elif');
   screen(`<h2>Dolabım</h2><div class="friends"><span class="mirror">${figure('elif', 'wave')}</span></div><div class="bubble" id="note">${message}</div>
-    <div class="choices">${WARDROBE.map((item, i) => `<button class="card decor${wearing(item.slot) === item.id ? ' used' : ''}${owns(item) ? '' : ' locked'}" id="o${i}"><b>${art(item.slot === 'dress' ? 'dress-' + item.id : item.id === 'dot' ? 'clip' : item.slot === 'apron' && item.id === 'tulip' ? 'tulip' : item.id)}</b>${item.name}<small>${owns(item) ? (wearing(item.slot) === item.id ? '✓' : '') : price(item)}</small></button>`).join('')}</div>`, 'home');
+    <div class="choices">${WARDROBE.map((item, i) => `<button class="card decor${wearing(item.slot) === item.id ? ' used' : ''}${owns(item) ? '' : ' locked'}" id="o${i}"><b>${art(item.slot === 'dress' || item.slot === 'hat' ? item.slot + '-' + item.id : item.id === 'dot' ? 'clip' : item.slot === 'apron' && item.id === 'tulip' ? 'tulip' : item.id)}</b>${item.name}<small>${owns(item) ? (wearing(item.slot) === item.id ? '✓' : '') : price(item)}</small></button>`).join('')}</div>`, 'home');
   WARDROBE.forEach((item, i) => on('o' + i, () => {
     if (!owns(item)) {
       if (item.gems && (save.gems || 0) >= item.gems) {
