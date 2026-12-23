@@ -167,6 +167,23 @@ const ART = {
   apron: shape('M34 18h32v18l12 6-6 48H28l-6-48 12-6z', g('cream')) + line('M26 50h48', '#e5323d', 5),
   coin: dot(50, 52, 38, g('gold')) + dot(50, 52, 27, g('yellow')) + shape('M50 34l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z', g('gold')) + shine(34, 36, 5, 10, 40),
   scooter: shape('M14 62q4-18 26-16h14l8 16h12q2-20 8-30h8l-4 34q-2 8-12 8H24q-10 0-10-12z', g('red')) + shape('M4 30h30v22H4z', g('yellow')) + line('M4 40h30', '#c9741f', 2) + line('M80 32l-10-6', INK, 6) + dot(26, 78, 13, g('dark')) + dot(26, 78, 5, g('steel')) + dot(78, 78, 13, g('dark')) + dot(78, 78, 5, g('steel')),
+  pancake: floor(90, 42) + oval(50, 74, 46, 16, g('white')) + [66, 54, 42].map(y => oval(50, y, 32, 12, g('bread'))).join('') + shape('M32 40q18-12 36 0q-2 8-8 4q-2 14-8 4q-12 6-20-8z', g('wood')) + shape('M44 28h13v9H44z', g('yellow')),
+  crepe: floor(90, 42) + oval(50, 72, 46, 18, g('white')) + shape('M14 66q14-50 72-36q-6 36-44 44q-22 2-28-8z', g('bread')) + line('M30 62q18-20 44-24', '#c9741f', 3) + dot(64, 62, 9, g('red')) + oval(52, 70, 9, 5, g('yellow')),
+  bananaslice: dot(50, 50, 40, g('yellow')) + dot(50, 50, 30, g('cream')) + bare([[50, 38], [39, 56], [61, 56]].map(([x, y]) => dot(x, y, 4, '#b98a3a')).join('')),
+  blueberry: dot(50, 52, 34, g('blue')) + shape('M40 30l5 8 5-10 5 10 5-8-2 14H42z', g('dark')) + shine(36, 46, 6, 9, 30),
+  orangeslice: dot(50, 50, 42, g('orange')) + dot(50, 50, 33, g('yellow')) + line('M50 18v64M18 50h64M27 27l46 46M73 27L27 73', '#fff', 4) + dot(50, 50, 6, g('white')),
+  appleslice: shape('M8 38q42 66 84 0q-42 16-84 0z', g('cream')) + line('M8 38q42 66 84 0', '#d8262f', 9) + oval(42, 56, 3, 6, g('brown'), 25) + oval(58, 56, 3, 6, g('brown'), -25),
+  kiwislice: dot(50, 50, 42, g('brown')) + dot(50, 50, 35, g('green')) + oval(50, 50, 12, 10, g('cream')) + bare(Array.from({length: 10}, (_, i) => dot(50 + 21 * Math.cos(i * .628), 50 + 21 * Math.sin(i * .628), 2.8, '#2c2a3f')).join('')),
+  chocchip: [[34, 62], [62, 66], [52, 34]].map(([x, y]) => shape(`M${x - 13} ${y + 8}q2-14 13-24q11 10 13 24q-13 8-26 0z`, g('brown'))).join(''),
+  honeyswirl: line('M16 62q10-34 26-10t24-6q10-16 18 2', INK, 16) + line('M16 62q10-34 26-10t24-6q10-16 18 2', '#ffc22e', 11),
+  chocswirl: line('M16 40q10 34 26 10t24 6q10 16 18-2', INK, 16) + line('M16 40q10 34 26 10t24 6q10 16 18-2', '#8a4a26', 11),
+  sprinkles: [[24, 40, 30, '#ff6f9d'], [48, 26, -40, '#4aa9ff'], [70, 42, 15, '#ffd42e'], [34, 64, -15, '#7ed957'], [60, 62, 55, '#b47cf0'], [52, 46, -70, '#ff8a3d'], [74, 68, -30, '#ff6f9d']].map(([x, y, a, c]) => `<rect x="${x - 9}" y="${y - 3.5}" width="18" height="7" rx="3.5" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join(''),
+  ...Object.fromEntries([['icingpink', 'pink'], ['icingblue', 'blue']].map(([k, c]) => [k, shape('M22 50q-6-22 18-22q10-14 24 0q22 0 16 22q10 22-18 22q-12 14-24 0q-24 2-16-22z', g(c)) + shine(38, 40, 7, 4)])),
+  ...Object.fromEntries(Object.entries({
+    cutstar: 'M50 6l13 27 30 4-22 21 6 31-27-15-27 15 6-31L7 37l30-4z', cutheart: 'M50 90Q2 58 14 28q16-24 36 4q20-28 36-4q12 30-36 62z',
+    cutmoon: 'M64 8q-30 8-30 42t30 42q-52 8-52-42t52-42z', cutflower: 'M50 30q4-30 22-16t2 26q30 4 16 22t-26 2q4 30-14 28t-14-28q-22 16-28-4t20-24q-18-24 2-30t20 24z',
+    cutround: 'M50 10a40 40 0 1 1-.1 0z',
+  }).flatMap(([k, d]) => [[k, shape(d, g('cream'))], ['baked-' + k, shape(d, g('bread'))]])),
 };
 
 function art(key, size = '1em') {

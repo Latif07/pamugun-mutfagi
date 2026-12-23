@@ -7,7 +7,9 @@ const EXTRA_DISHES = [
   {id: 'icecream', name: 'Maraş Dondurması', icon: 'icecream', ware: 'bowl', steps: [['add', 'milk', 'Şimdi süt'], ['add', 'sugar', 'Şeker ekle'], ['tap', 'spoon', 'Döv ve karıştır!', 10], ['tap', 'snow', 'Soğutmak için dokun!', 6], ['add', 'walnut', 'Üstüne ceviz']]},
   {id: 'parfait', name: 'Meyveli Parfe', icon: 'parfait', ware: 'bowl', steps: [['add', 'yogurt', 'Yoğurt koyalım'], ['add', 'strawberry', 'Çilek ekle'], ['add', 'banana', 'Muz dilimleyelim'], ['add', 'walnut', 'Üstüne ceviz']]},
   {id: 'baklava', name: 'Baklava', icon: 'baklava', ware: 'tray', steps: [['add', 'sheet', 'Yufkayı serelim'], ['add', 'walnut', 'Arasına ceviz'], ['add', 'oil', 'Biraz zeytinyağı'], ['cook', 'fire', 'Fırından tam zamanında al'], ['add', 'sugar', 'Şerbetini dök']]},
-  {id: 'cookie', name: 'Bayram Kurabiyesi', icon: 'cookie', ware: 'tray', steps: [['add', 'flour', 'Un koyalım'], ['add', 'sugar', 'Şeker ekle'], ['add', 'egg', 'Bir yumurta'], ['tap', 'hands', 'Hamuru yoğur!', 8], ['tap', 'roll', 'Şekil ver!', 6], ['cook', 'fire', 'Fırından tam zamanında al']]},
+  {id: 'cookie', name: 'Bayram Kurabiyesi', icon: 'cookie', ware: 'bowl', decorate: 'cookie', steps: [['add', 'flour', 'Un koyalım'], ['add', 'sugar', 'Şeker ekle'], ['add', 'egg', 'Bir yumurta'], ['tap', 'hands', 'Hamuru yoğur!', 8]]},
+  {id: 'pancake', name: 'Pankek', icon: 'pancake', ware: 'pan', decorate: 'pancake', steps: [['add', 'flour', 'Un koyalım'], ['add', 'egg', 'Bir yumurta'], ['add', 'milk', 'Şimdi süt'], ['tap', 'spoon', 'Karıştır!', 6], ['cook', 'fire', 'Kızarınca al']]},
+  {id: 'crepe', name: 'Krep', icon: 'crepe', ware: 'pan', decorate: 'crepe', steps: [['add', 'flour', 'Un koyalım'], ['add', 'milk', 'Şimdi süt'], ['add', 'egg', 'Bir yumurta'], ['tap', 'spoon', 'Karıştır!', 6], ['cook', 'fire', 'Altın sarısı olunca al']]},
 ];
 const PLACES = [
   {id: 'picnic', name: 'Piknik', icon: 'sandwich', dishes: ['sandwich', 'fruit']},

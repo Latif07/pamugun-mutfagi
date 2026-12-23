@@ -37,6 +37,7 @@
 <script src="delivery.js"></script>
 <script src="feed.js"></script>
 <script src="people.js"></script>
+<script src="studio.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -123,13 +124,13 @@ function start() {
         ${feast()}
         <div class="stickers">${got}</div>
       </div>
-      <nav class="side">${item('decorate', 'lantern', 'Dekor')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyun')}${place(PLACES[3])}</nav>
+      <nav class="side">${item('decorate', 'lantern', 'Dekor')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyun')}${item('workshop', 'cookie', 'Atölye')}${place(PLACES[3])}</nav>
     </div>
     <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${art('cat')} Pamuk'u besle${catIsHungry() ? '<i class="badge">Miyav!</i>' : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
     <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
-  on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('paket', delivery); on('pairs', pairs);
+  on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('paket', delivery); on('workshop', workshop); on('pairs', pairs);
   on('wardrobe', () => closet()); on('daily', wheel); on('decorate', () => kitchen());
   PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
   on('lang', () => { save.lang = isEnglish() ? 'tr' : 'en'; store(); start(); });
@@ -157,7 +158,7 @@ function next() { run.step++; later(step, 800); }
 function step() {
   if (!run) return;
   const s = run.dish.steps[run.step];
-  if (!s) return served();
+  if (!s) return run.dish.decorate && !run.decorated ? decorate(run.dish.decorate) : served();
   const [type, icon, text, count] = s;
   const head = `<p>${art(run.dish.icon)} ${run.dish.name} · ${run.step + 1}/${run.dish.steps.length}</p><div class="bubble">${type === 'add' && !save.hard ? `${art(icon)} ` : ''}${text}</div><div class="pot" id="pot"><div class="stage"><span class="cook">${figure(helper(), 'stir')}</span>${vessel(run.dish.id, run.added)}</div><span class="added">${run.added.map(k => art(k)).join('')}</span></div>`;
   if (type === 'add') {
