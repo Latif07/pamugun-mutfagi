@@ -1,16 +1,38 @@
 # Pamuğun Mutfağı
 
-Çocuklar için küçük bir yemek yapma oyunu: Türk Mutfağı, Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan. Elif ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Reklam, satın alma ve veri toplama yoktur.
+Çocuklar için küçük bir yemek yapma oyunu. Elif ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Türkçe ve İngiliz İngilizcesi. Reklam, gerçek parayla satın alma ve veri toplama yoktur; ilerleme yalnız cihazda saklanır.
+
+## Neler var
+- **Mutfaklar:** Türk Mutfağı, Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
+- **Yerler:** Pazar, Bakkal, Piknik, Kamp, Tatlıcı, Bayram.
+- **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
+- **Karakterler:** yemeğe Elif, Ali ya da Baba yardım eder; karıştırır, yer, el sallar.
+- **Dolabım:** başlık, elbise, toka ve önlük; yıldız ya da oyunda kazanılan elmasla açılır.
+- **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
+- **Dekor ve eşleştirme oyunu.**
+- **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.
 
 ## Çalıştırma
-`index.html` dosyasını tarayıcıda açın. Derleme adımı yoktur.
+`index.html` dosyasını tarayıcıda açın. Derleme adımı yoktur. Yazı tipi internetten yüklenir; internet yoksa cihazın yazı tipi kullanılır.
 
-## Yol haritası
-1. Beş yemek, iftar, sahur, komşuya ikram, sesli yönerge (hazır)
-2. Pazar alışverişi ve mutfağı süsleme (hazır); on yemek, internetsiz çalışma (sırada)
-3. Bayram, yöresel yemekler, Android uygulaması
+## Dosyalar
+| Dosya | İçerik |
+|---|---|
+| `index.html` | Yemek tarifleri, ana ekran ve pişirme akışı |
+| `art.js`, `kids.js` | Çizimler ve karakterler (hepsi bu oyun için yapıldı) |
+| `fx.js` | Sahneler, kaplar, hareket ve ses efektleri |
+| `modes.js`, `play.js` | Pazar, dekor, bakkal, eşleştirme ve ek yemekler |
+| `life.js`, `closet.js` | Kedi, mola, Anne-Baba Köşesi, dolap ve çark |
+| `i18n.js` | İngilizce metinler |
+| `style.css` | Görünüm |
 
-## Eksikler
-- Çizimler `art.js` içinde, hepsi bu oyun için yapıldı.
+## Sırada
+- İnternetsiz çalışma ve Android uygulaması
+- Yöresel yemekler
+
+## Kontrol edilmesi gerekenler
 - İftar duası, [Diyanet Hadislerle İslam](https://hadislerleislam.diyanet.gov.tr/sayfa.php?CILT=2&SAYFA=428) sayfasıyla yalnız arama özeti üzerinden karşılaştırıldı; sayfadan harf harf kontrol edilmeli. Bu Diyanet onayı değildir.
+- Duanın İngilizce anlamı bu proje için çevrildi, yayımlanmış bir kaynakla karşılaştırılmadı.
+- İngilizce metinleri ana dili İngilizce olan biri okumadı.
+- Ramazan kartını öne çıkaran 2027 tarihleri Diyanet takvimiyle karşılaştırılmadı.
 - Ses ve oyun gerçek bir tablette denenmedi.
