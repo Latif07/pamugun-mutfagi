@@ -14,7 +14,10 @@
 - **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.
 
 ## Çalıştırma
-`index.html` dosyasını tarayıcıda açın. Derleme adımı yoktur. Yazı tipi internetten yüklenir; internet yoksa cihazın yazı tipi kullanılır.
+- **İnternetten:** https://latif07.github.io/pamugun-mutfagi/ adresini açıp tarayıcı menüsünden **Ana ekrana ekle** (ya da **Uygulamayı yükle**) deyin. Bir kez açıldıktan sonra internetsiz de çalışır; internet varken kendini günceller.
+- **Dosyadan:** `index.html` dosyasını tarayıcıda açın. Derleme adımı yoktur.
+
+Sesli okuma cihazın kendi sesini kullanır; internetsiz okuması için cihazda Türkçe (İngilizce için British English) sesin yüklü olması gerekir.
 
 ## Dosyalar
 | Dosya | İçerik |
@@ -27,9 +30,11 @@
 | `touch.js` | Dokunma: ad söyleme, gülme, daireyle karıştırma |
 | `i18n.js` | İngilizce metinler |
 | `style.css` | Görünüm |
+| `sw.js`, `offline.js`, `manifest.webmanifest`, `icons/` | İnternetsiz çalışma ve uygulama simgesi (yeni dosya eklenince `sw.js` listesine yazılır) |
+| `fonts.css`, `fonts/` | Baloo 2 yazı tipi (SIL OFL) |
 
 ## Sırada
-- İnternetsiz çalışma ve Android uygulaması
+- Android uygulaması
 - Yöresel yemekler
 
 ## Kontrol edilmesi gerekenler
