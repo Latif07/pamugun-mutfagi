@@ -2,7 +2,7 @@
 const NUMBER_WORDS = ['', 'bir', 'iki', 'üç'];
 const PRODUCE = ['tomato', 'onion', 'pepper', 'parsley', 'egg', 'milk', 'cheese', 'date', 'olive', 'walnut', 'banana', 'grape', 'corn', 'strawberry'];
 
-function wiggle(el) { el.classList.remove('wig'); void el.offsetWidth; el.classList.add('wig'); beep(200); }
+function wiggle(el) { el.classList.remove('wig'); void el.offsetWidth; el.classList.add('wig'); sfx('oops'); }
 
 function market() {
   const stall = shuffle(PRODUCE.slice()).slice(0, 6);
@@ -11,14 +11,14 @@ function market() {
   screen(`<h2>${art('basket', 44)} Pazar</h2><div class="bubble">Listedekileri sepete koyalım</div>
     <div class="list">${wanted.map(w => `<div class="item" id="w-${w.key}">${art(w.key, 52)}<b>${w.need}</b></div>`).join('')}</div>
     <div class="choices">${stall.map(k => `<button class="card" id="m-${k}"><b>${art(k)}</b>${NAMES[k]}</button>`).join('')}</div>
-    <div class="table" id="basket">${art('basket')}</div><button class="big" id="hear">${art('ear')} Listeyi dinle</button>`);
+    <div class="basket" id="basket">${art('basket')}</div><button class="big" id="hear">${art('ear')} Listeyi dinle</button>`, 'bazaar');
   const readList = () => say(wanted.map(w => `${NUMBER_WORDS[w.need]} ${NAMES[w.key]}`).join(', ') + ' alalım');
   readList();
   on('hear', readList);
   stall.forEach(k => on('m-' + k, () => {
     const w = wanted.find(x => x.key === k);
     if (!w || w.got === w.need) { if (wanted.some(x => x.got < x.need)) { run.mistakes++; wiggle($('m-' + k)); } return; }
-    w.got++; beep(500 + w.got * 150); say(NUMBER_WORDS[w.got]);
+    w.got++; beep(500 + w.got * 150); fly(k, $('m-' + k), $('basket')); say(NUMBER_WORDS[w.got]);
     $('basket').insertAdjacentHTML('beforeend', art(k));
     $('w-' + k).querySelector('b').textContent = w.need - w.got || '✓';
     if (wanted.every(x => x.got === x.need)) later(marketDone, 800);
@@ -28,8 +28,9 @@ function marketDone() {
   if (!run) return;
   const stars = run.mistakes === 0 ? 3 : run.mistakes < 3 ? 2 : 1;
   save.stars += stars; store(); run = null;
-  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chef()}<div class="bubble">Alışveriş tamam. Hayırlı işler!</div>
-    <button class="big" id="again">Yine pazara</button><button class="big" id="hub">Ana sayfa</button>`);
+  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">Alışveriş tamam. Hayırlı işler!</div>
+    <button class="big" id="again">Yine pazara</button><button class="big" id="hub">Ana sayfa</button>`, 'party');
+  confetti();
   say('Alışveriş tamam. Aferin!');
   on('again', market); on('hub', start);
 }
