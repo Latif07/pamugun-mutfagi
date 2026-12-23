@@ -32,17 +32,38 @@ const face = (x, y, s = 1) => `<g class="eyes">${eye(x - 10 * s, y, 4.2 * s)}${e
 const bowl = (food, side) => floor(91, 36) + shape('M8 48h84q-3 42-42 42T8 48z', g(side)) + oval(50, 48, 42, 13, g('white')) + oval(50, 49, 36, 9, g(food)) + shine(22, 66, 4, 11, 30);
 const steam = `<g class="puff">${line('M36 30q-9-8 0-16M52 26q-9-9 0-19M68 30q-9-8 0-16', '#fff', 6)}</g>`;
 
-// Elif: pigtails, chef hat, apron with a tulip.
-const elif = floor(96, 32) +
-  shape('M36 94v-6h11v6q-6 4-11 0zM53 94v-6h11v6q-5 4-11 0z', g('red')) +
-  line('M33 68q-14 2-17-13', '#f7b98c', 8) + line('M67 68q14 4 16 16', '#f7b98c', 8) + dot(16, 54, 5.5, g('skin')) + dot(83, 85, 5.5, g('skin')) +
-  shape('M37 60h26l13 29q-26 9-52 0z', g('teal')) + shape('M42 66h16l5 23q-13 3-26 0z', g('cream')) +
-  shape('M46 74l4 3 4-3q1 9-4 9t-4-9z', g('red')) +
-  oval(19, 50, 9, 15, g('hair'), 28) + oval(81, 50, 9, 15, g('hair'), -28) + dot(23, 39, 5, g('pink')) + dot(77, 39, 5, g('pink')) +
-  oval(50, 42, 28, 26, g('skin')) +
-  shape('M21 46q-4-32 29-32t29 32q-14-3-19-19q-13 18-39 19z', g('hair')) +
-  shape('M33 20q-17-3-9-16q7-8 17-2q9-11 20 0q11-6 17 3q6 13-10 15q-17-5-35 0z', g('white')) + line('M38 12v7M50 10v8M62 12v7', '#c9d5e6', 2) +
-  face(50, 44);
+// Elif, about nine: side ponytail, tulip apron and a wooden spoon.
+const elif = (() => {
+  const skin = '#fbcba4';
+  const limb = (d, w = 5) => line(d, INK, w + 3.6) + line(d, skin, w);
+  const hand = (x, y) => dot(x, y, 3.8, g('skin'));
+  const eyes = `<g class="eyes">${eye(43.5, 34, 2.9)}${eye(56.5, 34, 2.9)}</g>`;
+  return floor(96, 25) +
+    // ponytail behind the head
+    shape('M65 23q21-3 20 17q0 11 8 17q-17 3-21-12q-2-9-10-12z', g('hair')) +
+    // legs and shoes
+    limb('M43 76v15', 5.5) + limb('M57 76v15', 5.5) +
+    shape('M36 96q-1-7 7-7h4v7zM64 96q1-7-7-7h-4v7z', g('red')) +
+    // raised spoon and arms
+    line('M21 56L14 31', INK, 6) + line('M21 56L14 31', '#d08c48', 2.8) + oval(12.5, 26, 5.5, 8, g('wood'), -16) +
+    limb('M39 56Q27 66 21 53') + limb('M61 56q11 7 12 21') + hand(21, 53) + hand(73, 78) +
+    // dress, sleeves, apron
+    shape('M41 49h18q6 2 7 8l-5 3 6 21q-17 6-34 0l6-21-5-3q1-6 7-8z', g('teal')) +
+    shape('M44 51v10h-5l-4 20q15 5 30 0l-4-20h-5V51', g('cream')) + line('M39 62q11 3 22 0', '#e5323d', 2.6) +
+    shape('M45.5 68l2.5 2 2-3 2 3 2.5-2q1 8-4.5 8t-4.5-8z', g('red')) + line('M50 76v3', '#2f7a36', 2) +
+    // head
+    `<g transform="translate(50 52.2) scale(1.05) translate(-50 -50)">` +
+    dot(32.5, 35, 3.6, g('skin')) + dot(67.5, 35, 3.6, g('skin')) +
+    shape('M33 29q0-13 17-13t17 13q1 21-17 21t-17-21z', g('skin')) +
+    shape('M32 36q-4-22 18-22t18 22q-4-4-5-12q-13 1-20-5q-3 8-11 17z', g('hair')) +
+    dot(68, 24, 3.6, g('pink')) +
+    // chef hat
+    shape('M37 17q-11-2-7-10q5-6 12-2q7-7 16 0q8-4 12 2q4 8-7 10q-13-3-26 0z', g('white')) + line('M43 10v5M50 8v6M57 10v5', '#c9d5e6', 1.5) +
+    // face
+    eyes + line('M40 29.5q3-2 6.5-.5M53.5 29q3.5-1.5 6.5.5', '#6d3418', 1.5) + line('M49 39q1 1 2 0', '#c9795a', 1.4) +
+    shape('M44.5 42q5.5 2 11 0q-1 5-5.5 5t-5.5-5z', '#b3303a') +
+    bare(oval(39, 40.5, 3.2, 2, '#ff6f7d') + oval(61, 40.5, 3.2, 2, '#ff6f7d')).replace(/\/>/g, ' opacity=".5"/>') + '</g>';
+})();
 
 // Pamuk the cat.
 const cat = floor(94, 34) +

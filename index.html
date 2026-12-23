@@ -70,9 +70,11 @@ function screen(html, place = 'home') {
 function on(id, fn) { $(id).onclick = fn; }
 function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); }
 
+// Meals are counted separately from the 30-day table counter, so stickers are never lost.
+const mealCount = () => save.meals ?? save.day - 1;
 function start() {
   run = null;
-  const got = STICKERS.slice(0, Math.min(STICKERS.length, save.day - 1)).map(k => art(k)).join('');
+  const got = STICKERS.slice(0, mealCount()).map(k => art(k)).join('');
   screen(`<h1><em>Pamuğun</em><br>Mutfağı</h1>${windowView()}${chefs()}<p>Selamün aleyküm! Bugün ne yapalım?</p><div class="grid three"><button class="card" id="go"><b>${art('soup')}</b>Yemek yap</button><button class="card" id="shop"><b>${art('basket')}</b>Pazar</button><button class="card" id="decorate"><b>${art('gift')}</b>Mutfağım</button></div><div class="stickers">${got}</div>`);
   on('go', cuisines); on('shop', market); on('decorate', () => kitchen());
 }
@@ -180,11 +182,12 @@ function finish(name) {
   const stars = run.mistakes === 0 ? 3 : run.mistakes < 3 ? 2 : 1;
   const d = run.dish, cuisine = run.cuisine;
   save.stars += stars; save.done[d.id] = Math.max(save.done[d.id] || 0, stars);
-  const sticker = STICKERS[(save.day - 1) % STICKERS.length];
+  save.meals = mealCount() + 1;
+  const sticker = STICKERS[save.meals - 1];
   const last = save.day >= 30;
   save.day = last ? 1 : save.day + 1;
   store(); run = null;
-  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`, 'party');
+  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div>${sticker ? `<p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>` : ''}${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`, 'party');
   sfx('yay'); confetti();
   on('again', () => menu(cuisine));
 }
