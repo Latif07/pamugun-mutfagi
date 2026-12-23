@@ -8,8 +8,11 @@
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
 - **Karakterler:** yemeğe Beyza, Yunus, Baba ya da Anne yardım eder; karıştırır, yer, el sallar.
 - **Dolabım:** Beyza, Yunus, Baba ve Anne için başlık, kıyafet, önlük ve toka (yıldız ya da oyunda kazanılan elmasla açılır, önce denenebilir); ten, saç ve gözlük seçimi ücretsiz.
-- **Okumayı bilmeyenler için:** dokunulan düğme adını söyler; karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
+- **Okumayı bilmeyenler için:** Anne-Baba Köşesi'nden **Seslendirme** açılırsa ekranlar okunur ve dokunulan düğme adını söyler (başlangıçta kapalı; üstteki tekrar dinle düğmesi her zaman okur); karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
+- **Ana ekran:** gezinen kediler, Beyza'nın yemek fikri balonu (dokununca o yemeğe gider) ve oyun için yazılmış fon müziği (kapatılabilir).
+- **Beyza'yı doyurma:** sofrada son pişirilen yemekler durur; dokunarak ya da sürükleyerek Beyza'ya verilir.
+- **Paket Servis:** sipariş götürerek ve yemek yaparak oyun içi altın kazanılır, altınla eve yemek söylenir (gerçek para yok).
 - **Dekor ve eşleştirme oyunu.**
 - **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.
 

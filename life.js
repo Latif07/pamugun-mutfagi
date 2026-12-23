@@ -85,7 +85,10 @@ function parents() {
     <p><b>Oruç:</b> Çocuklar oruçla yükümlü değildir; oyun oruç tutmaya yönlendirmez.</p>
     <p><b>Gizlilik:</b> Reklam ve satın alma yok. İlerleme yalnız bu cihazda saklanır.</p></div>
     <p><b>Zorluk:</b></p><div class="levels"><button class="quiet${save.hard ? '' : ' used'}" id="easy">Kolay</button><button class="quiet${save.hard ? ' used' : ''}" id="hard">Zor</button></div>
+    <p><b>Seslendirme:</b></p><div class="levels"><button class="quiet${save.voice ? '' : ' used'}" id="voiceoff">Kapalı</button><button class="quiet${save.voice ? ' used' : ''}" id="voiceon">Açık</button></div>
     <button class="big" id="hub">Geri</button>`, 'cook');
+  on('voiceoff', () => { save.voice = false; store(); say(''); parents(); });
+  on('voiceon', () => { save.voice = true; store(); parents(); });
   on('easy', () => { save.hard = false; store(); parents(); });
   on('hard', () => { save.hard = true; store(); parents(); });
   on('hub', start);

@@ -163,6 +163,8 @@ const ART = {
   baklava: floor(88, 42) + oval(50, 72, 46, 17, g('white')) + [[30, 54], [58, 48], [46, 66]].map(([x, y]) => shape(`M${x} ${y - 14}l22 12-22 12-22-12z`, g('bread')) + shape(`M${x - 22} ${y - 2}l22 12 22-12v7l-22 12-22-12z`, g('wood')) + dot(x, y - 3, 4.5, g('green'))).join(''),
   cookie: floor(90, 40) + dot(36, 58, 26, g('bread')) + shape('M70 24l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z', g('gold')) + bare([[28, 50], [44, 62], [30, 70], [46, 46]].map(([x, y]) => dot(x, y, 4, '#6d3418')).join('')),
   apron: shape('M34 18h32v18l12 6-6 48H28l-6-48 12-6z', g('cream')) + line('M26 50h48', '#e5323d', 5),
+  coin: dot(50, 52, 38, g('gold')) + dot(50, 52, 27, g('yellow')) + shape('M50 34l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z', g('gold')) + shine(34, 36, 5, 10, 40),
+  scooter: shape('M14 62q4-18 26-16h14l8 16h12q2-20 8-30h8l-4 34q-2 8-12 8H24q-10 0-10-12z', g('red')) + shape('M4 30h30v22H4z', g('yellow')) + line('M4 40h30', '#c9741f', 2) + line('M80 32l-10-6', INK, 6) + dot(26, 78, 13, g('dark')) + dot(26, 78, 5, g('steel')) + dot(78, 78, 13, g('dark')) + dot(78, 78, 5, g('steel')),
 };
 
 function art(key, size = '1em') {

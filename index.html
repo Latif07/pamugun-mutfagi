@@ -32,6 +32,10 @@
 <script src="play.js"></script>
 <script src="touch.js"></script>
 <script src="offline.js"></script>
+<script src="music.js"></script>
+<script src="friends.js"></script>
+<script src="delivery.js"></script>
+<script src="feed.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -72,10 +76,11 @@ if (save.outfits?.ali) { save.outfits.yunus = save.outfits.ali; delete save.outf
 let run = null, timer = null, pending = null;
 
 function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
-function say(text) {
+// Reading aloud is off unless switched on in the parents' corner; a press on "listen" always speaks.
+function say(text, asked) {
   try {
     speechSynthesis.cancel();
-    if (!save.mute) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(trSpeech(text)), {lang: isEnglish() ? 'en-GB' : 'tr-TR', rate:.9}));
+    if (!save.mute && (save.voice || asked)) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(trSpeech(text)), {lang: isEnglish() ? 'en-GB' : 'tr-TR', rate:.9}));
   } catch (e) {}
 }
 function later(fn, ms) { pending = setTimeout(fn, ms); }
@@ -87,6 +92,7 @@ function screen(html, place = 'home') {
   document.title = "Beyza's Kitchen";
   ART.beyza = kid('beyza');
   main.innerHTML = html;
+  showStrollers(false);
   narrate();
   scrollTo(0, 0);
 }
@@ -103,23 +109,25 @@ const mealCount = () => save.meals ?? save.day - 1;
 function start() {
   run = null;
   const got = STICKERS.slice(0, mealCount()).map(k => art(k)).join('');
-  const item = (id, icon, name, cls = '') => `<button class="menu${cls}" id="${id}"><b>${art(icon)}</b><span>${name}</span></button>`;
+  const item = (id, icon, name, cls = '', gold) => `<button class="menu${cls}" id="${id}">${gold === undefined ? '' : `<small class="gold">${art('coin')}${gold}</small>`}<b>${art(icon)}</b><span>${name}</span></button>`;
   const place = p => item('pl-' + p.id, p.icon, p.name);
   screen(`<h1 translate="no"><em>Beyza's</em> Kitchen</h1>
     <div class="hub">
-      <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'stall', 'Bakkal')}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}</nav>
+      <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'stall', 'Bakkal')}${item('paket', 'scooter', 'Paket', '', coins())}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}</nav>
       <div class="stagehome">
-        ${catIsHungry() ? `<button class="meow" id="feed">${art('fish')} Miyav! Acıktım!</button>` : '<p>Selamün aleyküm!</p>'}
+        ${thought()}
         ${chefs('wave', '', 'beyza')}
-        <div class="feast">${art('soup')}${art('baklava')}${art('fruit')}${art('pide')}${art('icecream')}</div>
+        <p class="yum" id="yum" hidden></p>
+        ${feast()}
         <div class="stickers">${got}</div>
       </div>
       <nav class="side">${item('decorate', 'lantern', 'Dekor')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyun')}${place(PLACES[3])}</nav>
     </div>
-    <div class="cta"><button class="big alt" id="feedcat">${art('cat')} Pamuk'u besle</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
-    <div class="foot"><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
-  if ($('feed')) on('feed', catKitchen);
-  on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('pairs', pairs);
+    <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${art('cat')} Pamuk'u besle${catIsHungry() ? '<i class="badge">Miyav!</i>' : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
+    <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
+  showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
+  on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
+  on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('paket', delivery); on('pairs', pairs);
   on('wardrobe', () => closet()); on('daily', wheel); on('decorate', () => kitchen());
   PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
   on('lang', () => { save.lang = isEnglish() ? 'tr' : 'en'; store(); start(); });
@@ -244,9 +252,9 @@ function finish(name) {
   const sticker = STICKERS[save.meals - 1];
   const last = save.day >= 30;
   save.day = last ? 1 : save.day + 1;
-  store(); run = null;
+  servePlate(d.icon); earn(3); run = null;
   const enough = ++mealsThisSession >= 3;
-  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div>${sticker ? `<p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>` : ''}${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}${enough ? '<div class="bubble">Çok güzel pişirdin! Mutfağı toplayalım mı?</div><button class="big" id="rest">Toplayalım</button><button class="quiet" id="again">Bir tane daha</button>' : '<button class="big" id="again">Yeni yemek</button>'}`, 'party');
+  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>${art('coin')} 3 altın kazandın!</p>${sticker ? `<p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>` : ''}${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}${enough ? '<div class="bubble">Çok güzel pişirdin! Mutfağı toplayalım mı?</div><button class="big" id="rest">Toplayalım</button><button class="quiet" id="again">Bir tane daha</button>' : '<button class="big" id="again">Yeni yemek</button>'}`, 'party');
   sfx('yay'); confetti();
   on('again', () => menu(cuisine));
   if (enough) on('rest', restTime);
@@ -254,7 +262,7 @@ function finish(name) {
 function muteIcon() { $('mute').innerHTML = art(save.mute ? 'muted' : 'speaker'); }
 function homeIcon() { $('home').innerHTML = art('home'); }
 $('replay').innerHTML = art('replay');
-on('replay', () => say(spoken));
+on('replay', () => say(spoken, true));
 on('mute', () => { save.mute = !save.mute; store(); muteIcon(); if (save.mute) say(''); });
 let armed = 0;
 on('home', () => {

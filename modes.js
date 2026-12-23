@@ -10,7 +10,7 @@ function market() {
     <div class="list">${wanted.map(w => `<div class="item" id="w-${w.key}">${art(w.key, 52)}<b>${w.need}</b></div>`).join('')}</div>
     <div class="choices">${stall.map(k => `<button class="card" id="m-${k}"><b>${art(k)}</b>${NAMES[k]}</button>`).join('')}</div>
     <div class="basket" id="basket">${art('basket')}</div><button class="big" id="hear">${art('ear')} Listeyi dinle</button>`, 'bazaar');
-  const readList = () => say(wanted.map(w => `${NUMBER_WORDS[w.need]} ${NAMES[w.key]}`).join(', ') + ' alalım');
+  const readList = asked => say(wanted.map(w => `${NUMBER_WORDS[w.need]} ${NAMES[w.key]}`).join(', ') + ' alalım', asked === true);
   readList();
   on('hear', readList);
   stall.forEach(k => on('m-' + k, () => {
