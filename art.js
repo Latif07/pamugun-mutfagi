@@ -184,6 +184,11 @@ const ART = {
     cutmoon: 'M64 8q-30 8-30 42t30 42q-52 8-52-42t52-42z', cutflower: 'M50 30q4-30 22-16t2 26q30 4 16 22t-26 2q4 30-14 28t-14-28q-22 16-28-4t20-24q-18-24 2-30t20 24z',
     cutround: 'M50 10a40 40 0 1 1-.1 0z',
   }).flatMap(([k, d]) => [[k, shape(d, g('cream'))], ['baked-' + k, shape(d, g('bread'))]])),
+  soil: shape('M16 62h68l-8 30H24z', g('orange')) + shape('M11 52h78v13H11z', g('orange')) + oval(50, 53, 33, 6, g('brown')),
+  seedmound: oval(50, 50, 18, 9, g('brown')) + oval(50, 46, 6, 4, g('cream')),
+  sprout: line('M50 54V34', '#3f9d3a', 5) + oval(39, 32, 12, 7, g('green'), 28) + oval(61, 32, 12, 7, g('green'), -28),
+  bush: line('M50 54V20', '#3f9d3a', 5) + [[36, 42, 30], [64, 42, -30], [35, 26, 30], [65, 26, -30]].map(([x, y, a]) => oval(x, y, 14, 8, g('green'), a)).join('') + oval(50, 16, 9, 11, g('green')),
+  album: shape('M16 12h60q8 0 8 8v60q0 8-8 8H16z', g('pink')) + line('M28 12v76', '#c23a6e', 4) + shape('M38 28h36v36H38z', g('white')) + dot(56, 47, 10, g('yellow')) + dot(52, 45, 1.8, INK) + dot(60, 45, 1.8, INK) + line('M51 50q5 5 10 0', INK, 2),
 };
 
 function art(key, size = '1em') {

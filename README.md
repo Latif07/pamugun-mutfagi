@@ -14,6 +14,8 @@
 - **Ana ekran:** gezinen kediler, Beyza'nın yemek fikri balonu (dokununca o yemeğe gider) ve oyun için yazılmış fon müziği (kapatılabilir).
 - **Beyza'yı doyurma:** sofrada son pişirilen yemekler durur; dokunarak ya da sürükleyerek Beyza'ya verilir.
 - **Atölye:** kurabiyeye şekil verip süsleme, pankek ve krep yapıp üstünü donatma, meyve parçalarıyla serbest resim.
+- **Bahçe:** tohum ekilir, sulanır, olgunlaşınca toplanır (bekleme yok, hiçbir şey solmaz).
+- **Albümüm:** atölyede yapılan kurabiye, krep ve meyve resimleri cihazda saklanır.
 - **Paket Servis:** sipariş götürerek ve yemek yaparak oyun içi altın kazanılır, altınla eve yemek söylenir (gerçek para yok).
 - **Dekor ve eşleştirme oyunu.**
 - **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.

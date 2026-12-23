@@ -62,14 +62,14 @@ function decorate(kind) {
     screen(`<h2>Çok güzel olmuş!</h2>${showMade(base, html)}<button class="big" id="go-table">Sofraya götür</button>`, 'party');
     sfx('yay'); confetti(30); on('go-table', finish);
   };
-  if (kind !== 'cookie') return canvas({title: 'Üstünü süsle', base: kind, tray: TOPPINGS, pieces: [], doneText: 'Bitti!', done: html => admire(kind, html)});
   const pieces = [];
+  if (kind !== 'cookie') return canvas({title: 'Üstünü süsle', base: kind, tray: TOPPINGS, pieces, doneText: 'Bitti!', done: html => { keepPicture(kind, pieces); admire(kind, html); }});
   canvas({title: 'Hamurdan şekil kes', base: 'dough', tray: SHAPES, pieces, doneText: 'Fırına ver', done: html => {
     screen(`<h2>Fırında pişiyor...</h2><div class="oven">${showMade('dough', html)}</div>`, 'cook');
     sfx('chime');
     later(() => {
       pieces.forEach(p => { p.baked = true; });
-      canvas({title: 'Kurabiyeleri süsle', base: 'oventray', tray: COOKIE_TOPPINGS, pieces, doneText: 'Bitti!', done: end => admire('oventray', end)});
+      canvas({title: 'Kurabiyeleri süsle', base: 'oventray', tray: COOKIE_TOPPINGS, pieces, doneText: 'Bitti!', done: end => { keepPicture('oventray', pieces); admire('oventray', end); }});
     }, 2500);
   }});
 }
@@ -83,7 +83,9 @@ function workshop() {
 }
 function fruitPlate() {
   run = null;
-  canvas({title: 'Meyvelerle resim yap', base: 'fruitplate', tray: FRUIT, pieces: [], doneText: 'Bitti!', done: html => {
+  const pieces = [];
+  canvas({title: 'Meyvelerle resim yap', base: 'fruitplate', tray: FRUIT, pieces, doneText: 'Bitti!', done: html => {
+    keepPicture('fruitplate', pieces);
     screen(`<h2>Ne güzel bir tabak!</h2>${showMade('fruitplate', html)}<div class="friends"><span id="eater">${figure('beyza', 'wave')}</span></div>
       <button class="big" id="eat-plate">Beyza'ya ver</button><button class="quiet" id="again">Yeni tabak</button>`, 'party');
     sfx('yay'); confetti(30);
