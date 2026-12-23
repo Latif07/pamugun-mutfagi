@@ -246,3 +246,4 @@ main:has(.hub){padding-top:1.2rem}
 @media (orientation:landscape) and (max-height:900px){main,main:has(.hub){padding-top:.8rem}.stagehome .friends{margin-top:1.2rem}.hub{grid-template-columns:6rem 1fr 6rem}.feast{max-width:22rem}}
 .meow{white-space:nowrap;font-size:1.05rem}
 @media (max-width:380px){#app{padding-left:.5rem;padding-right:.5rem}header{gap:.15rem;font-size:.95rem}.pill{min-width:44px;min-height:46px;padding:.2rem .4rem}.pill .art{width:1.3rem;height:1.3rem}.meow{font-size:.9rem;padding:.2rem .5rem}.meow .art{display:none}.cta .big{font-size:1rem;white-space:nowrap}.cta .art{width:1.6rem;height:1.6rem}}
+.helpers{gap:.4rem}.helper{min-width:0}.helper .kid{width:100%;max-width:5.6rem;height:auto;aspect-ratio:1}

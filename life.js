@@ -1,7 +1,7 @@
 // Everyday life around the kitchen: who is helping, the hungry cat, snack breaks, rest time and the parents' corner.
 let mealsThisSession = 0;
 const today = () => new Date().toDateString();
-const helper = () => PEOPLE[save.helper] ? save.helper : 'elif';
+const helper = () => PEOPLE[save.helper] ? save.helper : 'beyza';
 const catIsHungry = () => save.catFed !== today();
 
 const helperPicker = () => `<div class="helpers">${Object.entries(PEOPLE).map(([id, p]) =>

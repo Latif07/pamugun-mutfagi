@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pamuğun Mutfağı</title>
+<title>Beyza's Kitchen</title>
 <meta name="claude:search" content="Çocuklar için Türkçe yemek yapma oyunu. Türk mutfağı ve Müslüman ülkelerden yemekler pişirilir, Ramazan özel bölümünde iftar sofrası kurulur, pazar alışverişi yapılır ve mutfak süslenir. Reklamsız, satın almasız, sevimli ve renkli.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -57,6 +57,10 @@ const $ = id => document.getElementById(id);
 const main = $('main');
 let save = {day:1, stars:0, done:{}};
 try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+// Saves made before the friends were renamed keep their helper and outfits.
+const RENAMED = {elif: 'beyza', ali: 'yunus'};
+if (RENAMED[save.helper]) save.helper = RENAMED[save.helper];
+if (save.outfits?.ali) { save.outfits.yunus = save.outfits.ali; delete save.outfits.ali; }
 let run = null, timer = null, pending = null;
 
 function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
@@ -72,8 +76,8 @@ function screen(html, place = 'home') {
   $('day').innerHTML = `${art('moon')} Sofra ${save.day}`;
   $('stars').innerHTML = `${art('star')} ${save.stars} ${art('gem')} ${save.gems || 0}`;
   document.documentElement.lang = isEnglish() ? 'en-GB' : 'tr';
-  document.title = tr('Pamuğun Mutfağı');
-  ART.elif = kid('elif');
+  document.title = "Beyza's Kitchen";
+  ART.beyza = kid('beyza');
   main.innerHTML = html;
   narrate();
   scrollTo(0, 0);
@@ -93,12 +97,12 @@ function start() {
   const got = STICKERS.slice(0, mealCount()).map(k => art(k)).join('');
   const item = (id, icon, name, cls = '') => `<button class="menu${cls}" id="${id}"><b>${art(icon)}</b><span>${name}</span></button>`;
   const place = p => item('pl-' + p.id, p.icon, p.name);
-  screen(`<h1><em>Pamuğun</em> Mutfağı</h1>
+  screen(`<h1 translate="no"><em>Beyza's</em> Kitchen</h1>
     <div class="hub">
       <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'stall', 'Bakkal')}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}</nav>
       <div class="stagehome">
         ${catIsHungry() ? `<button class="meow" id="feed">${art('fish')} Miyav! Acıktım!</button>` : '<p>Selamün aleyküm!</p>'}
-        ${chefs()}
+        ${chefs('wave', '', 'beyza')}
         <div class="feast">${art('soup')}${art('baklava')}${art('fruit')}${art('pide')}${art('icecream')}</div>
         <div class="stickers">${got}</div>
       </div>

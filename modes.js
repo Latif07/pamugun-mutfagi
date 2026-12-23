@@ -62,7 +62,7 @@ function room() {
     ${has.shelf ? '<rect x="245" y="120" width="100" height="10" rx="4" fill="#a9713f"/>' + place('teapot', 270, 76, 52) : ''}
     ${has.plant ? place('tulip', 6, 130, 70) + '<path d="M22 180h38l-6 32H28z" fill="#e07a4f" stroke="#5a3a2e" stroke-width="3"/>' : ''}
     ${has.cushion ? '<ellipse cx="262" cy="212" rx="46" ry="14" fill="#8e5ea2" stroke="#5a3a2e" stroke-width="3"/>' : ''}
-    ${place('elif', 100, 96, 122)}${place('cat', 222, 134, 82)}
+    ${place('beyza', 100, 96, 122)}${place('cat', 222, 134, 82)}
   </svg>`;
 }
 function kitchen(message = 'Mutfağını süsle!') {

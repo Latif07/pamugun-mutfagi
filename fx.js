@@ -53,7 +53,7 @@ function windowView() {
     shape('M6 6h288v14H6z', g('wood')), 'window');
 }
 
-const chefs = (pose = 'wave', extra = '') => `<div class="friends"><span class="bob" id="eater" role="img" aria-label="${PEOPLE[helper()].name}">${figure(helper(), pose)}</span>${extra}<button class="pet bob" aria-label="Pamuk'u sev">${art('cat', '100%')}</button></div>`;
+const chefs = (pose = 'wave', extra = '', who = helper()) => `<div class="friends"><span class="bob" id="eater" role="img" aria-label="${PEOPLE[who].name}">${figure(who, pose)}</span>${extra}<button class="pet bob" aria-label="Pamuk'u sev">${art('cat', '100%')}</button></div>`;
 
 // ---------- Vessels: a 200x150 drawing with a mouth the ingredients drop into ----------
 const flames = () => `<g class="flames">${spread(5, i => `<g transform="translate(${48 + i * 21} 126)"><g class="flame">${art('fire', 26)}</g></g>`)}</g>`;

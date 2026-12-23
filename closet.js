@@ -2,7 +2,7 @@
 const TABS = [['hat', 'Başlık'], ['top', 'Kıyafet'], ['apron', 'Önlük'], ['clip', 'Toka'], ['look', 'Görünüş']];
 const WARDROBE = [
   {slot: 'hat', id: 'chef', name: 'Aşçı şapkası'},
-  {slot: 'hat', id: 'scarf', name: 'Başörtüsü', only: 'elif'},
+  {slot: 'hat', id: 'scarf', name: 'Başörtüsü', only: ['beyza', 'anne']},
   {slot: 'hat', id: 'bunny', name: 'Tavşan başlığı', stars: 3},
   {slot: 'hat', id: 'dino', name: 'Dinozor başlığı', stars: 7},
   {slot: 'hat', id: 'chick', name: 'Civciv başlığı', stars: 10},
@@ -21,10 +21,10 @@ const WARDROBE = [
   {slot: 'apron', id: 'heart', name: 'Kalpli önlük', stars: 11},
   {slot: 'apron', id: 'strawberry', name: 'Çilekli önlük', gems: 3},
   {slot: 'apron', id: 'star', name: 'Yıldızlı önlük', gems: 5},
-  {slot: 'clip', id: 'dot', name: 'Boncuk toka', only: 'elif'},
-  {slot: 'clip', id: 'bow', name: 'Kurdele', stars: 5, only: 'elif'},
-  {slot: 'clip', id: 'flower', name: 'Çiçek toka', stars: 14, only: 'elif'},
-  {slot: 'clip', id: 'crown', name: 'Taç', gems: 8, only: 'elif'},
+  {slot: 'clip', id: 'dot', name: 'Boncuk toka', only: 'beyza'},
+  {slot: 'clip', id: 'bow', name: 'Kurdele', stars: 5, only: 'beyza'},
+  {slot: 'clip', id: 'flower', name: 'Çiçek toka', stars: 14, only: 'beyza'},
+  {slot: 'clip', id: 'crown', name: 'Taç', gems: 8, only: 'beyza'},
   // How someone looks is always free.
   {slot: 'skin', id: 'light', name: 'Açık ten', tab: 'look'},
   {slot: 'skin', id: 'peach', name: 'Buğday ten', tab: 'look'},
@@ -38,16 +38,17 @@ const WARDROBE = [
   {slot: 'glasses', id: 'round', name: 'Gözlüklü', tab: 'look'},
 ];
 const DEFAULTS = {
-  elif: {hat: 'chef', dress: 'teal', apron: 'tulip', clip: 'dot', skin: 'light', hair: 'hair', glasses: 'none'},
-  ali: {hat: 'chef', dress: 'yellow', apron: 'plain', skin: 'tan', hair: 'dark', glasses: 'none'},
+  beyza: {hat: 'chef', dress: 'teal', apron: 'tulip', clip: 'dot', skin: 'light', hair: 'hair', glasses: 'none'},
+  yunus: {hat: 'chef', dress: 'yellow', apron: 'plain', skin: 'tan', hair: 'dark', glasses: 'none'},
+  anne: {hat: 'chef', dress: 'purple', apron: 'plain', skin: 'light', hair: 'dark', glasses: 'none'},
   baba: {hat: 'chef', dress: 'blue', apron: 'plain', skin: 'peach', hair: 'dark', glasses: 'none'},
 };
-const outfitOf = who => (who === 'elif' ? save.outfit : save.outfits?.[who]) || {};
+const outfitOf = who => (who === 'beyza' ? save.outfit : save.outfits?.[who]) || {};
 const wearingFor = (who, slot) => outfitOf(who)[slot] || DEFAULTS[who][slot];
-const wearing = slot => wearingFor('elif', slot);
+const wearing = slot => wearingFor('beyza', slot);
 function putOn(who, slot, id) {
   const next = {...outfitOf(who), [slot]: id};
-  if (who === 'elif') save.outfit = next; else save.outfits = {...save.outfits, [who]: next};
+  if (who === 'beyza') save.outfit = next; else save.outfits = {...save.outfits, [who]: next};
 }
 const locked = item => !!(item.stars || item.gems);
 const owns = item => !locked(item) || (item.stars && save.stars >= item.stars) || (save.owned || []).includes(item.slot + ':' + item.id);
@@ -61,10 +62,10 @@ function iconFor(item) {
 }
 
 let trying = null;
-function closet(message = 'Ne giyeyim?', who = 'elif', tab = 'hat') {
+function closet(message = 'Ne giyeyim?', who = 'beyza', tab = 'hat') {
   run = null; trying = null;
-  const items = WARDROBE.filter(item => (item.tab || item.slot) === tab && (!item.only || item.only === who));
-  const tabs = TABS.filter(([id]) => who === 'elif' || id !== 'clip');
+  const items = WARDROBE.filter(item => (item.tab || item.slot) === tab && (!item.only || [].concat(item.only).includes(who)));
+  const tabs = TABS.filter(([id]) => who === 'beyza' || id !== 'clip');
   screen(`<h2>Dolabım</h2><div class="chips">${Object.entries(PEOPLE).map(([id, p]) => `<button class="chip${id === who ? ' used' : ''}" id="who-${id}">${p.name}</button>`).join('')}</div>
     <div class="friends"><span class="mirror" id="mirror">${figure(who, 'wave')}</span></div><div class="bubble" id="note">${message}</div>
     <div class="chips">${tabs.map(([id, name]) => `<button class="chip${id === tab ? ' used' : ''}" id="tab-${id}">${name}</button>`).join('')}</div>

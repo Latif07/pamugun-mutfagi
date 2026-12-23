@@ -1,13 +1,13 @@
-# Pamuğun Mutfağı
+# Beyza's Kitchen
 
-Çocuklar için küçük bir yemek yapma oyunu. Elif ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Türkçe ve İngiliz İngilizcesi. Reklam, gerçek parayla satın alma ve veri toplama yoktur; ilerleme yalnız cihazda saklanır.
+Çocuklar için küçük bir yemek yapma oyunu. Beyza ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Türkçe ve İngiliz İngilizcesi. Reklam, gerçek parayla satın alma ve veri toplama yoktur; ilerleme yalnız cihazda saklanır.
 
 ## Neler var
 - **Mutfaklar:** Türk Mutfağı, Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
 - **Yerler:** Pazar, Bakkal, Piknik, Kamp, Tatlıcı, Bayram.
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
-- **Karakterler:** yemeğe Elif, Ali ya da Baba yardım eder; karıştırır, yer, el sallar.
-- **Dolabım:** Elif, Ali ve Baba için başlık, kıyafet, önlük ve toka (yıldız ya da oyunda kazanılan elmasla açılır, önce denenebilir); ten, saç ve gözlük seçimi ücretsiz.
+- **Karakterler:** yemeğe Beyza, Yunus, Baba ya da Anne yardım eder; karıştırır, yer, el sallar.
+- **Dolabım:** Beyza, Yunus, Baba ve Anne için başlık, kıyafet, önlük ve toka (yıldız ya da oyunda kazanılan elmasla açılır, önce denenebilir); ten, saç ve gözlük seçimi ücretsiz.
 - **Okumayı bilmeyenler için:** dokunulan düğme adını söyler; karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
 - **Dekor ve eşleştirme oyunu.**

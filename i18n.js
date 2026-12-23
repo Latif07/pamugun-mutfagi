@@ -1,13 +1,13 @@
 // British English. The game is written in Turkish; when English is chosen every text that
 // reaches the page or the voice is swapped here, so the screens need no second copy.
 const EN = {
-  'Pamuğun': "Pamuk's", 'Mutfağı': 'Kitchen', 'Pamuğun Mutfağı': "Pamuk's Kitchen",
+  
   'Sofra': 'Table', 'Çık?': 'Leave?',
   'Selamün aleyküm! Bugün ne yapalım?': 'Assalamu alaikum! What shall we do today?',
   'Miyav! Acıktım!': "Miaow! I'm hungry!", 'Yemek yap': 'Cook', 'Pazar': 'Market', 'Mutfağım': 'My kitchen', 'Dolabım': 'My wardrobe', 'Günlük Çark': 'Daily wheel',
   'Anne-Baba Köşesi': "Parents' corner", 'Hangi mutfak?': 'Which kitchen?', 'Türk Mutfağı': 'Turkish kitchen', 'Dünya Sofraları': 'Tables of the world',
   'Ramazan Özel': 'Ramadan special', 'Özel etkinlik': 'Special event', 'Şimdi Ramazan!': "It's Ramadan!", 'Bugün ne pişirelim?': 'What shall we cook today?',
-  'Kim yardım etsin?': 'Who will help?', 'Baba': 'Dad', 'Gerçek mutfakta ocak ve bıçak için bir büyüğünü çağır.': 'In a real kitchen, ask a grown-up to help with the hob and knives.',
+  'Kim yardım etsin?': 'Who will help?', 'Baba': 'Dad', 'Anne': 'Mum', 'Gerçek mutfakta ocak ve bıçak için bir büyüğünü çağır.': 'In a real kitchen, ask a grown-up to help with the hob and knives.',
   'Başlamadan önce ne diyoruz?': 'What do we say before we start?',
   'Mercimek Çorbası': 'Lentil soup', 'Ramazan Pidesi': 'Ramadan pide', 'Güllaç': 'Güllaç milk pudding', 'Sigara Böreği': 'Cheese rolls', 'Menemen': 'Menemen eggs',
   'Mantı': 'Manti dumplings', 'Köfte': 'Köfte meatballs', 'Sütlaç': 'Rice pudding', 'Kuskus': 'Couscous', 'Koşari': 'Koshari', 'Nasi Goreng': 'Nasi goreng', 'Humus': 'Hummus', 'Özbek Pilavı': 'Uzbek pilaf',

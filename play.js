@@ -16,14 +16,14 @@ const PLACES = [
   {id: 'eid', name: 'Bayram', icon: 'baklava', dishes: ['baklava', 'cookie']},
 ];
 
-// ---------- Corner shop: Elif is the shopkeeper ----------
+// ---------- Corner shop: Beyza is the shopkeeper ----------
 const SHELF = ['bread', 'milk', 'egg', 'cheese', 'banana', 'tomato', 'date', 'olive', 'lemon'];
 const SHELF_NAMES = {bread: 'Ekmek', milk: 'Süt', egg: 'Yumurta', cheese: 'Peynir', banana: 'Muz', tomato: 'Domates', date: 'Hurma', olive: 'Zeytin', lemon: 'Limon'};
 const BUYERS = [['auntie', 'Ayşe Teyze'], ['grandpa', 'Mehmet Dede'], ['family', 'Yeni komşular']];
 function grocer(turn = 0) {
   run = {shop: true};
   const [face, name] = BUYERS[turn], want = shuffle(SHELF).slice(0, turn ? 3 : 2), got = new Set();
-  screen(`<h2>${art('stall')} Bakkal</h2><div class="friends"><span class="buyer">${art(face, '100%')}</span><span class="clerk">${figure('elif', 'wave')}</span></div><div class="counter"></div>
+  screen(`<h2>${art('stall')} Bakkal</h2><div class="friends"><span class="buyer">${art(face, '100%')}</span><span class="clerk">${figure('beyza', 'wave')}</span></div><div class="counter"></div>
     <div class="bubble">${name} bunları istiyor:</div><div class="list">${want.map(k => `<span class="item" id="w-${k}">${art(k)}</span>`).join('')}</div>
     <div class="choices">${SHELF.map(k => `<button class="card" id="sh-${k}"><b>${art(k)}</b>${SHELF_NAMES[k]}</button>`).join('')}</div>`, 'bazaar');
   SHELF.forEach(k => on('sh-' + k, () => {

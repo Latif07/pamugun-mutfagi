@@ -48,7 +48,7 @@ const scarf = tone => shape('M14 82q-7-72 36-72t36 72q-13 8-36 8t-36-8z', g(tone
 const fringe = tone => shape('M24 40q7-23 26-23t26 23q-25-12-52 0z', g(tone));
 
 const ART = {
-  elif: '', cat,
+  beyza: '', cat,
   auntie: person('skin', 'purple', scarf('pink'), fringe('purple') + dot(68, 22, 5, g('yellow'))),
   grandpa: person('tan', 'blue', '', shape('M25 36q2-24 25-24t25 24q-25-9-50 0z', g('white')) + line('M31 40h12M57 40h12', '#fff', 3) +
     shape('M28 60q10-7 22 2q12-9 22-2q-3 24-22 24t-22-24z', g('white'))),
