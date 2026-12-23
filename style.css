@@ -289,3 +289,8 @@ main:has(.hub){padding-top:1.2rem}
 .yum{background:#fff;border:3px solid #f0b35c;border-radius:99px;padding:.1rem .9rem;font-weight:800;margin-top:-.4rem;position:relative;z-index:4}
 .yum[hidden]{display:none}
 @media (orientation:landscape) and (max-height:900px){.plate{max-width:3.4rem}.feast .plate .art{max-width:none}.yum{margin-top:-.2rem;font-size:.85rem}}
+/* adding people */
+input.name{width:min(100%,18rem);min-height:52px;font:800 1.3rem 'Baloo 2',system-ui,sans-serif;text-align:center;color:#5a2a18;border:4px solid #f0b35c;border-radius:99px;padding:.2rem 1rem;user-select:text;-webkit-user-select:text}
+.helpers{flex-wrap:wrap}.helpers .helper{flex:1 1 4.4rem}
+.chip.add{border-style:dashed;border-color:#16a394;color:#0b6b62}
+.quiet.sure{background:#d8262f;color:#fff}

@@ -2,7 +2,7 @@
 const TABS = [['hat', 'Başlık'], ['top', 'Kıyafet'], ['apron', 'Önlük'], ['clip', 'Toka'], ['look', 'Görünüş']];
 const WARDROBE = [
   {slot: 'hat', id: 'chef', name: 'Aşçı şapkası'},
-  {slot: 'hat', id: 'scarf', name: 'Başörtüsü', only: ['beyza', 'anne']},
+  {slot: 'hat', id: 'scarf', name: 'Başörtüsü', only: ['girl', 'woman']},
   {slot: 'hat', id: 'bunny', name: 'Tavşan başlığı', stars: 3},
   {slot: 'hat', id: 'dino', name: 'Dinozor başlığı', stars: 7},
   {slot: 'hat', id: 'chick', name: 'Civciv başlığı', stars: 10},
@@ -21,10 +21,10 @@ const WARDROBE = [
   {slot: 'apron', id: 'heart', name: 'Kalpli önlük', stars: 11},
   {slot: 'apron', id: 'strawberry', name: 'Çilekli önlük', gems: 3},
   {slot: 'apron', id: 'star', name: 'Yıldızlı önlük', gems: 5},
-  {slot: 'clip', id: 'dot', name: 'Boncuk toka', only: 'beyza'},
-  {slot: 'clip', id: 'bow', name: 'Kurdele', stars: 5, only: 'beyza'},
-  {slot: 'clip', id: 'flower', name: 'Çiçek toka', stars: 14, only: 'beyza'},
-  {slot: 'clip', id: 'crown', name: 'Taç', gems: 8, only: 'beyza'},
+  {slot: 'clip', id: 'dot', name: 'Boncuk toka', only: 'girl'},
+  {slot: 'clip', id: 'bow', name: 'Kurdele', stars: 5, only: 'girl'},
+  {slot: 'clip', id: 'flower', name: 'Çiçek toka', stars: 14, only: 'girl'},
+  {slot: 'clip', id: 'crown', name: 'Taç', gems: 8, only: 'girl'},
   // How someone looks is always free.
   {slot: 'skin', id: 'light', name: 'Açık ten', tab: 'look'},
   {slot: 'skin', id: 'peach', name: 'Buğday ten', tab: 'look'},
@@ -44,7 +44,7 @@ const DEFAULTS = {
   baba: {hat: 'chef', dress: 'blue', apron: 'plain', skin: 'peach', hair: 'dark', glasses: 'none'},
 };
 const outfitOf = who => (who === 'beyza' ? save.outfit : save.outfits?.[who]) || {};
-const wearingFor = (who, slot) => outfitOf(who)[slot] || DEFAULTS[who][slot];
+const wearingFor = (who, slot) => outfitOf(who)[slot] || (DEFAULTS[who] || DEFAULTS[KINDS[custom().find(p => p.id === who).kind].like])[slot];
 const wearing = slot => wearingFor('beyza', slot);
 function putOn(who, slot, id) {
   const next = {...outfitOf(who), [slot]: id};
@@ -64,12 +64,18 @@ function iconFor(item) {
 let trying = null;
 function closet(message = 'Ne giyeyim?', who = 'beyza', tab = 'hat') {
   run = null; trying = null;
-  const items = WARDROBE.filter(item => (item.tab || item.slot) === tab && (!item.only || [].concat(item.only).includes(who)));
-  const tabs = TABS.filter(([id]) => who === 'beyza' || id !== 'clip');
-  screen(`<h2>Dolabım</h2><div class="chips">${Object.entries(PEOPLE).map(([id, p]) => `<button class="chip${id === who ? ' used' : ''}" id="who-${id}">${p.name}</button>`).join('')}</div>
+  const items = WARDROBE.filter(item => (item.tab || item.slot) === tab && (!item.only || [].concat(item.only).includes(PEOPLE[who].style)));
+  const tabs = TABS.filter(([id]) => PEOPLE[who].style === 'girl' || id !== 'clip');
+  screen(`<h2>Dolabım</h2><div class="chips">${Object.entries(PEOPLE).map(([id, p]) => `<button class="chip${id === who ? ' used' : ''}" id="who-${id}">${p.name}</button>`).join('')}<button class="chip add" id="addperson">+ Kişi ekle</button></div>
     <div class="friends"><span class="mirror" id="mirror">${figure(who, 'wave')}</span></div><div class="bubble" id="note">${message}</div>
     <div class="chips">${tabs.map(([id, name]) => `<button class="chip${id === tab ? ' used' : ''}" id="tab-${id}">${name}</button>`).join('')}</div>
-    <div class="choices">${items.map((item, i) => `<button class="card decor${wearingFor(who, item.slot) === item.id ? ' used' : ''}${owns(item) ? '' : ' locked'}" id="o${i}"><b>${iconFor(item)}</b>${item.name}<small>${owns(item) ? (wearingFor(who, item.slot) === item.id ? '✓' : '') : price(item)}</small></button>`).join('')}</div>`, 'home');
+    <div class="choices">${items.map((item, i) => `<button class="card decor${wearingFor(who, item.slot) === item.id ? ' used' : ''}${owns(item) ? '' : ' locked'}" id="o${i}"><b>${iconFor(item)}</b>${item.name}<small>${owns(item) ? (wearingFor(who, item.slot) === item.id ? '✓' : '') : price(item)}</small></button>`).join('')}</div>${DEFAULTS[who] ? '' : '<button class="quiet" id="remove">Bu kişiyi sil</button>'}`, 'home');
+  on('addperson', () => addPerson());
+  // Deleting takes two presses.
+  if ($('remove')) on('remove', () => {
+    if ($('remove').classList.contains('sure')) return removePerson(who);
+    $('remove').classList.add('sure'); $('remove').textContent = tr('Silmek için bir daha bas');
+  });
   Object.keys(PEOPLE).forEach(id => on('who-' + id, () => closet('Ne giyeyim?', id)));
   tabs.forEach(([id]) => on('tab-' + id, () => closet('Ne giyeyim?', who, id)));
   items.forEach((item, i) => on('o' + i, () => {

@@ -23,7 +23,7 @@ const ROUNDS = 3;
 let buyers = [];
 function grocer(turn = 0) {
   run = {shop: true};
-  if (!turn) buyers = shuffle(NEIGHBOURS).slice(0, ROUNDS);
+  if (!turn) buyers = shuffle(neighbours()).slice(0, ROUNDS);
   const [face, name] = buyers[turn], want = shuffle(SHELF).slice(0, turn ? 3 : 2), got = new Set();
   screen(`<h2>${art('stall')} Bakkal</h2><div class="friends"><span class="buyer">${art(face, '100%')}</span><span class="clerk">${figure('beyza', 'wave')}</span></div><div class="counter"></div>
     <div class="bubble">${name} bunları istiyor:</div><div class="list">${want.map(k => `<span class="item" id="w-${k}">${art(k)}</span>`).join('')}</div>

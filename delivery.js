@@ -15,7 +15,7 @@ function delivery() {
 }
 function takeOrder() {
   run = null;
-  const [face, name] = shuffle(NEIGHBOURS)[0], [dish, ...others] = shuffle(DISHES).slice(0, 3);
+  const [face, name] = shuffle(neighbours())[0], [dish, ...others] = shuffle(DISHES).slice(0, 3);
   screen(`<div class="friends"><span class="buyer">${art(face, '100%')}</span></div>
     <div class="bubble">${name} bunu istiyor:</div><div class="wish">${art(dish.icon)}</div>
     <div class="choices">${shuffle([dish, ...others]).map(d => `<button class="card" id="t-${d.id}"><b>${art(d.icon)}</b>${d.name}</button>`).join('')}</div>`, 'bazaar');

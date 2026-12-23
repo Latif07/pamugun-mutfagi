@@ -7,6 +7,7 @@
 - **Yerler:** Pazar, Bakkal, Piknik, Kamp, Tatlıcı, Bayram.
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
 - **Karakterler:** yemeğe Beyza, Yunus, Baba ya da Anne yardım eder; karıştırır, yer, el sallar.
+- **Kendi kişilerin:** Dolabım → **+ Kişi ekle** ile isim ve görünüş seçilerek aile ya da komşu eklenir (yardımcı ve komşu olur; isimler yalnız cihazda saklanır).
 - **Dolabım:** Beyza, Yunus, Baba ve Anne için başlık, kıyafet, önlük ve toka (yıldız ya da oyunda kazanılan elmasla açılır, önce denenebilir); ten, saç ve gözlük seçimi ücretsiz.
 - **Okumayı bilmeyenler için:** Anne-Baba Köşesi'nden **Seslendirme** açılırsa ekranlar okunur ve dokunulan düğme adını söyler (başlangıçta kapalı; üstteki tekrar dinle düğmesi her zaman okur); karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.

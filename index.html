@@ -36,6 +36,7 @@
 <script src="friends.js"></script>
 <script src="delivery.js"></script>
 <script src="feed.js"></script>
+<script src="people.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -240,7 +241,7 @@ function eat() {
 }
 function share() {
   if (!run) return;
-  const who = NEIGHBOURS;
+  const who = neighbours();
   screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${art(w[0])}</b>${w[1]}</button>`).join('')}</div>`, !run.ramadan ? 'home' : run.sahur ? 'sahur' : 'iftar');
   who.forEach((w, i) => on('w' + i, () => finish(w[1])));
 }
@@ -271,6 +272,7 @@ on('home', () => {
   armed = 0; homeIcon(); start();
 });
 muteIcon(); homeIcon();
+loadPeople();
 start();
 </script>
 </body>

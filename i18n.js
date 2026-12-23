@@ -56,6 +56,7 @@ Object.assign(EN, {"Başlık": "Hats", "Kıyafet": "Clothes", "Önlük": "Aprons
 Object.assign(EN, {'Müzik açık': 'Music on', 'Müzik kapalı': 'Music off', 'Miyav!': 'Miaow!', 'Kedi': 'Cat'});
 Object.assign(EN, {"Paket": "Delivery", "Paket Servis": "Delivery", "Sipariş götür": "Deliver an order", "Yemek söyle": "Order food", "bunu istiyor:": "would like this:", "Yola çıktık!": "Off we go!", "Teslim edildi!": "Delivered!", "Bir sipariş daha": "Another order", "Ne söyleyelim?": "What shall we order?", "Yemeğin yolda!": "Your food is on its way!", "Geldi!": "It's here!", "Bismillah... Ham ham! Elhamdülillah.": "Bismillah... yum yum! Alhamdulillah.", "3 altın kazandın!": "You earned 3 coins!"});
 Object.assign(EN, {"Seslendirme:": "Read aloud:", "Kapalı": "Off", "Açık": "On", "Doydum, Elhamdülillah!": "I'm full, Alhamdulillah!"});
+Object.assign(EN, {"Kız çocuk": "Girl", "Erkek çocuk": "Boy", "Kadın": "Woman", "Erkek": "Man", "Adını yaz, görünüşünü seç": "Type a name and choose a look", "Daha fazla kişi eklenemiyor": "You can't add any more people", "Yeni kişi": "New person", "Ekle": "Add", "Önce bir isim yaz": "Type a name first", "Hoş geldin!": "Welcome!", "+ Kişi ekle": "+ Add person", "Bu kişiyi sil": "Delete this person", "Silmek için bir daha bas": "Press again to delete"});
 const EN_PATTERNS = [
   [/^(.+) bunu istiyor:$/, (m, who) => `${english(who)} would like this:`],
   [/^(.+) teşekkür etti\. 5 altın kazandın!$/, (m, who) => `${english(who)} said thank you. You earned 5 coins!`],

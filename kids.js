@@ -1,10 +1,10 @@
 // Chibi cooking friends: a big round head on a tiny body, built from parts so the arms can move.
 // kid(who, pose), poses: hold, stir, eat, wave, tired.
 const PEOPLE = {
-  beyza: {name: 'Beyza', skin: '#ffe0c8', top: 'teal', apron: 'cream', legs: null, shoes: 'red'},
-  yunus: {name: 'Yunus', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
-  baba: {name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
-  anne: {name: 'Anne', skin: '#ffd9bd', top: 'purple', apron: 'pink', legs: null, shoes: 'brown'},
+  beyza: {style: 'girl', name: 'Beyza', skin: '#ffe0c8', top: 'teal', apron: 'cream', legs: null, shoes: 'red'},
+  yunus: {style: 'boy', name: 'Yunus', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
+  baba: {style: 'man', name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
+  anne: {style: 'woman', name: 'Anne', skin: '#ffd9bd', top: 'purple', apron: 'pink', legs: null, shoes: 'brown'},
 };
 const SKINS = {light: '#ffe0c8', peach: '#f2c49c', tan: '#d79c6e', deep: '#9a6244'};
 const CHEF_HAT = shape('M32 15q-13-1-9-11q6-8 15-3q9-10 22-1q11-6 16 3q4 11-9 12q-17-4-35 0z', g('white')) + line('M41 8v5M50 6v7M59 8v5', '#c9d5e6', 1.5);
@@ -23,8 +23,9 @@ Object.assign(HOODS, {
 const HOOD_FRONT = {scarf: `<path fill-rule="evenodd" fill="${g('pink')}" d="M13 40a37 36 0 1 0 74 0a37 36 0 1 0-74 0zM23 47c0-13 12-21 27-21s27 8 27 21s-12 20-27 20s-27-7-27-20z"/>` + shine(32, 14, 8, 3.5, -25, .45) + line('M28 68q22 9 44 0', '#e8528a', 4), space: line('M20 70q30 12 60 0', '#93a3ba', 6), chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
 
 function kid(who, pose = 'hold') {
+  const {style} = PEOPLE[who];
   // Everyone wears what the player picked; wardrobes are only read once the game has started.
-  const base = {hat: 'chef', dress: PEOPLE[who].top, apron: who === 'beyza' ? 'tulip' : 'plain', clip: 'dot', hair: who === 'beyza' ? 'hair' : 'dark', glasses: 'none'};
+  const base = {hat: 'chef', dress: PEOPLE[who].top, apron: style === 'girl' ? 'tulip' : 'plain', clip: 'dot', hair: style === 'girl' ? 'hair' : 'dark', glasses: 'none'};
   const pick = slot => typeof wearingFor === 'function' && typeof save !== 'undefined' ? wearingFor(who, slot) : base[slot];
   const p = {...PEOPLE[who], top: pick('dress'), skin: SKINS[pick('skin')] || PEOPLE[who].skin};
   const tone = g(pick('hair'));
@@ -57,7 +58,7 @@ function kid(who, pose = 'hold') {
   }[pick('apron')];
 
   const pigtail = (x, turn) => oval(x, 56, 9, 14, tone, turn) + dot(x + (x < 50 ? 4 : -4), 46, 3.5, g('pink'));
-  const hairBack = hood || (who === 'beyza' ? pigtail(18, 24) + pigtail(82, -24) : who === 'anne' ? dot(50, 14, 17, tone) + oval(21, 52, 10, 22, tone, 8) + oval(79, 52, 10, 22, tone, -8) : '');
+  const hairBack = hood || (style === 'girl' ? pigtail(18, 24) + pigtail(82, -24) : style === 'woman' ? dot(50, 14, 17, tone) + oval(21, 52, 10, 22, tone, 8) + oval(79, 52, 10, 22, tone, -8) : '');
   const legs = p.legs
     ? shape('M40 82h20l1 11h-8l-3-6-3 6h-8z', g(p.legs))
     : line('M44 85v7', INK, 9) + line('M44 85v7', p.skin, 5.6) + line('M56 85v7', INK, 9) + line('M56 85v7', p.skin, 5.6);
@@ -65,24 +66,24 @@ function kid(who, pose = 'hold') {
     shape('M42 70q8-3 16 0l3 15q-11 4-22 0z', g(p.apron)) + (emblem || shape('M45 75h10v4q-5 4-10 0z', g('white')));
 
   const bangs = {
-    beyza: 'M19 42q-4-32 31-32t31 32q-6-3-9-11q-4 8-11 5q-3-6-6-8q-4 9-13 9q-1 0 1-6q-7 9-15 6q-5 0-9 5z',
-    yunus: 'M20 36q-3-27 30-27t30 27q-7 0-9-7q-6 5-12 0q-6 6-13 0q-5 5-10 1q-4 6-16 6z',
-    anne: 'M19 46q-5-36 31-36t31 36q-10-4-13-18q-14 12-38 12q-6 1-11 6z',
-    baba: 'M21 38q-4-28 29-28t29 28q-5-3-6-12q-23 7-46 0q-1 8-6 12z',
-  }[who];
+    girl: 'M19 42q-4-32 31-32t31 32q-6-3-9-11q-4 8-11 5q-3-6-6-8q-4 9-13 9q-1 0 1-6q-7 9-15 6q-5 0-9 5z',
+    boy: 'M20 36q-3-27 30-27t30 27q-7 0-9-7q-6 5-12 0q-6 6-13 0q-5 5-10 1q-4 6-16 6z',
+    woman: 'M19 46q-5-36 31-36t31 36q-10-4-13-18q-14 12-38 12q-6 1-11 6z',
+    man: 'M21 38q-4-28 29-28t29 28q-5-3-6-12q-23 7-46 0q-1 8-6 12z',
+  }[style];
   const hairFront = pick('hat') === 'scarf' ? '' : shape(bangs, tone) + shine(34, 19, 8, 3.5, -20, .35);
-  const beard = who === 'baba' ? shape('M22 46q3 24 28 22t28-22q-5 14-17 9q-11-6-22 0q-12 5-17-9z', tone) : '';
-  const eyeR = who === 'baba' ? 3.2 : 4.6;
+  const beard = style === 'man' ? shape('M22 46q3 24 28 22t28-22q-5 14-17 9q-11-6-22 0q-12 5-17-9z', tone) : '';
+  const eyeR = style === 'man' ? 3.2 : 4.6;
   const eyes = pose === 'tired'
     ? line('M32 45q5 4 10 0M58 45q5 4 10 0', INK, 2.4)
-    : `<g class="eyes">${eye(37, 45, eyeR)}${eye(63, 45, eyeR)}</g>` + (who === 'beyza' || who === 'anne' ? line('M31.5 41.500l-3.500-2M68.500 41.500l3.500-2', INK, 1.6) : '');
+    : `<g class="eyes">${eye(37, 45, eyeR)}${eye(63, 45, eyeR)}</g>` + (style === 'girl' || style === 'woman' ? line('M31.5 41.500l-3.500-2M68.500 41.500l3.500-2', INK, 1.6) : '');
   const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#3b4a8c" stroke-width="2.4"><circle cx="37" cy="45" r="9"/><circle cx="63" cy="45" r="9"/><path d="M46 44q4-3 8 0M28 43l-8-3M72 43l8-3"/></g>` : '';
   const mouth = pose === 'tired' ? line('M46 56q4-3 8 0', '#b3303a', 2.2)
     : `<g class="${pose === 'eat' ? 'chomp' : ''}">${shape('M45.500 52q4.500 2 9 0q-.500 6-4.500 6t-4.500-6z', '#c2404a')}</g>`;
   const head = dot(20.500, 45, 4.5, p.skin) + dot(79.500, 45, 4.5, p.skin) +
     shape('M20 38q0-26 30-26t30 26q2 29-30 29t-30-29z', p.skin) + beard + hairFront + eyes + glasses + mouth +
     `<g stroke="none" opacity=".65">${oval(29, 53, 5.5, 3.6, '#ff8a96')}${oval(71, 53, 5.5, 3.6, '#ff8a96')}</g>`;
-  const hat = hood ? HOOD_FRONT[pick('hat')] || '' : CHEF_HAT + (who === 'beyza' ? clip : '');
+  const hat = hood ? HOOD_FRONT[pick('hat')] || '' : CHEF_HAT + (style === 'girl' ? clip : '');
   const sweat = pose === 'tired' ? `<g class="puff">${shape('M84 22q8 10 0 13t0-13z', g('blue'))}</g>` : '';
 
   return floor(96, 27) + hairBack + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + head + hat + arms[pose] + sweat;
