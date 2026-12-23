@@ -20,7 +20,7 @@ Object.assign(HOODS, {
   dino: [[26, 8], [42, -2], [58, -2], [74, 8]].map(([x, y]) => shape(`M${x - 9} ${y + 8}l9-15 9 15z`, g('yellow'))).join('') + oval(50, 39, 38, 36, g('green')),
   space: line('M50 4V-10', INK, 3) + dot(50, -12, 5, g('red')) + oval(50, 40, 43, 41, g('glass')) + oval(9, 46, 7, 13, g('steel')) + oval(91, 46, 7, 13, g('steel')),
 });
-const HOOD_FRONT = {scarf: line('M24 62q26 14 52 0', '#e8528a', 4), space: line('M20 70q30 12 60 0', '#93a3ba', 6), chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
+const HOOD_FRONT = {scarf: `<path fill-rule="evenodd" fill="${g('pink')}" d="M13 40a37 36 0 1 0 74 0a37 36 0 1 0-74 0zM23 47c0-13 12-21 27-21s27 8 27 21s-12 20-27 20s-27-7-27-20z"/>` + shine(32, 14, 8, 3.5, -25, .45) + line('M28 68q22 9 44 0', '#e8528a', 4), space: line('M20 70q30 12 60 0', '#93a3ba', 6), chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
 
 function kid(who, pose = 'hold') {
   // Everyone wears what the player picked; wardrobes are only read once the game has started.
@@ -70,7 +70,7 @@ function kid(who, pose = 'hold') {
     anne: 'M19 46q-5-36 31-36t31 36q-10-4-13-18q-14 12-38 12q-6 1-11 6z',
     baba: 'M21 38q-4-28 29-28t29 28q-5-3-6-12q-23 7-46 0q-1 8-6 12z',
   }[who];
-  const hairFront = shape(bangs, tone) + shine(34, 19, 8, 3.5, -20, .35);
+  const hairFront = pick('hat') === 'scarf' ? '' : shape(bangs, tone) + shine(34, 19, 8, 3.5, -20, .35);
   const beard = who === 'baba' ? shape('M22 46q3 24 28 22t28-22q-5 14-17 9q-11-6-22 0q-12 5-17-9z', tone) : '';
   const eyeR = who === 'baba' ? 3.2 : 4.6;
   const eyes = pose === 'tired'
