@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pamuğun Mutfağı</title>
+<meta name="claude:search" content="Çocuklar için Türkçe yemek yapma oyunu. Ramazan'da Türk yemekleri pişirilir, iftar sofrası kurulur, dua okunur ve komşuya ikram edilir. Reklamsız, satın almasız, sevimli ve renkli.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+body{font-family:system-ui,sans-serif;color:#4a2f27;background:#2e2a5c;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:640px;min-height:100vh;display:flex;flex-direction:column;padding:12px 14px 24px;background:linear-gradient(#bfe3ff,#fff0d2 65%);transition:background 1s}
+#app.night{background:linear-gradient(#3b3875,#f6b98a 75%,#fff0d2)}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;gap:8px}
+.pill{background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 3px 0 #0002}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+h1{font-size:30px;line-height:1.2}h2{font-size:24px}
+p{font-size:18px;line-height:1.45}
+.bubble{background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 4px 0 #0002;font-size:20px;font-weight:700;max-width:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:22px;min-height:52px}
+button:active{transform:scale(.95)}
+.big{background:#c0392b;color:#fff;font-size:24px;font-weight:800;padding:14px 34px;box-shadow:0 5px 0 #8e271d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.card{background:#fff;padding:14px 8px;box-shadow:0 5px 0 #0002;font-weight:800;font-size:18px}
+.card b{display:block;font-size:52px;line-height:1.2}
+.card small{display:block;color:#b7791f;min-height:20px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.pot{font-size:64px;background:#fff8;border-radius:50% 50% 44% 44%;width:220px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #d98c4a}
+.pot span{font-size:26px;min-height:32px;max-width:180px;overflow:hidden}
+.bar{width:100%;height:34px;background:#fff;border-radius:99px;position:relative;overflow:hidden;border:3px solid #8a5a3b}
+.bar i{position:absolute;top:0;bottom:0}
+.wig{animation:w .35s 2}@keyframes w{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.pop{animation:p .4s}@keyframes p{50%{transform:scale(1.18)}}
+.table{width:100%;background:#d9a066;border-radius:24px;padding:14px;min-height:120px;font-size:46px;border-bottom:10px solid #a9713f}
+.stickers{font-size:28px;min-height:34px}
+</style>
+</head>
+<body>
+<div id="app">
+<header><span class="pill" id="day"></span><span class="pill" id="stars"></span><button class="pill" id="mute" aria-label="Sesi aç veya kapat"></button><button class="pill" id="home" aria-label="Ana sayfa">🏠</button></header>
+<main id="main"></main>
+</div>
+<script>
+const DISHES = [
+ {id:'soup',name:'Mercimek Çorbası',icon:'🍲',steps:[['add','🫒','Tencereye yağ koyalım'],['add','🧅','Soğanı ekleyelim'],['tap','🥄','Soğanı kavuralım',4],['add','🫘','Şimdi kırmızı mercimek'],['add','💧','Su ekleyelim'],['add','🧂','Biraz tuz'],['tap','🥄','Karıştır!',8],['cook','🔥',"Yeşil yere gelince DUR'a bas"]]},
+ {id:'pide',name:'Ramazan Pidesi',icon:'🫓',steps:[['add','🌾','Un koyalım'],['add','💧','Ilık su'],['add','🫙','Maya zamanı'],['add','🧂','Bir tutam tuz'],['tap','👐','Hamuru yoğur!',10],['tap','⏳','Mayalandı, şekil ver!',5],['add','🥚','Üstüne yumurta sür'],['add','⚫','Çörek otu serp'],['cook','🔥','Fırından tam zamanında al']]},
+ {id:'gullac',name:'Güllaç',icon:'🍮',steps:[['add','🥛','Ilık süt koyalım'],['add','🍬','Şeker ekle'],['add','📄','Güllaç yaprakları'],['add','🌰','Arasına ceviz'],['tap','❄️','Soğutmak için dokun!',6],['add','🔴','Servis ederken nar serpelim']]},
+ {id:'borek',name:'Sigara Böreği',icon:'🥟',steps:[['add','📄','Yufkayı serelim'],['add','🧀','Peynir koyalım'],['add','🌿','Maydanoz'],['tap','🌯','Rulo yap!',7],['add','🫒','Kızartma yağını büyüğünle koy'],['cook','🍳','Altın sarısı olunca al']]},
+ {id:'menemen',name:'Sahur Menemeni',sahur:true,icon:'🍳',steps:[['add','🫒','Tavaya zeytinyağı'],['add','🫑','Biberleri koy'],['add','🍅','Domates ekle'],['add','🥚','Yumurtaları kır'],['add','🧂','Bir tutam tuz'],['tap','🥄','Yavaşça karıştır',6],['cook','🔥','Tam kıvamında al']]}
+];
+const EXTRAS = ['🍓','🍌','🧦','⚽','🌽','🍇'];
+const NAMES = {'🧅':'Soğan','🫘':'Mercimek','💧':'Su','🧂':'Tuz','🌾':'Un','🫙':'Maya','🥚':'Yumurta','⚫':'Çörek otu','🥛':'Süt','🍬':'Şeker','📄':'Yufka','🌰':'Ceviz','🔴':'Nar','🧀':'Peynir','🌿':'Maydanoz','🫒':'Zeytinyağı','🫑':'Biber','🍅':'Domates','🍓':'Çilek','🍌':'Muz','🧦':'Çorap','⚽':'Top','🌽':'Mısır','🍇':'Üzüm'};
+const label = (dish, icon) => dish.id === 'gullac' && icon === '📄' ? 'Güllaç yaprağı' : NAMES[icon];
+const STICKERS = ['🌙','⭐','🏮','🕌','🌷','🐈','🎁','🫖'];
+const KEY = 'ramazanKitchen';
+const $ = id => document.getElementById(id);
+const main = $('main');
+let save = {day:1, stars:0, done:{}};
+try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+let run = null, timer = null, pending = null, audio = null;
+
+function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
+function say(text) {
+  try {
+    speechSynthesis.cancel();
+    if (!save.mute) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), {lang:'tr-TR', rate:.9}));
+  } catch (e) {}
+}
+function later(fn, ms) { pending = setTimeout(fn, ms); }
+function beep(freq) {
+  if (save.mute) return;
+  try {
+    audio = audio || new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq; g.gain.setValueAtTime(.12, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .25);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .25);
+  } catch (e) {}
+}
+function chef(mood) {
+  const mouth = mood === 'happy' ? 'M85 118q15 16 30 0' : 'M90 120q10 7 20 0';
+  return `<svg viewBox="0 0 260 170" width="230" role="img" aria-label="Elif ve kedisi Pamuk">
+  <path d="M55 170q5-40 45-40t45 40z" fill="#2a9d8f"/><circle cx="100" cy="95" r="45" fill="#ffd9b8"/>
+  <path d="M55 95q-4-52 45-52t45 52q-20-6-30-30q-20 28-60 30" fill="#6b3f2a"/>
+  <path d="M70 52q-22-6-12-26q10-14 26-4q14-20 32 0q20-10 26 8q5 16-12 22z" fill="#fff" stroke="#ddd" stroke-width="2"/>
+  <circle cx="83" cy="100" r="5"/><circle cx="117" cy="100" r="5"/><circle cx="70" cy="112" r="7" fill="#f7a1a1"/><circle cx="130" cy="112" r="7" fill="#f7a1a1"/>
+  <path d="${mouth}" fill="none" stroke="#8a3b2e" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="200" cy="145" rx="34" ry="25" fill="#fff"/><path d="M175 105l3-30 20 18zM225 105l-3-30-20 18z" fill="#f4a259"/><circle cx="200" cy="110" r="28" fill="#fff"/>
+  <circle cx="190" cy="108" r="4"/><circle cx="210" cy="108" r="4"/><path d="M194 120q6 5 12 0" fill="none" stroke="#4a2f27" stroke-width="3"/></svg>`;
+}
+function screen(html, night) {
+  clearInterval(timer); clearTimeout(pending);
+  $('app').classList.toggle('night', !!night);
+  $('day').textContent = `🌙 Sofra ${save.day}`;
+  $('stars').textContent = `⭐ ${save.stars}`;
+  main.innerHTML = html;
+  scrollTo(0, 0);
+}
+function on(id, fn) { $(id).onclick = fn; }
+function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); }
+
+function start() {
+  run = null;
+  const got = STICKERS.slice(0, Math.min(STICKERS.length, save.day - 1)).join(' ');
+  screen(`<h1>Pamuğun<br>Mutfağı</h1>${chef('happy')}<p>Selamün aleyküm! Birlikte iftar hazırlayalım mı?</p><button class="big" id="go">Başla</button><div class="stickers">${got}</div>`);
+  on('go', menu);
+}
+function menu() {
+  run = null;
+  screen(`<h2>Bugün ne pişirelim?</h2><div class="grid">${DISHES.map(d => `<button class="card" id="d-${d.id}"><b>${d.icon}</b>${d.name}<small>${save.done[d.id] ? '⭐'.repeat(save.done[d.id]) : ''}</small></button>`).join('')}</div>`);
+  DISHES.forEach(d => on('d-' + d.id, () => {
+    run = {dish:d, step:0, added:'', mistakes:0};
+    screen(`${chef()}<div class="bubble">Başlamadan önce ne diyoruz?</div><button class="big" id="bsm">Bismillah 🤲</button>`);
+    on('bsm', () => { beep(660); step(); });
+  }));
+}
+function next() { run.step++; later(step, 450); }
+function step() {
+  if (!run) return;
+  const s = run.dish.steps[run.step];
+  if (!s) return served();
+  const [type, icon, text, count] = s;
+  const head = `<p>${run.dish.icon} ${run.dish.name} · ${run.step + 1}/${run.dish.steps.length}</p><div class="bubble">${type === 'add' ? `<span style="font-size:44px;vertical-align:middle">${icon}</span> ` : ''}${text}</div><div class="pot" id="pot">${run.dish.icon}<span>${run.added}</span></div>`;
+  say(text);
+  if (type === 'add') {
+    const others = run.dish.steps.filter(x => x[0] === 'add' && x[1] !== icon).map(x => x[1]);
+    const opts = shuffle([icon, ...shuffle([...new Set([...others.slice(run.step), ...EXTRAS])].filter(x => x !== icon)).slice(0, 2)]);
+    screen(head + `<div class="choices">${opts.map((o, i) => `<button class="card" id="c${i}"><b>${o}</b>${label(run.dish, o)}</button>`).join('')}</div>`);
+    let picked = false;
+    opts.forEach((o, i) => on('c' + i, () => {
+      if (picked) return;
+      if (o === icon) { picked = true; run.added += icon; $('pot').classList.add('pop'); $('pot').querySelector('span').textContent = run.added; beep(880); next(); }
+      else { run.mistakes++; const b = $('c' + i); b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); beep(200); }
+    }));
+  } else if (type === 'tap') {
+    let n = 0;
+    screen(head + `<button class="big" id="t">${icon} <span id="n">0</span>/${count}</button>`);
+    on('t', () => {
+      if (n >= count) return;
+      n++; $('n').textContent = n; beep(400 + n * 40);
+      const p = $('pot'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+      if (n === count) next();
+    });
+  } else {
+    let pos = 0, dir = 1, stopped = false;
+    screen(head + `<div class="bar"><i style="left:55%;width:28%;background:#7bc67b"></i><i id="mark" style="width:14px;background:#c0392b"></i></div><button class="big" id="stop">${icon} DUR!</button>`);
+    timer = setInterval(() => { pos += dir * .7; if (pos >= 96 || pos <= 0) dir = -dir; $('mark').style.left = pos + '%'; }, 30);
+    on('stop', () => {
+      if (stopped) return;
+      if (pos >= 52 && pos <= 83) { stopped = true; clearInterval(timer); beep(990); next(); }
+      else { run.mistakes++; beep(200); $('stop').classList.remove('wig'); void $('stop').offsetWidth; $('stop').classList.add('wig'); }
+    });
+  }
+}
+function served() {
+  const items = [['🌴','Hurma'],['💧','Su'],['🫒','Zeytin'],['🥗','Salata']];
+  const put = new Set();
+  screen(`<h2>${run.dish.icon} Eline sağlık!</h2><div class="bubble">${run.dish.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table" id="table">${run.dish.icon}</div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${x[0]}</b>${x[1]}</button>`).join('')}</div>`, true);
+  items.forEach((x, i) => on('s' + i, () => {
+    if (put.has(i)) return;
+    put.add(i); $('table').textContent += x[0]; $('s' + i).style.visibility = 'hidden'; beep(700);
+    if (put.size === items.length) later(run.dish.sahur ? sahur : iftar, 700);
+  }));
+}
+function iftar() {
+  if (!run) return;
+  screen(`<h2>🕌 İftar vakti!</h2>${chef('happy')}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble">Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">🌴💧${run.dish.icon}</div><button class="big" id="eat">Afiyet olsun 🌴</button>`, true);
+  [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f), i * 180));
+  on('eat', share);
+}
+function sahur() {
+  if (!run) return;
+  screen(`<h2>🌙 Sahur vakti!</h2>${chef('happy')}<div class="bubble">Bismillah, ailece sahur sofrasındayız.</div><div class="table">${run.dish.icon}💧🫒🥗</div><button class="big" id="eat">Afiyet olsun</button>`, true);
+  on('eat', share);
+}
+function share() {
+  const who = [['👵','Ayşe Teyze'],['👴','Mehmet Dede'],['👨‍👩‍👧','Yeni komşular']];
+  screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${w[0]}</b>${w[1]}</button>`).join('')}</div>`, true);
+  who.forEach((w, i) => on('w' + i, () => finish(w[1])));
+}
+function finish(name) {
+  if (!run) return;
+  const stars = run.mistakes === 0 ? 3 : run.mistakes < 3 ? 2 : 1;
+  const d = run.dish;
+  save.stars += stars; save.done[d.id] = Math.max(save.done[d.id] || 0, stars);
+  const sticker = STICKERS[(save.day - 1) % STICKERS.length];
+  const last = save.day >= 30;
+  save.day = last ? 1 : save.day + 1;
+  store(); run = null;
+  screen(`<h1>${'⭐'.repeat(stars)}</h1>${chef('happy')}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>Yeni çıkartman: <span style="font-size:40px">${sticker}</span></p>${last ? '<h2>🎉 Hayırlı bayramlar!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`);
+  on('again', menu);
+}
+function muteIcon() { $('mute').textContent = save.mute ? '🔇' : '🔊'; }
+on('mute', () => { save.mute = !save.mute; store(); muteIcon(); if (save.mute) say(''); });
+let armed = 0;
+on('home', () => {
+  if (run && Date.now() - armed > 3000) { armed = Date.now(); $('home').textContent = 'Çık?'; setTimeout(() => $('home').textContent = '🏠', 3000); return; }
+  armed = 0; $('home').textContent = '🏠'; start();
+});
+muteIcon();
+start();
+</script>
+</body>
+</html>
