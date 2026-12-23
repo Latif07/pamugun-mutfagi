@@ -185,3 +185,26 @@ h1{font-size:2.4rem}h2{font-size:1.6rem}
 .bar .go{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:1.3rem}
 header{gap:.25rem}.pill{padding:.25rem .55rem}
 @media (orientation:landscape) and (max-height:900px){.stage .cook,.friends>span#eater{width:6.5rem;height:6.5rem}.stage .vessel{width:12rem}.helper .kid{width:4rem;height:4rem}}
+.grid.home .card{font-size:.95rem}.grid.home .card b .art{width:3.8rem;height:3.8rem}
+.grid.home .card:nth-child(n+4){background:linear-gradient(#fffefa,#ffe9bd)}
+.grid.home .card.ready{outline:5px solid #ff5a4d;animation:glow 1.4s ease-in-out infinite alternate}@keyframes glow{to{outline-color:#ffd45c}}
+.mirror{display:block;width:10rem;height:10rem}
+.card.decor b .art{width:3rem;height:3rem}
+.pill .art-gem{margin-left:.2rem}
+.wheelbox{position:relative;width:min(100%,19rem);aspect-ratio:1;flex:none}
+.wheel{width:100%;height:100%;border-radius:50%;background:#fff;border:6px solid #fff;box-shadow:0 10px 20px #0005;transition:transform 3s cubic-bezier(.15,.8,.2,1)}
+.pointer{position:absolute;z-index:1;left:50%;top:-.6rem;margin-left:-1.1rem;border:1.1rem solid transparent;border-top:2rem solid #e1342f;filter:drop-shadow(0 3px 0 #fff)}
+.levels{display:flex;gap:.8rem;justify-content:center}.levels .used{outline:5px solid #16a394;background:#d9fff6}
+@media (orientation:landscape) and (max-height:900px){.grid.home{grid-template-columns:repeat(6,1fr)}.grid.home .card b .art{width:3rem;height:3rem}.wheelbox{width:13rem}.mirror{width:6rem;height:6rem}}
+.choices:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+/* the whole home screen fits a phone */
+main:has(.grid.home){gap:.45rem}
+main:has(.grid.home) h1{font-size:2.3rem;line-height:1}
+main:has(.grid.home) .window{width:min(100%,27rem,30vh);margin-bottom:-3.4rem}
+main:has(.grid.home) .friends>span,main:has(.grid.home) .friends>span#eater{width:8rem;height:8rem}
+main:has(.grid.home) .pet{width:5.6rem;height:5.6rem}
+.grid.home{gap:.5rem}
+.grid.home .card{font-size:.85rem;min-height:0;padding:.25rem}
+.grid.home .card b .art{width:2.8rem;height:2.8rem}
+.grid.home~.stickers:empty{display:none}
+@media (orientation:landscape){main:has(.grid.home) .friends>span,main:has(.grid.home) .friends>span#eater{width:6rem;height:6rem}main:has(.grid.home) .pet{width:4.4rem;height:4.4rem}}

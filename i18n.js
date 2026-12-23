@@ -1,0 +1,89 @@
+// British English. The game is written in Turkish; when English is chosen every text that
+// reaches the page or the voice is swapped here, so the screens need no second copy.
+const EN = {
+  'Pamuğun': "Pamuk's", 'Mutfağı': 'Kitchen', 'Pamuğun Mutfağı': "Pamuk's Kitchen",
+  'Sofra': 'Table', 'Çık?': 'Leave?',
+  'Selamün aleyküm! Bugün ne yapalım?': 'Assalamu alaikum! What shall we do today?',
+  'Miyav! Acıktım!': "Miaow! I'm hungry!", 'Yemek yap': 'Cook', 'Pazar': 'Market', 'Mutfağım': 'My kitchen', 'Dolabım': 'My wardrobe', 'Günlük Çark': 'Daily wheel',
+  'Anne-Baba Köşesi': "Parents' corner", 'Hangi mutfak?': 'Which kitchen?', 'Türk Mutfağı': 'Turkish kitchen', 'Dünya Sofraları': 'Tables of the world',
+  'Ramazan Özel': 'Ramadan special', 'Özel etkinlik': 'Special event', 'Şimdi Ramazan!': "It's Ramadan!", 'Bugün ne pişirelim?': 'What shall we cook today?',
+  'Kim yardım etsin?': 'Who will help?', 'Baba': 'Dad', 'Gerçek mutfakta ocak ve bıçak için bir büyüğünü çağır.': 'In a real kitchen, ask a grown-up to help with the hob and knives.',
+  'Başlamadan önce ne diyoruz?': 'What do we say before we start?',
+  'Mercimek Çorbası': 'Lentil soup', 'Ramazan Pidesi': 'Ramadan pide', 'Güllaç': 'Güllaç milk pudding', 'Sigara Böreği': 'Cheese rolls', 'Menemen': 'Menemen eggs',
+  'Mantı': 'Manti dumplings', 'Köfte': 'Köfte meatballs', 'Sütlaç': 'Rice pudding', 'Kuskus': 'Couscous', 'Koşari': 'Koshari', 'Nasi Goreng': 'Nasi goreng', 'Humus': 'Hummus', 'Özbek Pilavı': 'Uzbek pilaf',
+  'Fas · Cezayir · Tunus': 'Morocco · Algeria · Tunisia', 'Mısır': 'Egypt', 'Endonezya · Malezya': 'Indonesia · Malaysia', 'Filistin · Lübnan · Suriye': 'Palestine · Lebanon · Syria', 'Özbekistan · Tacikistan': 'Uzbekistan · Tajikistan',
+  "Fas'ta kuskus çoğu evde cuma günü ailece yenir.": 'In Morocco, many families eat couscous together on Fridays.',
+  "Koşari, Mısır'da çok sevilen bir sokak yemeğidir.": 'Koshari is a much-loved street food in Egypt.',
+  'Nasi goreng “kızarmış pilav” demektir.': 'Nasi goreng means “fried rice”.',
+  'Humus, Arapçada “nohut” anlamına gelir.': 'Hummus is the Arabic word for “chickpeas”.',
+  "Özbekistan'da pilav, düğünlerde büyük kazanlarda pişer.": 'In Uzbekistan, pilaf is cooked in huge pots for weddings.',
+  'Tencereye yağ koyalım': "Let's put oil in the pot", 'Soğanı ekleyelim': "Let's add the onion", 'Soğanı kavuralım': "Let's fry the onion", 'Şimdi kırmızı mercimek': 'Now the red lentils', 'Su ekleyelim': "Let's add water", 'Biraz tuz': 'A little salt', 'Karıştır!': 'Stir!',
+  "Yeşil yere gelince DUR'a bas": 'Press STOP on the green part', 'DUR!': 'STOP!',
+  'Un koyalım': "Let's add flour", 'Ilık su': 'Warm water', 'Maya zamanı': 'Time for the yeast', 'Bir tutam tuz': 'A pinch of salt', 'Hamuru yoğur!': 'Knead the dough!', 'Mayalandı, şekil ver!': "It's risen, shape it!", 'Üstüne yumurta sür': 'Brush egg on top', 'Çörek otu serp': 'Sprinkle nigella seeds', 'Fırından tam zamanında al': 'Take it out of the oven just in time',
+  'Ilık süt koyalım': "Let's add warm milk", 'Şeker ekle': 'Add sugar', 'Güllaç yaprakları': 'Güllaç sheets', 'Arasına ceviz': 'Walnuts in between', 'Soğutmak için dokun!': 'Tap to cool it!', 'Servis ederken nar serpelim': "Let's add pomegranate to serve",
+  'Yufkayı serelim': "Let's lay out the pastry", 'Peynir koyalım': "Let's add cheese", 'Maydanoz': 'Parsley', 'Rulo yap!': 'Roll them up!', 'Kızartma yağını büyüğünle koy': 'Add the frying oil with a grown-up', 'Altın sarısı olunca al': 'Take them out when golden',
+  'Tavaya zeytinyağı': 'Olive oil in the pan', 'Biberleri koy': 'Add the peppers', 'Domates ekle': 'Add the tomatoes', 'Yumurtaları kır': 'Crack the eggs', 'Yavaşça karıştır': 'Stir gently', 'Tam kıvamında al': 'Take it off when just right',
+  'Bir yumurta': 'One egg', 'Biraz su': 'A little water', 'İçine kıyma koyalım': "Let's put mince inside", 'Mantıları kapat!': 'Close the dumplings!', 'Haşlanınca al': 'Take them out when boiled', 'Üstüne yoğurt': 'Yoghurt on top',
+  'Kıymayı koyalım': "Let's add the mince", 'Soğan ekle': 'Add onion', 'Ekmek içi': 'Breadcrumbs', 'Yoğur!': 'Knead!', 'Yuvarlak yap!': 'Roll into balls!', 'Kızarınca al': 'Take them out when browned',
+  'Pirinç koyalım': "Let's add rice", 'Su ekle': 'Add water', 'Şimdi süt': 'Now the milk', 'Üstü kızarınca al': 'Take it out when the top browns',
+  'Kuskusu koyalım': "Let's add couscous", 'Biraz zeytinyağı': 'A little olive oil', 'Havuç ekle': 'Add carrot', 'Nohut ekle': 'Add chickpeas', 'Buharda pişince al': 'Take it off when steamed',
+  'Mercimek ekle': 'Add lentils', 'Şimdi makarna': 'Now the pasta', 'Üstüne nohut': 'Chickpeas on top', 'Domates sosu için': 'For the tomato sauce', 'Kızarmış soğan': 'Fried onion', 'Hazır olunca al': 'Take it off when ready',
+  'Tavaya yağ': 'Oil in the pan', 'Sarımsak koy': 'Add garlic', 'Haşlanmış pirinç': 'Cooked rice', 'Kavur!': 'Fry it!', 'Üstüne yumurta': 'An egg on top',
+  'Haşlanmış nohut': 'Cooked chickpeas', 'Tahin ekle': 'Add tahini', 'Limon sıkalım': "Let's squeeze some lemon", 'Biraz sarımsak': 'A little garlic', 'Ez, karıştır!': 'Mash and mix!', 'Üstüne zeytinyağı': 'Olive oil on top',
+  'Kazana yağ': 'Oil in the big pot', 'Eti koyalım': "Let's add the meat", 'Bol havuç': 'Lots of carrot', 'Pirinç ekle': 'Add rice', 'Suyunu çekince al': 'Take it off when the water is gone',
+  'Soğan': 'Onion', 'Mercimek': 'Lentils', 'Su': 'Water', 'Tuz': 'Salt', 'Un': 'Flour', 'Maya': 'Yeast', 'Yumurta': 'Egg', 'Çörek otu': 'Nigella seeds', 'Süt': 'Milk', 'Şeker': 'Sugar', 'Yufka': 'Pastry', 'Güllaç yaprağı': 'Güllaç sheet', 'Ceviz': 'Walnuts', 'Nar': 'Pomegranate', 'Peynir': 'Cheese', 'Zeytinyağı': 'Olive oil', 'Biber': 'Pepper', 'Domates': 'Tomato', 'Çilek': 'Strawberry', 'Muz': 'Banana', 'Süt mısır': 'Sweetcorn', 'Çorap': 'Sock', 'Top': 'Ball', 'Üzüm': 'Grapes', 'Hurma': 'Dates', 'Zeytin': 'Olives', 'Kıyma': 'Mince', 'Et': 'Meat', 'Pirinç': 'Rice', 'Havuç': 'Carrot', 'Nohut': 'Chickpeas', 'Limon': 'Lemon', 'Sarımsak': 'Garlic', 'Yoğurt': 'Yoghurt', 'Tahin': 'Tahini', 'Makarna': 'Pasta', 'Ekmek': 'Bread', 'Salata': 'Salad', 'Balık': 'Fish', 'Tavuk': 'Chicken', 'Çikolata': 'Chocolate',
+  'Eline sağlık!': 'Well done, chef!', 'Sahur sofrasını kuralım': "Let's lay the suhoor table", 'Ezandan önce sofrayı kuralım': "Let's lay the table before the call to prayer", 'Sofrayı kuralım': "Let's lay the table", 'Sofra hazır!': 'The table is ready!', 'Bismillah, ailece sofradayız.': 'Bismillah, the family is at the table.', 'Afiyet olsun': 'Enjoy your meal',
+  'İftar vakti!': 'Time for iftar!', 'Büyükler orucunu açarken şu duayı okur:': 'When grown-ups break their fast, they say this prayer:', 'Anlamı:': 'Meaning:', "Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.": 'O Allah! I fasted for Your sake, and I break my fast with what You have provided.',
+  'Sahur vakti!': 'Time for suhoor!', 'Bismillah, ailece sahur sofrasındayız.': 'Bismillah, the family is having suhoor together.',
+  'Elhamdülillah! Bir tabak da komşuya götürelim. Kime?': "Alhamdulillah! Let's take a plate to a neighbour. Who shall it be?", 'Ayşe Teyze': 'Auntie Ayşe', 'Mehmet Dede': 'Grandad Mehmet', 'Yeni komşular': 'New neighbours',
+  'Yeni çıkartman:': 'New sticker:', 'Yeni yemek': 'Cook again', 'Çok güzel pişirdin! Mutfağı toplayalım mı?': 'Lovely cooking! Shall we tidy the kitchen?', 'Toplayalım': "Let's tidy up", 'Bir tane daha': 'One more', '30 sofra! Maşallah!': '30 tables! Mashallah!',
+  'Bismillah... Ham ham!': 'Bismillah... yum yum!', 'Bismillah. Ham ham!': 'Bismillah. Yum yum!', 'Ham ham! Çok güzel.': 'Yum yum! Delicious.',
+  'Listedekileri sepete koyalım': "Let's put the list in the basket", 'Listeyi dinle': 'Hear the list', 'Alışveriş tamam. Hayırlı işler!': 'Shopping done. Have a blessed day!', 'Alışveriş tamam. Aferin!': 'Shopping done. Well done!', 'Yine pazara': 'Shop again', 'Ana sayfa': 'Home', 'Bundan yeter!': "That's enough of those!", 'Bu listede yok!': "That's not on the list!",
+  'Mutfağını süsle!': 'Decorate your kitchen!', 'Çok güzel oldu!': 'That looks lovely!', 'Kaldırdık.': 'Taken down.', 'Şeftali duvar': 'Peach wall', 'Nane duvar': 'Mint wall', 'Gök duvar': 'Sky wall', 'Kilim': 'Rug', 'Lale saksısı': 'Tulip pot', 'Fener': 'Lantern', 'Cami tablosu': 'Mosque picture', 'Pamuk minderi': "Pamuk's cushion", 'Çaydanlık rafı': 'Teapot shelf',
+  'Pamuk ne yesin?': 'What shall Pamuk eat?', 'Balık tabağı': 'Fish supper', 'Tavuklu mama': 'Chicken supper', 'Kılçıksız balık koyalım': "Let's add boneless fish", 'Azıcık havuç': 'A tiny bit of carrot', 'Pişmiş tavuk koyalım': "Let's add cooked chicken", 'Biraz pirinç': 'A little rice',
+  'Soğan kedilere zarar verir!': 'Onion is bad for cats!', 'Çikolata kedilere zarar verir!': 'Chocolate is bad for cats!', 'Tuz kediye iyi gelmez!': "Salt isn't good for cats!", 'Afiyet olsun Pamuk!': 'Enjoy, Pamuk!', 'Mırr... Çok güzelmiş! Yarın yine acıkırım.': "Purr... that was lovely! I'll be hungry again tomorrow.",
+  'Mola zamanı!': 'Break time!', 'Pazar yorucuydu, acıktım! Bana ne verirsin?': 'Shopping was tiring and I am hungry! What will you give me?',
+  'Mutfak toplandı!': 'The kitchen is tidy!', 'Elhamdülillah, bugünlük bu kadar. Şimdi gerçek sofraya yardım edelim.': "Alhamdulillah, that's all for today. Now let's help at the real table.", 'Tamam': 'OK', 'Geri': 'Back',
+  'Gerçek mutfakta:': 'In a real kitchen:', 'Ocak, fırın ve bıçak yalnız bir büyükle.': 'Use the hob, oven and knives only with a grown-up.', 'Alerji:': 'Allergies:', 'Tariflerde ceviz, susam (tahin), süt ürünleri, yumurta, buğday ve balık geçiyor.': 'The recipes include walnuts, sesame (tahini), dairy, egg, wheat and fish.', 'Oruç:': 'Fasting:', 'Çocuklar oruçla yükümlü değildir; oyun oruç tutmaya yönlendirmez.': 'Children are not obliged to fast, and the game does not ask them to.', 'Gizlilik:': 'Privacy:', 'Reklam ve satın alma yok. İlerleme yalnız bu cihazda saklanır.': 'No adverts or purchases. Progress is saved only on this device.',
+  'KUSKUS': 'COUSCOUS', 'TAHİN': 'TAHINI', 'TUZ': 'SALT', 'UN': 'FLOUR',
+  'Zorluk:': 'Difficulty:', 'Kolay': 'Easy', 'Zor': 'Harder',
+  'Bu değil! Bunu arıyoruz:': "Not that one! We're looking for:", 'Erken! Yeşili bekle.': 'Too soon! Wait for green.', 'Geçti! Yeşili bekle.': 'Too late! Wait for green.',
+  'Ne giyeyim?': 'What shall I wear?', 'Çok yakıştı!': 'It suits you!', 'Turkuaz elbise': 'Turquoise dress', 'Pembe elbise': 'Pink dress', 'Mor elbise': 'Purple dress', 'Sarı elbise': 'Yellow dress', 'Boncuk toka': 'Bobble', 'Kurdele': 'Bow', 'Çiçek toka': 'Flower clip', 'Taç': 'Crown', 'Lale önlük': 'Tulip apron', 'Kalpli önlük': 'Heart apron', 'Çilekli önlük': 'Strawberry apron', 'Yıldızlı önlük': 'Star apron',
+  'Çevir bakalım!': 'Give it a spin!', 'Çevir!': 'Spin!', 'Bugünkü hediyeni aldın. Yarın yine gel.': "You've had today's present. Come back tomorrow.", 'Tebrikler!': 'Congratulations!', 'Sürpriz: 3 elmas!': 'Surprise: 3 diamonds!',
+};
+const EN_PATTERNS = [
+  [/^Sofra (\d+)$/, 'Table $1'],
+  [/^(.+) · (\d+\/\d+)$/, (m, name, step) => `${english(name)} · ${step}`],
+  [/^(\d+) yıldız toplayınca açılır$/, 'Collect $1 stars to unlock'],
+  [/^(\d+) elmas lazım\. Elmas çarktan çıkar\.$/, 'You need $1 diamonds. Win them on the wheel.'],
+  [/^(\d+) elmas kazandın!$/, 'You won $1 diamonds!'],
+  [/^(\d+) yıldız kazandın!$/, 'You won $1 stars!'],
+  [/^Sürpriz hediye: (.+)!$/, (m, item) => `Surprise present: ${english(item)}!`],
+  [/^(.+) çok sevindi: “Allah razı olsun!”$/, (m, who) => `${english(who)} was delighted: “May Allah reward you!”`],
+  [/^(.+) yardım ediyor$/, (m, who) => `${english(who)} is helping`],
+  [/^(.+) alalım$/, (m, list) => `Let's buy ${list.split(', ').map(part => part.replace(/^(bir|iki|üç) (.+)$/, (x, n, name) => `${english(n)} ${english(name)}`)).join(', ')}`],
+];
+Object.assign(EN, {bir: 'one', iki: 'two', 'üç': 'three'});
+
+function english(text) {
+  const key = text.trim();
+  if (!key) return text;
+  let out = EN[key];
+  if (out === undefined) for (const [pattern, to] of EN_PATTERNS) if (pattern.test(key)) { out = key.replace(pattern, to); break; }
+  return out === undefined ? text : text.replace(key, () => out);
+}
+const isEnglish = () => typeof save !== 'undefined' && save.lang === 'en';
+const tr = text => isEnglish() ? english(text) : text;
+// A spoken line can be several texts joined with full stops.
+const trSpeech = text => !isEnglish() ? text : (EN[text] ?? text.split(/(?<=[.!?:])\.? +|\. /).map(english).join('. '));
+
+function translateTree(root) {
+  if (root.nodeType === 3) { const out = english(root.data); if (out !== root.data) root.data = out; return; }
+  if (root.nodeType !== 1) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) translateTree(node);
+}
+new MutationObserver(changes => {
+  if (!isEnglish()) return;
+  changes.forEach(change => change.type === 'characterData' ? translateTree(change.target) : change.addedNodes.forEach(translateTree));
+}).observe(document.body, {childList: true, subtree: true, characterData: true});

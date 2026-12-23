@@ -153,6 +153,7 @@ function oops(target, text, wanted) {
     setTimeout(() => target.classList.remove('wrong'), 1100);
   }
   document.querySelector('.toast')?.remove();
+  text = tr(text);
   const el = document.createElement('div');
   el.className = 'toast';
   el.setAttribute('role', 'status');

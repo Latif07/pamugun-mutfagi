@@ -144,6 +144,14 @@ const ART = {
   chicken: floor(90, 36) + oval(42, 46, 30, 26, g('bread'), -30) + line('M60 62l20 18', INK, 15) + line('M60 62l20 18', '#fffdf2', 9) + dot(84, 78, 7, g('white')) + dot(77, 85, 7, g('white')) + shine(30, 34, 6, 11, 30),
   chocolate: floor(92, 30) + shape('M24 14h52v72H24z', g('brown')) + line('M50 14v72M24 38h52M24 62h52', '#4d2212', 3) + shape('M20 62h60v28H20z', g('red')),
   replay: dot(50, 52, 38, g('gold')) + line('M68 36a22 22 0 1 0 4 22', INK, 9) + shape('M76 22v24H52z', INK),
+  gem: shape('M26 22h48l18 22-42 48L8 44z', g('blue')) + line('M8 44h84M26 22l12 22 12 48 12-48 12-22', '#fff', 2.5) + shine(30, 34, 4, 7),
+  wheel: dot(50, 52, 38, g('yellow')) + line('M50 14v76M12 52h76M23 25l54 54M77 25L23 79', INK, 3) + dot(50, 52, 10, g('red')) + shape('M50 22L40 4h20z', g('red')),
+  clip: dot(50, 52, 28, g('pink')) + shine(38, 40, 6, 10),
+  bow: shape('M50 52L10 26v52zM50 52l40-26v52z', g('red')) + dot(50, 52, 12, g('red')),
+  flower: [0, 72, 144, 216, 288].map(a => dot(50 + 24 * Math.cos(a * Math.PI / 180), 52 + 24 * Math.sin(a * Math.PI / 180), 18, g('pink'))).join('') + dot(50, 52, 15, g('yellow')),
+  crown: shape('M16 76L10 26l22 22 18-32 18 32 22-22-6 50z', g('gold')) + dot(50, 62, 7, g('red')),
+  heart: shape('M50 86Q2 56 16 30q16-20 34 4q18-24 34-4q14 26-34 56z', g('red')),
+  ...Object.fromEntries(['teal', 'pink', 'purple', 'yellow'].map(c => ['dress-' + c, shape('M34 14h32l18 16-12 14-6-6 16 50q-32 12-64 0l16-50-6 6-12-14z', g(c)) + line('M36 46h28', '#fff', 4)])),
 };
 
 function art(key, size = '1em') {
