@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pamuğun Mutfağı</title>
-<meta name="claude:search" content="Çocuklar için Türkçe yemek yapma oyunu. Ramazan'da Türk yemekleri pişirilir, iftar sofrası kurulur, dua okunur ve komşuya ikram edilir. Reklamsız, satın almasız, sevimli ve renkli.">
+<meta name="claude:search" content="Çocuklar için Türkçe yemek yapma oyunu. Türk mutfağı ve Müslüman ülkelerden yemekler pişirilir, Ramazan özel bölümünde iftar sofrası kurulur, pazar alışverişi yapılır ve mutfak süslenir. Reklamsız, satın almasız, sevimli ve renkli.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,11 +24,26 @@ const DISHES = [
  {id:'pide',name:'Ramazan Pidesi',icon:'pide',steps:[['add','flour','Un koyalım'],['add','water','Ilık su'],['add','yeast','Maya zamanı'],['add','salt','Bir tutam tuz'],['tap','hands','Hamuru yoğur!',10],['tap','clock','Mayalandı, şekil ver!',5],['add','egg','Üstüne yumurta sür'],['add','nigella','Çörek otu serp'],['cook','fire','Fırından tam zamanında al']]},
  {id:'gullac',name:'Güllaç',icon:'gullac',steps:[['add','milk','Ilık süt koyalım'],['add','sugar','Şeker ekle'],['add','sheet','Güllaç yaprakları'],['add','walnut','Arasına ceviz'],['tap','snow','Soğutmak için dokun!',6],['add','pomegranate','Servis ederken nar serpelim']]},
  {id:'borek',name:'Sigara Böreği',icon:'borek',steps:[['add','sheet','Yufkayı serelim'],['add','cheese','Peynir koyalım'],['add','parsley','Maydanoz'],['tap','roll','Rulo yap!',7],['add','oil','Kızartma yağını büyüğünle koy'],['cook','menemen','Altın sarısı olunca al']]},
- {id:'menemen',name:'Sahur Menemeni',sahur:true,icon:'menemen',steps:[['add','oil','Tavaya zeytinyağı'],['add','pepper','Biberleri koy'],['add','tomato','Domates ekle'],['add','egg','Yumurtaları kır'],['add','salt','Bir tutam tuz'],['tap','spoon','Yavaşça karıştır',6],['cook','fire','Tam kıvamında al']]}
+ {id:'menemen',name:'Menemen',icon:'menemen',steps:[['add','oil','Tavaya zeytinyağı'],['add','pepper','Biberleri koy'],['add','tomato','Domates ekle'],['add','egg','Yumurtaları kır'],['add','salt','Bir tutam tuz'],['tap','spoon','Yavaşça karıştır',6],['cook','fire','Tam kıvamında al']]},
+ {id:'manti',name:'Mantı',icon:'manti',steps:[['add','flour','Un koyalım'],['add','egg','Bir yumurta'],['add','water','Biraz su'],['tap','hands','Hamuru yoğur!',8],['add','meat','İçine kıyma koyalım'],['tap','hands','Mantıları kapat!',7],['cook','fire','Haşlanınca al'],['add','yogurt','Üstüne yoğurt']]},
+ {id:'kofte',name:'Köfte',icon:'kofte',steps:[['add','meat','Kıymayı koyalım'],['add','onion','Soğan ekle'],['add','bread','Ekmek içi'],['add','salt','Bir tutam tuz'],['tap','hands','Yoğur!',8],['tap','hands','Yuvarlak yap!',6],['cook','fire','Kızarınca al']]},
+ {id:'sutlac',name:'Sütlaç',icon:'sutlac',steps:[['add','rice','Pirinç koyalım'],['add','water','Su ekle'],['add','milk','Şimdi süt'],['add','sugar','Şeker ekle'],['tap','spoon','Karıştır!',8],['cook','fire','Üstü kızarınca al']]},
+ {id:'couscous',name:'Kuskus',country:'Fas',icon:'couscous',steps:[['add','semolina','Kuskusu koyalım'],['add','oil','Biraz zeytinyağı'],['add','carrot','Havuç ekle'],['add','chickpea','Nohut ekle'],['add','water','Su ekle'],['cook','fire','Buharda pişince al']]},
+ {id:'koshari',name:'Koşari',country:'Mısır',icon:'koshari',steps:[['add','rice','Pirinç koyalım'],['add','lentil','Mercimek ekle'],['add','pasta','Şimdi makarna'],['add','chickpea','Üstüne nohut'],['add','tomato','Domates sosu için'],['add','onion','Kızarmış soğan'],['cook','fire','Hazır olunca al']]},
+ {id:'nasi',name:'Nasi Goreng',country:'Endonezya',icon:'nasi',steps:[['add','oil','Tavaya yağ'],['add','garlic','Sarımsak koy'],['add','onion','Soğan ekle'],['add','rice','Haşlanmış pirinç'],['tap','spoon','Kavur!',7],['add','egg','Üstüne yumurta'],['cook','fire','Tam kıvamında al']]},
+ {id:'hummus',name:'Humus',country:'Filistin',icon:'hummus',steps:[['add','chickpea','Haşlanmış nohut'],['add','tahini','Tahin ekle'],['add','lemon','Limon sıkalım'],['add','garlic','Biraz sarımsak'],['tap','spoon','Ez, karıştır!',10],['add','oil','Üstüne zeytinyağı']]},
+ {id:'plov',name:'Özbek Pilavı',country:'Özbekistan',icon:'plov',steps:[['add','oil','Kazana yağ'],['add','meat','Eti koyalım'],['add','onion','Soğan ekle'],['add','carrot','Bol havuç'],['add','rice','Pirinç ekle'],['add','water','Su ekle'],['cook','fire','Suyunu çekince al']]}
 ];
+const CUISINES = [
+  {id:'turkish',name:'Türk Mutfağı',icon:'tulip',dishes:['soup','manti','kofte','borek','menemen','sutlac']},
+  {id:'world',name:'Dünya Sofraları',icon:'globe',dishes:['couscous','koshari','nasi','hummus','plov']},
+  {id:'ramadan',name:'Ramazan Özel',icon:'lantern',dishes:['soup','pide','gullac','borek','menemen'],sahur:['menemen']},
+];
+// Ramadan 2027 window used only to highlight the special card; not yet checked against Diyanet's calendar.
+const inRamadan = () => { const now = new Date(); return now >= new Date(2027, 1, 8) && now < new Date(2027, 2, 9); };
 const EXTRAS = ['strawberry','banana','sock','ball','corn','grape'];
-const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Mısır','grape':'Üzüm','date':'Hurma','olive':'Zeytin'};
-const label = (dish, icon) => dish.id === 'gullac' && icon === 'sheet' ? 'Güllaç yaprağı' : NAMES[icon];
+const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Mısır','grape':'Üzüm','date':'Hurma','olive':'Zeytin','meat':'Kıyma','rice':'Pirinç','carrot':'Havuç','chickpea':'Nohut','lemon':'Limon','garlic':'Sarımsak','yogurt':'Yoğurt','tahini':'Tahin','pasta':'Makarna','semolina':'Kuskus','bread':'Ekmek içi'};
+const label = (dish, icon) => dish.id === 'gullac' && icon === 'sheet' ? 'Güllaç yaprağı' : dish.id === 'plov' && icon === 'meat' ? 'Et' : NAMES[icon];
 const STICKERS = ['moon','star','lantern','mosque','tulip','cat','gift','teapot'];
 const KEY = 'ramazanKitchen';
 const $ = id => document.getElementById(id);
@@ -59,13 +74,19 @@ function start() {
   run = null;
   const got = STICKERS.slice(0, Math.min(STICKERS.length, save.day - 1)).map(k => art(k)).join('');
   screen(`<h1><em>Pamuğun</em><br>Mutfağı</h1>${windowView()}${chefs()}<p>Selamün aleyküm! Bugün ne yapalım?</p><div class="grid three"><button class="card" id="go"><b>${art('soup')}</b>Yemek yap</button><button class="card" id="shop"><b>${art('basket')}</b>Pazar</button><button class="card" id="decorate"><b>${art('gift')}</b>Mutfağım</button></div><div class="stickers">${got}</div>`);
-  on('go', menu); on('shop', market); on('decorate', () => kitchen());
+  on('go', cuisines); on('shop', market); on('decorate', () => kitchen());
 }
-function menu() {
+function cuisines() {
   run = null;
-  screen(`<h2>Bugün ne pişirelim?</h2><div class="grid">${DISHES.map(d => `<button class="card" id="d-${d.id}"><b>${art(d.icon)}</b>${d.name}<small>${save.done[d.id] ? art('star').repeat(save.done[d.id]) + art('starOff').repeat(3 - save.done[d.id]) : art('starOff').repeat(3)}</small></button>`).join('')}</div>`, 'cook');
-  DISHES.forEach(d => on('d-' + d.id, () => {
-    run = {dish:d, step:0, added:[], mistakes:0};
+  screen(`<h2>Hangi mutfak?</h2><div class="cuisines">${CUISINES.map(c => `<button class="card cuisine ${c.id}" id="m-${c.id}"><b>${art(c.icon)}</b><span>${c.name}${c.id === 'ramadan' ? `<em>${inRamadan() ? 'Şimdi Ramazan!' : 'Özel etkinlik'}</em>` : ''}</span></button>`).join('')}</div>`, 'cook');
+  CUISINES.forEach(c => on('m-' + c.id, () => { sfx('plop'); menu(c); }));
+}
+function menu(cuisine) {
+  run = null;
+  const dishes = cuisine.dishes.map(id => DISHES.find(d => d.id === id));
+  screen(`<h2>Bugün ne pişirelim?</h2><div class="grid">${dishes.map(d => `<button class="card" id="d-${d.id}"><b>${art(d.icon)}</b>${d.name}${d.country ? `<span class="country">${d.country}</span>` : ''}<small>${save.done[d.id] ? art('star').repeat(save.done[d.id]) + art('starOff').repeat(3 - save.done[d.id]) : art('starOff').repeat(3)}</small></button>`).join('')}</div>`, 'cook');
+  dishes.forEach(d => on('d-' + d.id, () => {
+    run = {dish:d, cuisine, ramadan: cuisine.id === 'ramadan', sahur: !!cuisine.sahur?.includes(d.id), step:0, added:[], mistakes:0};
     screen(`${chefs()}<div class="bubble">Başlamadan önce ne diyoruz?</div><button class="big" id="bsm">Bismillah 🤲</button>`, 'cook');
     on('bsm', () => { sfx('plop'); step(); });
   }));
@@ -119,19 +140,24 @@ function step() {
   }
 }
 function served() {
-  const items = [['date','Hurma'],['water','Su'],['olive','Zeytin'],['salad','Salata']];
+  const items = [run.ramadan ? ['date','Hurma'] : ['bread','Ekmek'],['water','Su'],['olive','Zeytin'],['salad','Salata']];
   const put = new Set();
-  screen(`<h2>${art(run.dish.icon)} Eline sağlık!</h2><div class="bubble">${run.dish.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table">${sofra()}<div class="spread" id="table">${art(run.dish.icon)}</div></div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${art(x[0])}</b>${x[1]}</button>`).join('')}</div>`, 'cook');
+  screen(`<h2>${art(run.dish.icon)} Eline sağlık!</h2><div class="bubble">${!run.ramadan ? 'Sofrayı kuralım' : run.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table">${sofra()}<div class="spread" id="table">${art(run.dish.icon)}</div></div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${art(x[0])}</b>${x[1]}</button>`).join('')}</div>`, 'cook');
   items.forEach((x, i) => on('s' + i, () => {
     if (put.has(i)) return;
     put.add(i); $('table').insertAdjacentHTML('beforeend', art(x[0])); $('s' + i).style.visibility = 'hidden'; sfx('plop'); sparkle($('table'), 6);
-    if (put.size === items.length) later(run.dish.sahur ? sahur : iftar, 700);
+    if (put.size === items.length) later(!run.ramadan ? meal : run.sahur ? sahur : iftar, 700);
   }));
 }
 function iftar() {
   if (!run) return;
   screen(`<h2>${art('mosque')} İftar vakti!</h2>${chefs()}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble">Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">${sofra()}<div class="spread">${art('date')}${art('water')}${art(run.dish.icon)}</div></div><button class="big" id="eat">Afiyet olsun ${art('date')}</button>`, 'iftar');
   sfx('chime');
+  on('eat', share);
+}
+function meal() {
+  if (!run) return;
+  screen(`<h2>Sofra hazır!</h2>${chefs()}<div class="bubble">Bismillah, ailece sofradayız.</div><div class="table">${sofra()}<div class="spread">${art(run.dish.icon)}${art('bread')}${art('water')}${art('salad')}</div></div><button class="big" id="eat">Afiyet olsun</button>`, 'cook');
   on('eat', share);
 }
 function sahur() {
@@ -142,21 +168,21 @@ function sahur() {
 function share() {
   if (!run) return;
   const who = [['auntie','Ayşe Teyze'],['grandpa','Mehmet Dede'],['family','Yeni komşular']];
-  screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${art(w[0])}</b>${w[1]}</button>`).join('')}</div>`, run.dish.sahur ? 'sahur' : 'iftar');
+  screen(`<div class="bubble">Elhamdülillah! Bir tabak da komşuya götürelim. Kime?</div><div class="choices">${who.map((w, i) => `<button class="card" id="w${i}"><b>${art(w[0])}</b>${w[1]}</button>`).join('')}</div>`, !run.ramadan ? 'home' : run.sahur ? 'sahur' : 'iftar');
   who.forEach((w, i) => on('w' + i, () => finish(w[1])));
 }
 function finish(name) {
   if (!run) return;
   const stars = run.mistakes === 0 ? 3 : run.mistakes < 3 ? 2 : 1;
-  const d = run.dish;
+  const d = run.dish, cuisine = run.cuisine;
   save.stars += stars; save.done[d.id] = Math.max(save.done[d.id] || 0, stars);
   const sticker = STICKERS[(save.day - 1) % STICKERS.length];
   const last = save.day >= 30;
   save.day = last ? 1 : save.day + 1;
   store(); run = null;
-  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>${last ? '<h2>🎉 Hayırlı bayramlar!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`, 'party');
+  screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}<button class="big" id="again">Yeni yemek</button>`, 'party');
   sfx('yay'); confetti();
-  on('again', menu);
+  on('again', () => menu(cuisine));
 }
 function muteIcon() { $('mute').innerHTML = art(save.mute ? 'muted' : 'speaker'); }
 function homeIcon() { $('home').innerHTML = art('home'); }

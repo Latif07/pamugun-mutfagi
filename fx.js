@@ -71,9 +71,11 @@ const VESSELS = {
     `<ellipse id="liquid" cx="100" cy="82" rx="72" ry="30" fill="${fill || '#d79a55'}"/>` + shine(44, 70, 16, 5, -12),
   tray: fill => oval(100, 108, 94, 32, g('blue')) + oval(100, 98, 94, 30, g('white')) + `<ellipse id="liquid" cx="100" cy="96" rx="76" ry="22" fill="${fill || '#d5ecfb'}"/>` + shine(46, 88, 14, 4, -10),
 };
-const COOKWARE = {soup: 'pot', pide: 'bowl', gullac: 'tray', borek: 'board', menemen: 'pan'};
+const COOKWARE = {soup: 'pot', pide: 'bowl', gullac: 'tray', borek: 'board', menemen: 'pan', manti: 'pot', kofte: 'pan',
+  sutlac: 'pot', couscous: 'pot', koshari: 'pot', nasi: 'pan', hummus: 'bowl', plov: 'pot'};
 const FILLS = {oil: '#f7cb3d', onion: '#eab368', lentil: '#ef7424', water: '#8fd0f5', flour: '#fbeccb', yeast: '#eed9a8', egg: '#f7b42c', milk: '#fffaf0',
-  sheet: '#ffe9bd', cheese: '#fff0c4', pepper: '#c4a62e', tomato: '#e2492f'};
+  sheet: '#ffe9bd', meat: '#a9503a', rice: '#fdf3d8', carrot: '#f08a2c', chickpea: '#e3b766', yogurt: '#fffdf8',
+  tahini: '#d9b77a', pasta: '#f2c35c', semolina: '#f4cf62', garlic: '#f3e9d2', lemon: '#f4e27a', cheese: '#fff0c4', pepper: '#c4a62e', tomato: '#e2492f'};
 
 function vessel(dishId, added) {
   const kind = COOKWARE[dishId];

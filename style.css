@@ -54,6 +54,13 @@ button:active{transform:translateY(4px) scale(.95)}
 .room{width:100%;height:auto;flex:none;filter:drop-shadow(0 8px 6px #0004)}
 .card.decor{font-size:.95rem;min-height:5rem}.card.used{outline:6px solid #16a394}.card.locked{filter:grayscale(.6);opacity:.8}
 
+.cuisines{display:flex;flex-direction:column;gap:1rem;width:100%}
+.card.cuisine{flex-direction:row;justify-content:flex-start;gap:1rem;padding:.7rem 1.2rem;font-size:1.5rem;text-align:left}
+.card.turkish{background:linear-gradient(#ffd9cf,#ff9c82)}.card.world{background:linear-gradient(#dcffd0,#8fdc7c)}
+.card.ramadan{background:linear-gradient(#5b46a8,#2c1b6b);color:#fff;border-color:#ffd83d}
+.card.cuisine em{display:block;font-style:normal;font-size:1rem;color:#ffd83d}
+.country{font-size:.85rem;font-weight:600;opacity:.75}
+
 /* scenery */
 #bg,#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #bg{z-index:0}#fx{z-index:5}

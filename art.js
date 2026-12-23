@@ -131,6 +131,27 @@ const ART = {
   speaker: shape('M14 38h18l24-22v68L32 62H14z', g('orange')) + line('M67 35q12 15 0 30M77 24q22 26 0 52', INK, 7),
   muted: shape('M14 38h18l24-22v68L32 62H14z', g('steel')) + line('M66 38l24 24M90 38L66 62', '#d8262f', 8),
   home: shape('M20 46h60v42q0 3-3 3H23q-3 0-3-3z', g('cream')) + shape('M8 50L50 11l42 39-6 7-36-32-36 32z', g('red')) + shape('M41 91V65q9-10 18 0v26z', g('wood')),
+  manti: floor(88, 42) + bowl('white', 'blue') + [[30, 48], [44, 42], [58, 48], [70, 43], [46, 54]].map(([x, y]) => shape(`M${x - 8} ${y + 4}q0-12 8-12t8 12q-8 5-16 0z`, g('bread'))).join('') + bare(line('M34 46q10 6 20 0t18 2', '#d8262f', 3)),
+  kofte: floor(88, 42) + oval(50, 68, 46, 20, g('white')) + [[30, 62], [52, 56], [70, 64], [46, 72]].map(([x, y]) => oval(x, y, 14, 9, g('brown'), -15) + shine(x - 4, y - 3, 4, 2)).join('') + oval(78, 76, 10, 5, g('green'), -20),
+  sutlac: floor(90, 38) + shape('M14 48h72l-8 34q-28 12-56 0z', g('brown')) + oval(50, 48, 36, 12, g('cream')) + bare(oval(42, 47, 11, 4, '#c9741f') + oval(62, 50, 8, 3, '#c9741f')),
+  couscous: steam + bowl('yellow', 'red') + oval(50, 46, 28, 10, g('yellow')) + oval(36, 44, 12, 4, g('orange'), -25) + oval(62, 43, 12, 4, g('green'), 20) + [[46, 40], [54, 47], [42, 50]].map(([x, y]) => dot(x, y, 4, g('bread'))).join(''),
+  koshari: bowl('cream', 'purple') + oval(50, 46, 30, 11, g('bread')) + bare(line('M30 46q8-8 14 0t14 0t12 0', '#f4ddb0', 3)) + oval(50, 42, 17, 7, g('red')) + [[40, 40], [56, 38], [50, 45]].map(([x, y]) => dot(x, y, 3.5, g('brown'))).join(''),
+  nasi: floor(88, 42) + oval(50, 70, 46, 20, g('green')) + shape('M16 70q6-40 34-40t34 40q-34 14-68 0z', g('bread')) + oval(50, 40, 22, 13, g('white')) + dot(50, 39, 8, g('yellow')) + dot(32, 62, 4, g('red')) + dot(66, 58, 4, g('green')),
+  hummus: floor(88, 42) + bowl('cream', 'wood') + line('M28 48q22-12 44 0q-22 10-32 0q10-6 20 0', '#d9a648', 3) + [[40, 45], [58, 44], [50, 52]].map(([x, y]) => dot(x, y, 4, g('bread'))).join('') + oval(70, 40, 9, 4, g('green'), -25),
+  plov: steam + floor(88, 42) + oval(50, 72, 46, 18, g('blue')) + shape('M12 70q8-38 38-38t38 38q-38 14-76 0z', g('yellow')) + [[32, 58, 30], [52, 46, -40], [68, 60, 20], [44, 66, -10]].map(([x, y, a]) => oval(x, y, 9, 3, g('orange'), a)).join('') + [[52, 62], [40, 48], [62, 50]].map(([x, y]) => dot(x, y, 5.5, g('brown'))).join(''),
+
+  meat: floor(90, 38) + oval(50, 70, 42, 17, g('white')) + shape('M20 66q0-30 30-30t30 30q-30 14-60 0z', g('red')) + line('M30 62q8-10 16 0t16 0t10-2M36 50q8-8 14 0t14-2', '#ffb3b3', 3),
+  rice: bowl('white', 'red') + shape('M18 48q10-24 32-24t32 24q-32 10-64 0z', g('white')) + bare([[34, 42], [46, 34], [58, 40], [68, 46], [50, 46], [40, 49]].map(([x, y]) => oval(x, y, 2, 4, '#c9b78f', 40)).join('')),
+  carrot: floor() + shape('M30 34q18-14 38 2q-6 30-44 56q-10 2-8-10q2-30 14-48z', g('orange')) + line('M36 52l12 6M30 68l10 5', '#c2560f', 3) + shape('M50 30q-6-24 6-22q4 8-2 22q10-20 22-14q-2 14-22 18q20-4 22 6q-10 8-26-6z', g('green')),
+  chickpea: bowl('cream', 'teal') + [[30, 46], [43, 42], [57, 44], [70, 47], [50, 50], [37, 53], [62, 53]].map(([x, y]) => dot(x, y, 6, g('bread'))).join(''),
+  lemon: floor() + oval(50, 52, 38, 29, g('yellow'), -18) + oval(86, 38, 6, 4, g('yellow'), -30) + oval(36, 20, 15, 7, g('green'), -30) + face(50, 54),
+  garlic: floor() + shape('M50 10q2 18 22 28q20 14 10 36q-8 16-32 16t-32-16q-10-22 10-36q20-10 22-28z', g('white')) + line('M50 34q-20 22-8 54M50 34q20 22 8 54', '#c7b4d6', 3),
+  yogurt: bowl('white', 'blue') + shape('M22 47q14-18 28-8q14-12 28 8q-28 12-56 0z', g('white')) + line('M50 39q10 0 8 8', '#b9c8e0', 3),
+  tahini: floor(92, 30) + shape('M26 28h48v56q0 6-6 6H32q-6 0-6-6z', g('cream')) + shape('M22 13h56v17H22z', g('wood')) + shape('M31 46h38v30H31z', g('bread')) + word('TAHİN', 66, 12),
+  pasta: bowl('bread', 'red') + [[28, 44], [42, 40], [56, 43], [68, 47], [46, 50], [60, 52], [34, 52]].map(([x, y], i) => line(`M${x - 7} ${y}q7-9 14 0`, '#f2b52c', 6)).join(''),
+  semolina: floor(92, 36) + shape('M24 26q26-10 52 0q14 34 12 62q-38 9-76 0q-2-28 12-62z', g('yellow')) + shape('M24 26q26 15 52 0l-7-15q-19 9-38 0z', g('orange')) + shape('M24 48h52v26H24z', g('white')) + word('KUSKUS', 66, 11),
+  bread: floor(88, 40) + shape('M10 60q0-34 40-34t40 34q0 22-40 22T10 60z', g('bread')) + line('M32 36l10 18M50 31l10 20M68 36l6 14', '#c9741f', 4) + shine(26, 48, 6, 10),
+  globe: floor() + dot(50, 52, 38, g('blue')) + shape('M24 34q14-16 30-10q6 10-8 14q2 14-10 14q-4-14-12-18zM58 52q16-6 24 4q-4 20-20 26q-10-8 0-16q-12-4-4-14z', g('green')) + face(50, 54),
 };
 
 function art(key, size = '1em') {

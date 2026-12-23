@@ -1,6 +1,6 @@
 # Pamuğun Mutfağı
 
-Çocuklar için Türk mutfağı ve Ramazan temalı küçük bir yemek yapma oyunu. Elif ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Reklam, satın alma ve veri toplama yoktur.
+Çocuklar için küçük bir yemek yapma oyunu: Türk Mutfağı, Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan. Elif ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Reklam, satın alma ve veri toplama yoktur.
 
 ## Çalıştırma
 `index.html` dosyasını tarayıcıda açın. Derleme adımı yoktur.
