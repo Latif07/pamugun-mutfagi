@@ -147,9 +147,9 @@ h1{font-size:2.4rem}h2{font-size:1.6rem}
 /* people who move */
 .kid{width:100%;height:100%;overflow:visible}
 .kid.baba{transform:scale(1.07);transform-origin:bottom}
-.arm-idle{transform-origin:41px 69px;animation:swayarm 1.6s ease-in-out infinite alternate}
-.arm-wave{transform-origin:59px 69px;animation:wave .5s ease-in-out infinite alternate}
-.arm-stir{transform-origin:59px 69px;animation:stir 1.6s ease-in-out infinite}
+.arm-idle{transform-origin:35px 71px;animation:swayarm 1.6s ease-in-out infinite alternate}
+.arm-wave{transform-origin:65px 71px;animation:wave .5s ease-in-out infinite alternate}
+.arm-stir{transform-origin:65px 71px;animation:stir 1.6s ease-in-out infinite}
 .stirring .arm-stir{animation-duration:.35s}
 .stirring .vessel{animation:jiggle .2s linear infinite}
 .arm-eat{animation:bite .7s ease-in-out infinite alternate}

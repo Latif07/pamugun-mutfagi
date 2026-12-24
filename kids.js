@@ -1,7 +1,7 @@
 // Chibi cooking friends: a big round head on a tiny body, built from parts so the arms can move.
 // kid(who, pose), poses: hold, stir, eat, wave, tired.
 const PEOPLE = {
-  beyza: {style: 'girl', name: 'Beyza', skin: '#ffeadb', top: 'teal', apron: 'cream', legs: null, shoes: 'red'},
+  beyza: {style: 'girl', name: 'Beyza', skin: '#fff0e4', top: 'teal', apron: 'cream', legs: null, shoes: 'red'},
   yunus: {style: 'boy', name: 'Yunus', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
   baba: {style: 'man', name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
   anne: {style: 'woman', name: 'Anne', skin: '#ffd9bd', top: 'purple', apron: 'pink', legs: null, shoes: 'brown'},
@@ -22,8 +22,10 @@ Object.assign(HOODS, {
 });
 const HOOD_FRONT = {scarf: `<path fill-rule="evenodd" fill="${g('pink')}" d="M13 40a37 36 0 1 0 74 0a37 36 0 1 0-74 0zM23 47c0-13 12-21 27-21s27 8 27 21s-12 20-27 20s-27-7-27-20z"/>` + shine(32, 14, 8, 3.5, -25, .45) + line('M28 68q22 9 44 0', '#e8528a', 4), space: line('M20 70q30 12 60 0', '#93a3ba', 6), chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
 
-// A small soft dot of an eye with one tiny highlight.
-const kidEye = (x, y, rx, ry) => `<g stroke="none">${oval(x, y, rx, ry, '#4a2418')}${dot(x - rx * .3, y - ry * .38, rx * .34, '#fff')}</g>`;
+// Soft storybook drawing: warm thin outlines, flat pastel hair, small dot eyes set wide apart.
+const KID_INK = '#9a5f48';
+const HAIR = {hair: ['#b7805a', '#8a553a'], dark: ['#6d5a72', '#4c3c52'], blonde: ['#f8d27c', '#cf9a3c'], ginger: ['#f09a64', '#c0663a']};
+const kidEye = (x, y, rx, ry) => `<g stroke="none">${oval(x, y, rx, ry, '#5a3028')}${dot(x - rx * .3, y - ry * .4, rx * .3, '#fff')}</g>`;
 
 function kid(who, pose = 'hold') {
   const {style} = PEOPLE[who];
@@ -31,19 +33,22 @@ function kid(who, pose = 'hold') {
   const base = {hat: 'chef', dress: PEOPLE[who].top, apron: style === 'girl' ? 'tulip' : 'plain', clip: 'dot', hair: style === 'girl' ? 'hair' : 'dark', glasses: 'none'};
   const pick = slot => typeof wearingFor === 'function' && typeof save !== 'undefined' ? wearingFor(who, slot) : base[slot];
   const p = {...PEOPLE[who], top: pick('dress'), skin: SKINS[pick('skin')] || PEOPLE[who].skin};
-  const tone = g(pick('hair'));
-  const hood = HOODS[pick('hat')];
-  const limb = (d, w = 6) => line(d, INK, w + 3.4) + line(d, p.skin, w);
+  const [tone, toneLine] = HAIR[pick('hair')] || HAIR.hair;
+  const locks = body => `<g stroke="${toneLine}">${body}</g>`;
+  // Hoods are drawn around the wider head.
+  const roomy = part => part && `<g transform="translate(50 46) scale(1.11 1.08) translate(-50 -44)">${part}</g>`;
+  const hood = roomy(HOODS[pick('hat')]);
+  const limb = (d, w = 6.5) => line(d, KID_INK, w + 3) + line(d, g(p.top), w);
   const hand = (x, y) => dot(x, y, 4.4, p.skin);
   const spoon = (x1, y1, x2, y2, rx, ry, turn) => line(`M${x1} ${y1}L${x2} ${y2}`, INK, 6) + line(`M${x1} ${y1}L${x2} ${y2}`, '#d08c48', 2.8) + oval(rx, ry, 5.5, 7.5, g('wood'), turn);
   const arm = (cls, body) => `<g class="${cls}">${body}</g>`;
-  const restLeft = limb('M41 69q-9 3-10 13') + hand(31, 82);
-  const restRight = limb('M59 69q9 3 10 13') + hand(69, 82);
+  const restLeft = limb('M35 71q-7 3-8 10') + hand(27, 83);
+  const restRight = limb('M65 71q7 3 8 10') + hand(73, 83);
   const arms = {
-    hold: arm('arm-idle', spoon(25, 74, 15, 52, 13, 47, -24) + limb('M41 69q-13 5-16-4') + hand(25, 65)) + restRight,
-    stir: restLeft + arm('arm-stir', spoon(78, 62, 92, 87, 93, 91, -28) + limb('M59 69q11 10 20-1') + hand(79, 68)),
-    eat: restLeft + arm('arm-eat', spoon(69, 70, 59, 66, 55, 64, -60) + limb('M59 69q15 9 9 0') + hand(68, 69)),
-    wave: restLeft + arm('arm-wave', limb('M59 69q16-1 19-16') + hand(78, 52)),
+    hold: arm('arm-idle', spoon(25, 74, 15, 52, 13, 47, -24) + limb('M35 71q-9 4-10-5') + hand(25, 65)) + restRight,
+    stir: restLeft + arm('arm-stir', spoon(80, 62, 93, 87, 94, 91, -28) + limb('M65 71q9 7 15-2') + hand(80, 68)),
+    eat: restLeft + arm('arm-eat', spoon(69, 70, 59, 63, 55, 61, -60) + limb('M65 71q9 7 4 0') + hand(68, 69)),
+    wave: restLeft + arm('arm-wave', limb('M65 71q13 0 15-17') + hand(80, 53)),
     tired: restLeft + restRight,
   };
 
@@ -60,42 +65,43 @@ function kid(who, pose = 'hold') {
     star: shape('M50 72l2.5 5 5 1-3.500 3.500 1 5-5-2.500-5 2.500 1-5-3.500-3.500 5-1z', g('gold')),
   }[pick('apron')];
 
-  const pigtail = (x, turn) => oval(x, 56, 9, 14, tone, turn) + dot(x + (x < 50 ? 4 : -4), 46, 3.5, g('pink'));
-  const hairBack = hood || (style === 'girl' ? pigtail(18, 24) + pigtail(82, -24) : style === 'woman' ? dot(50, 14, 17, tone) + oval(21, 52, 10, 22, tone, 8) + oval(79, 52, 10, 22, tone, -8) : '');
+  const pigtail = (x, turn) => locks(oval(x, 60, 9.5, 13, tone, turn)) + dot(x + (x < 50 ? 4 : -4), 50, 3.5, g('pink'));
+  const hairBack = hood || (style === 'girl' ? pigtail(15, 24) + pigtail(85, -24) : style === 'woman' ? locks(dot(50, 10, 15, tone) + oval(17, 56, 10, 21, tone, 8) + oval(83, 56, 10, 21, tone, -8)) : '');
   const legs = p.legs
     ? shape('M40 82h20l1 11h-8l-3-6-3 6h-8z', g(p.legs))
     : line('M44 85v7', INK, 9) + line('M44 85v7', p.skin, 5.6) + line('M56 85v7', INK, 9) + line('M56 85v7', p.skin, 5.6);
-  const body = shape(p.legs ? 'M40 63h20q7 3 6 10l-5 1 1 11q-12 4-24 0l1-11-5-1q-1-7 6-10z' : 'M40 63h20q5 3 6 9l-4 2 7 13q-19 7-38 0l7-13-4-2q1-6 6-9z', g(p.top)) +
-    shape('M42 70q8-3 16 0l3 15q-11 4-22 0z', g(p.apron)) + (emblem || shape('M45 75h10v4q-5 4-10 0z', g('white')));
-
-  // Fringes with scalloped edges, like soft little clouds of hair.
+  const coat = g(p.top);
+  const body = (p.legs ? '' : shape('M36 80q14 5 28 0l5 9q-19 7-38 0z', '#b0605a') + line('M33 86q17 5 34 0M42 82l-2 10M50 83v10M58 82l2 10', '#ffd9c2', 1)) +
+    shape('M39 66q11-5 22 0q10 5 8 15q-2 5-7 2q-12 5-24 0q-5 3-7-2q-2-10 8-15z', coat) + shine(40, 72, 3, 5, 30, .45) +
+    shape('M43 71q7-2 14 0l2 13q-9 3-18 0z', g(p.apron)) + (emblem || '');
+  // Thick fringes with a wavy edge.
   const bangs = {
-    girl: 'M16 47q-7-38 34-38t34 38q-8 3-11-6q-4 8-12 4q-4 7-12 3q-6 6-12 0q-8 5-13-2q-3 7-8 1z',
-    boy: 'M18 40q-6-31 32-31t32 31q-7 2-10-6q-5 6-11 1q-6 6-12 0q-6 6-12 0q-6 5-10 0q-3 6-9 5z',
-    woman: 'M17 49q-8-40 33-40t33 40q-9-2-12-16q-7 6-13 1q-9 10-20 7q-6 8-21 8z',
-    man: 'M19 40q-5-30 31-30t31 30q-6-1-8-9q-7 4-12 0q-6 5-11 0q-7 5-12 0q-6 5-11 1q-2 7-8 8z',
+    girl: 'M13 52q-9-47 37-47t37 47q-7 1-9-7q-2 6-9 4q-4-2-4-6q-4 8-12 5q-3-1-3-4q-5 7-14 4q-3-1-3-4q-5 6-11 3q-1 8-12 5z',
+    boy: 'M15 45q-7-39 35-39t35 39q-7 2-10-5q-4 6-11 2q-5 6-12 1q-5 6-12 1q-5 5-11 0q-4 6-14 1z',
+    woman: 'M14 52q-9-46 36-46t36 46q-9 0-12-15q-5 7-12 4q-8 9-20 6q-6 9-28 5z',
+    man: 'M17 43q-5-34 33-34t33 34q-6-1-8-9q-6 5-12 1q-6 5-12 0q-6 5-12 0q-6 4-12 1q-2 6-10 7z',
   }[style];
-  const hairFront = pick('hat') === 'scarf' ? '' : shape(bangs, tone) + shine(33, 20, 8, 3.5, -20, .4) + line('M57 16q9 2 14 10M62 14q8 3 12 9', '#ffffff55', 1.6);
-  const beard = style === 'man' ? shape('M24 58q4 15 26 14t26-14q-7 9-17 4q-9-4-18 0q-11 5-17-4z', tone) : '';
+  const hairFront = pick('hat') === 'scarf' ? '' : locks(shape(bangs, tone) + line('M24 26q5-9 15-12M58 13q12 3 18 14M36 33q3-5 9-7', toneLine, 1.4)) + shine(33, 17, 9, 4, -20, .3);
+  const beard = style === 'man' ? locks(shape('M24 61q5 13 26 12t26-12q-8 8-17 3q-9-3-18 0q-10 5-17-3z', tone)) : '';
   const girlish = style === 'girl' || style === 'woman';
-  const [rx, ry] = style === 'man' ? [2.9, 3.6] : [3.6, 4.7];
+  const [rx, ry] = style === 'man' ? [2.6, 3.2] : [3.3, 4.2];
   const eyes = pose === 'tired'
-    ? line('M30 52q5 4 10 0M60 52q5 4 10 0', INK, 2.2)
-    : `<g class="eyes">${kidEye(35, 52, rx, ry)}${kidEye(65, 52, rx, ry)}</g>` + (girlish ? line(`M${35 - rx} ${50}l-2.8-1.800M${65 + rx} ${50}l2.8-1.800`, INK, 1.5) : '');
-  const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#3b4a8c" stroke-width="2"><circle cx="35" cy="52" r="8.500"/><circle cx="65" cy="52" r="8.500"/><path d="M43.500 51q6.500-4 13 0M26.500 50l-8-3M73.500 50l8-3"/></g>` : '';
-  const mouth = pose === 'tired' ? line('M47 63q3-2.500 6 0', '#b3303a', 1.8)
-    : pose === 'hold' ? oval(50, 60.500, 2.3, 2.6, '#d9566a')
-    : pose === 'eat' ? `<g class="chomp">${oval(50, 61, 4, 4.2, '#d9566a')}</g>`
-    : shape('M46 59q4 1.200 8 0q-.500 5.500-4 5.500t-4-5.500z', '#d9566a');
-  const blush = [27.5, 72.5].map(x => `<g stroke="none">${oval(x, 60.500, 7.5, 5, '#ff9fae')}</g>`).join('');
-  const head = dot(17.500, 49, 4.5, p.skin) + dot(82.500, 49, 4.5, p.skin) +
-    shape('M16 43q0-30 34-30t34 30q3 30-34 30t-34-30z', p.skin) + beard + hairFront + eyes + glasses + mouth + `<g opacity=".75">${blush}</g>`;
-  const hat = hood ? HOOD_FRONT[pick('hat')] || '' : CHEF_HAT + (style === 'girl' ? clip : '');
+    ? line('M29 55q5 3.500 10 0M61 55q5 3.500 10 0', KID_INK, 2)
+    : `<g class="eyes">${kidEye(34, 54, rx, ry)}${kidEye(66, 54, rx, ry)}</g>` + (girlish ? line(`M${34 - rx} 52.500l-2.500-1.500M${66 + rx} 52.500l2.500-1.500`, '#5a3028', 1.3) : '');
+  const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#6b78b4" stroke-width="1.8"><circle cx="34" cy="54" r="8"/><circle cx="66" cy="54" r="8"/><path d="M42 53q8-4 16 0M26 52l-9-3M74 52l9-3"/></g>` : '';
+  const mouth = pose === 'tired' ? line('M47.500 64q2.500-2 5 0', '#c4525a', 1.6)
+    : pose === 'hold' ? bare(oval(50, 61, 1.9, 2.1, '#d96a70'))
+    : pose === 'eat' ? `<g class="chomp">${oval(50, 62, 3.400, 3.600, '#e0707a')}</g>`
+    : shape('M47 60.500q3 1 6 0q-.500 4-3 4t-3-4z', '#e0707a');
+  const blush = [26, 74].map(x => `<g stroke="none">${oval(x, 62, 5.200, 3.900, '#ffa3ab')}</g>`).join('');
+  const head = dot(16, 52, 4.2, p.skin) + dot(84, 52, 4.2, p.skin) +
+    shape('M15 46q0-31 35-31t35 31q3 28-35 28t-35-28z', p.skin) + beard + hairFront + eyes + glasses + mouth + `<g opacity=".8">${blush}</g>`;
+  const hat = hood ? roomy(HOOD_FRONT[pick('hat')]) || '' : `<g transform="translate(50 12) scale(.84) translate(-50 -12)">${CHEF_HAT}</g>` + (style === 'girl' ? clip : '');
   const sweat = pose === 'tired' ? `<g class="puff">${shape('M84 22q8 10 0 13t0-13z', g('blue'))}</g>` : '';
 
   // The head is drawn a little larger than the body, growing upwards from the neck.
-  const big = part => `<g transform="translate(50 68) scale(1.14) translate(-50 -68)">${part}</g>`;
-  return floor(96, 27) + big(hairBack) + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + big(head + hat) + (style === 'girl' ? shape('M50 72l-10-4q-2 6 1 8zM50 72l10-4q2 6-1 8z', g('white')) + dot(50, 72, 2.6, g('white')) : '') + arms[pose] + sweat;
+  const big = part => `<g transform="translate(50 68) translate(0 -6) scale(1.1) translate(-50 -68)">${part}</g>`;
+  return floor(96, 27) + big(hairBack) + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + big(head + hat) + (style === 'girl' ? shape('M50 74q-6-9-12-5q-4 5 2 7q5 1 10-2q5 3 10 2q6-2 2-7q-6-4-12 5zM49 75l-5 8 5-1zM51 75l5 8-5-1z', '#fff') + dot(50, 74.500, 2.6, '#fff') : '') + arms[pose] + sweat;
 }
 ART.beyza = kid('beyza');
 ART['hat-chef'] = `<g transform="translate(-35 25) scale(1.7)">${CHEF_HAT}${shape('M30 16h40v12H30z', g('white'))}</g>`;
@@ -106,4 +112,4 @@ ART['glasses-round'] = `<g fill="none" stroke="#3b4a8c" stroke-width="6"><circle
 Object.keys(HOODS).forEach(k => { ART['hat-' + k] = `<g transform="translate(-2 10) scale(1.04)">${HOODS[k]}${oval(50, 44, 24, 22, '#ffe0c8')}${kidEye(41, 46, 2.6, 3.4)}${kidEye(59, 46, 2.6, 3.4)}${HOOD_FRONT[k] || ''}</g>`; });
 
 // A kid drawing sized by its container.
-const figure = (who, pose) => `<svg class="art kid ${who}" viewBox="0 0 100 100" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kid(who, pose)}</svg>`;
+const figure = (who, pose) => `<svg class="art kid ${who}" viewBox="0 0 100 100" stroke="${KID_INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kid(who, pose)}</svg>`;
