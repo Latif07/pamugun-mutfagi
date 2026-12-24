@@ -13,6 +13,10 @@ const CLOTHS = {
   mint: {name: 'Yeşil', base: '#b8edc4', extra: '<path d="M5 2l1 2.500 2.500.500-2 1.700.500 2.600L5 8 3 9.300l.500-2.600-2-1.700L4 4.500z" fill="#fff"/>'},
   wood: {name: 'Ahşap', base: '#d9a066', extra: '<path d="M0 3q5-2 10 0M0 8q5 2 10 0" stroke="#a9683f" fill="none" stroke-width=".7"/>'},
 };
+const BACKDROPS = {sky: 'Gökyüzü', pink: 'Pembe', mint: 'Nane', lilac: 'Lila', night: 'Yıldızlı gece', garden: 'Çimenlik', kitchen: 'Mutfak'};
+const myBackdrop = () => BACKDROPS[save.backdrop] ? save.backdrop : 'sky';
+// The colour only shows on the home screen; the style sheet reads this mark.
+const paintBackdrop = () => { document.getElementById('bg').dataset.backdrop = myBackdrop(); };
 const myTable = () => ({shape: TABLE_SHAPES[save.table?.shape] ? save.table.shape : 'round', cloth: CLOTHS[save.table?.cloth] ? save.table.cloth : 'sun'});
 // Drawn stretched behind the plates, so the pattern is kept small in the drawing's own units.
 function tabletop({shape, cloth} = myTable()) {
@@ -25,13 +29,15 @@ function setTable() {
   run = null;
   const now = myTable(), food = waiting();
   const choice = (kind, id, part, name) => `<button class="tablepick${now[kind] === id ? ' used' : ''}" id="${kind}-${id}" aria-label="${name}">${tabletop(part)}</button>`;
-  screen(`<h2>Sofram</h2><div class="feast preview">${tabletop()}${plates().map(icon => `<span class="plate">${art(icon)}</span>`).join('')}</div>
-    <div class="tablepicks">${Object.entries(TABLE_SHAPES).map(([id, s]) => choice('shape', id, {shape: id, cloth: now.cloth}, s.name)).join('')}</div>
+  screen(`<h2>Süsle</h2><div class="feast preview">${tabletop()}${plates().map(icon => `<span class="plate">${art(icon)}</span>`).join('')}</div>
+    <p><b>Arka plan</b></p><div class="tablepicks">${Object.entries(BACKDROPS).map(([id, name]) => `<button class="backpick bd-${id}${myBackdrop() === id ? ' used' : ''}" id="back-${id}" aria-label="${name}"></button>`).join('')}</div>
+    <p><b>Sofra</b></p><div class="tablepicks">${Object.entries(TABLE_SHAPES).map(([id, s]) => choice('shape', id, {shape: id, cloth: now.cloth}, s.name)).join('')}</div>
     <div class="tablepicks">${Object.entries(CLOTHS).map(([id, c]) => choice('cloth', id, {shape: now.shape, cloth: id}, c.name)).join('')}</div>
     ${food.length ? `<p><b>Yemeklerim</b></p><div class="tray">${food.map((icon, i) => `<button class="piece${plates().includes(icon) ? ' used' : ''}" id="food${i}" aria-label="${dishOf(icon).name}">${art(icon)}</button>`).join('')}</div>` : ''}
     <button class="big" id="hub">Tamam</button>`, 'cook');
   const redraw = () => { store(); sfx('plop'); const y = scrollY; setTable(); scrollTo(0, y); };
   Object.keys(TABLE_SHAPES).forEach(id => on('shape-' + id, () => { save.table = {...myTable(), shape: id}; redraw(); }));
+  Object.keys(BACKDROPS).forEach(id => on('back-' + id, () => { save.backdrop = id; paintBackdrop(); redraw(); }));
   Object.keys(CLOTHS).forEach(id => on('cloth-' + id, () => { save.table = {...myTable(), cloth: id}; redraw(); }));
   food.forEach((icon, i) => on('food' + i, () => {
     if (plates().includes(icon)) save.off = [...hiddenPlates(), icon];

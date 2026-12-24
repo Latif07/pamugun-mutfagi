@@ -375,3 +375,27 @@ span.placed{display:block}
 .tablepick.used{border-color:#16a394;background:#d9fff7;outline:3px solid #16a394}
 @media (orientation:landscape) and (max-height:900px){.feast{min-height:4rem;padding:.3rem}.settable{width:2.75rem;height:2.75rem}.feast.preview{max-width:18rem}main:has(.tablepicks){gap:.3rem;padding-top:.3rem}}
 @media (max-width:400px){.tablepick{width:3rem;height:2.8rem}.tablepicks{gap:.3rem}}
+/* home backgrounds */
+.bd-sky{--back:radial-gradient(circle at 20% 22%,#ffffffcc 0 2.5rem,#fff0 4.5rem),radial-gradient(circle at 82% 40%,#ffffffaa 0 2rem,#fff0 4rem),linear-gradient(#a9dcf7,#d8f1fb 55%,#fdf6e3)}
+.bd-pink{--back:radial-gradient(circle at 1.5rem 1.5rem,#ffffff99 .45rem,#fff0 .5rem) 0 0/4rem 4rem,linear-gradient(#ffc4da,#ffe3ee)}
+.bd-mint{--back:repeating-linear-gradient(90deg,#ffffff55 0 1.5rem,#fff0 1.5rem 3rem),linear-gradient(#bdeed8,#e6faf0)}
+.bd-lilac{--back:radial-gradient(circle at 75% 25%,#ffffffbb 0 2rem,#fff0 4rem),linear-gradient(#cdbdf5,#eee6ff)}
+.bd-night{--back:radial-gradient(circle,#fff 1px,#fff0 2px) 0 0/3.5rem 4.5rem,radial-gradient(circle,#ffe08a 2px,#fff0 3px) 2rem 2rem/6rem 7rem,linear-gradient(#27307a,#6a5bb5)}
+.bd-garden{--back:radial-gradient(ellipse at 50% 100%,#7ed957 0 45%,#fff0 46%),radial-gradient(ellipse at 0 92%,#98e06a 0 30%,#fff0 31%),radial-gradient(ellipse at 100% 90%,#8fdc62 0 30%,#fff0 31%),linear-gradient(#aee3ff,#e9f9ff)}
+.bd-kitchen{--back:none}
+#bg.bg-home[data-backdrop]:not([data-backdrop=kitchen]) .floorboards,#bg.bg-home[data-backdrop]:not([data-backdrop=kitchen]) .bunting{display:none}
+#bg.bg-home[data-backdrop=sky]{background:radial-gradient(circle at 20% 22%,#ffffffcc 0 2.5rem,#fff0 4.5rem),radial-gradient(circle at 82% 40%,#ffffffaa 0 2rem,#fff0 4rem),linear-gradient(#a9dcf7,#d8f1fb 55%,#fdf6e3)}
+#bg.bg-home[data-backdrop=pink]{background:radial-gradient(circle at 1.5rem 1.5rem,#ffffff99 .45rem,#fff0 .5rem) 0 0/4rem 4rem,linear-gradient(#ffc4da,#ffe3ee)}
+#bg.bg-home[data-backdrop=mint]{background:repeating-linear-gradient(90deg,#ffffff55 0 1.5rem,#fff0 1.5rem 3rem),linear-gradient(#bdeed8,#e6faf0)}
+#bg.bg-home[data-backdrop=lilac]{background:radial-gradient(circle at 75% 25%,#ffffffbb 0 2rem,#fff0 4rem),linear-gradient(#cdbdf5,#eee6ff)}
+#bg.bg-home[data-backdrop=night]{background:radial-gradient(circle,#fff 1px,#fff0 2px) 0 0/3.5rem 4.5rem,radial-gradient(circle,#ffe08a 2px,#fff0 3px) 2rem 2rem/6rem 7rem,linear-gradient(#27307a,#6a5bb5)}
+#bg.bg-home[data-backdrop=garden]{background:radial-gradient(ellipse at 50% 100%,#7ed957 0 45%,#fff0 46%),radial-gradient(ellipse at 0 92%,#98e06a 0 30%,#fff0 31%),radial-gradient(ellipse at 100% 90%,#8fdc62 0 30%,#fff0 31%),linear-gradient(#aee3ff,#e9f9ff)}
+.backpick{width:3rem;height:3rem;border-radius:50%;border:3px solid #fff;background:var(--back);box-shadow:0 3px 0 #0003}
+.backpick.bd-kitchen{background:linear-gradient(#ffd9a0 60%,#c9783c 60%)}
+.backpick.used{outline:4px solid #16a394}
+/* she stands behind the table, which fills the front */
+.stagehome .feast{margin-top:-1.4rem;z-index:2}
+@media (min-width:700px) and (min-height:900px){.stagehome .friends>span,.stagehome .friends>span#eater{width:min(70%,18rem)}.stagehome .feast{max-width:34rem;min-height:12rem}.stagehome .feast .plate{max-width:7.5rem}.stagehome .feast .plate .art{max-width:none}}
+/* the background buttons show a stronger colour than the soft background itself */
+.backpick.bd-sky{background:#8fd0f5}.backpick.bd-pink{background:#ff9fc4}.backpick.bd-mint{background:#8fdfc0}.backpick.bd-lilac{background:#b79cf0}
+.stagehome .yum{margin-bottom:-2.6rem}
