@@ -3,7 +3,7 @@ const INK = '#6a3524';
 
 // Shared gradients live in one always-rendered SVG so every drawing can point at them.
 const TONES = {
-  red: ['#ff8a70', '#d8262f'], orange: ['#ffc266', '#ee6c1c'], yellow: ['#fff27a', '#f5ad12'], green: ['#a5e66a', '#2f9140'],
+  honey: ['#ffe2a6', '#eeb458'], red: ['#ff8a70', '#d8262f'], orange: ['#ffc266', '#ee6c1c'], yellow: ['#fff27a', '#f5ad12'], green: ['#a5e66a', '#2f9140'],
   teal: ['#55e0cf', '#0b8f91'], blue: ['#8fd4ff', '#2f6fd0'], purple: ['#cf9cf5', '#6f3aa8'], pink: ['#ffb3cc', '#e8528a'],
   cream: ['#fffdf2', '#f4ddb0'], bread: ['#ffd584', '#d98a2b'], wood: ['#e8ac66', '#a4622c'], brown: ['#b9724a', '#6d3418'],
   white: ['#ffffff', '#dbe7f5'], skin: ['#ffe4cc', '#f7b98c'], tan: ['#f8d0a8', '#dc9a6c'], dark: ['#6d6a85', '#2c2a3f'],
@@ -153,7 +153,7 @@ const ART = {
   flower: [0, 72, 144, 216, 288].map(a => dot(50 + 24 * Math.cos(a * Math.PI / 180), 52 + 24 * Math.sin(a * Math.PI / 180), 18, g('pink'))).join('') + dot(50, 52, 15, g('yellow')),
   crown: shape('M16 76L10 26l22 22 18-32 18 32 22-22-6 50z', g('gold')) + dot(50, 62, 7, g('red')),
   heart: shape('M50 86Q2 56 16 30q16-20 34 4q18-24 34-4q14 26-34 56z', g('red')),
-  ...Object.fromEntries(['teal', 'pink', 'purple', 'yellow', 'blue', 'green', 'red'].map(c => ['dress-' + c, shape('M34 14h32l18 16-12 14-6-6 16 50q-32 12-64 0l16-50-6 6-12-14z', g(c)) + line('M36 46h28', '#fff', 4)])),
+  ...Object.fromEntries(['teal', 'pink', 'purple', 'yellow', 'blue', 'green', 'red', 'honey'].map(c => ['dress-' + c, shape('M34 14h32l18 16-12 14-6-6 16 50q-32 12-64 0l16-50-6 6-12-14z', g(c)) + line('M36 46h28', '#fff', 4)])),
   stall: floor(92, 40) + shape('M16 52h68v38H16z', g('wood')) + line('M22 52V30M78 52V30', INK, 5) + shape('M8 34l10-24h64l10 24q-10 10-21 0q-10 10-21 0q-10 10-21 0q-11 10-21 0z', g('red')) + dot(34, 66, 8, g('orange')) + dot(52, 66, 8, g('green')) + dot(69, 66, 8, g('yellow')),
   cards: shape('M14 24l36-8 12 62-36 8z', g('purple')) + shape('M44 18h40v64H44z', g('white')) + shape('M64 34l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z', g('gold')),
   sandwich: floor(90, 42) + shape('M14 66h72v8q0 12-36 12T14 74z', g('bread')) + shape('M10 60q10 10 20 3q10 9 20 2q10 9 20 0q10 6 20-5v8H10z', g('green')) + shape('M14 52h72v9H14z', g('red')) + shape('M12 46h76l-10 12-9-8-12 4z', g('yellow')) + shape('M14 48q-4-34 36-34t36 34z', g('bread')) + face(50, 30, .7),
@@ -194,6 +194,7 @@ const ART = {
   soap: shape('M18 56q0-14 20-14h28q18 0 18 14v10q0 14-18 14H38q-20 0-20-14z', g('pink')) + shine(36, 52, 10, 4) + dot(30, 28, 10, g('white')) + dot(52, 20, 7, g('white')) + dot(68, 32, 5, g('white')),
   shower: line('M84 84V34q0-20-22-20', '#93a3ba', 8) + shape('M28 30q4-18 24-18t24 18z', g('steel')) + [[36, 44], [52, 48], [68, 44], [40, 62], [56, 68], [68, 60]].map(([x, y]) => oval(x, y, 3.5, 6, g('blue'))).join(''),
   towel: shape('M22 16h56v68H22z', g('teal')) + line('M22 66h56M22 74h56', '#fff', 4) + line('M14 16h72', '#a9683f', 7),
+  'apron-none': shape('M28 24q22-9 44 0q18 10 15 40q-4 10-13 4q-24 9-48 0q-9 6-13-4q-3-30 15-40z', g('honey')) + line('M37 56h26', '#7a4a34', 7) + dot(37, 56, 5, '#7a4a34') + dot(63, 56, 5, '#7a4a34'),
 };
 
 function art(key, size = '1em') {

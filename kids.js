@@ -1,7 +1,7 @@
 // Chibi cooking friends: a big round head on a tiny body, built from parts so the arms can move.
 // kid(who, pose), poses: hold, stir, eat, wave, tired.
 const PEOPLE = {
-  beyza: {style: 'girl', name: 'Beyza', skin: '#fff2e8', top: 'yellow', apron: 'cream', legs: null, shoes: 'red'},
+  beyza: {style: 'girl', name: 'Beyza', skin: '#fff2e8', top: 'yellow', apron: 'cream', legs: null, shoes: 'brown'},
   yunus: {style: 'boy', name: 'Yunus', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
   baba: {style: 'man', name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
   anne: {style: 'woman', name: 'Anne', skin: '#ffd9bd', top: 'purple', apron: 'pink', legs: null, shoes: 'brown'},
@@ -78,9 +78,14 @@ function kid(who, pose = 'hold') {
     ? shape('M40 82h20l1 11h-8l-3-6-3 6h-8z', g(p.legs))
     : line('M44 85v7', INK, 9) + line('M44 85v7', p.skin, 5.6) + line('M56 85v7', INK, 9) + line('M56 85v7', p.skin, 5.6);
   const coat = g(p.top);
-  const body = (p.legs ? '' : shape('M36 80q14 5 28 0l5 9q-19 7-38 0z', '#b0605a') + line('M33 86q17 5 34 0M42 82l-2 10M50 83v10M58 82l2 10', '#ffd9c2', 1)) +
-    shape('M39 66q11-5 22 0q10 5 8 15q-2 5-7 2q-12 5-24 0q-5 3-7-2q-2-10 8-15z', coat) + shine(40, 72, 3, 5, 30, .45) +
-    shape('M43 71q7-2 14 0l2 13q-9 3-18 0z', g(p.apron)) + (emblem || '');
+  const bare_coat = pick('apron') === 'none';
+  const toggle = line('M43 80h14', '#7a4a34', 3.6) + dot(43, 80, 2, '#7a4a34') + dot(57, 80, 2, '#7a4a34');
+  const pocket = shape('M33.500 80q4-2 8 0l-1 5q-3 2-6 0z', coat);
+  const skirt = p.legs ? '' : shape('M36 81q14 5 28 0l5 9q-19 6-38 0z', '#8d4f45') + line('M33 87q17 5 34 0', '#f3c9a0', 1.2) + line('M41 84l-2 8M50 85v8M59 84l2 8', '#f3c9a0', 1.2);
+  const body = skirt +
+    shape('M38 66q12-5 24 0q11 5 9 16q-2 5-7 2q-14 5-28 0q-5 3-7-2q-2-11 9-16z', coat) + shine(39, 73, 3, 5, 30, .45) +
+    (bare_coat ? line('M50 76v11', KID_INK, 1.2) + pocket + toggle : shape('M43 72q7-2 14 0l2 12q-9 3-18 0z', g(p.apron)) + (emblem || ''));
+
   // Thick fringes with a wavy edge.
   const bangs = {
     girl: 'M17 62c-7 2-11-4-7-9c-6-3-6-11 1-13c-4-9 3-17 11-17c1-11 13-18 23-14c8-8 24-7 30 2c11 1 18 12 15 22c3 9 1 18-2 24c-5 1-8-3-8-9c-4 3-10 1-11-4c-3 6-12 7-16 2c-4 7-15 7-18 0c-4 5-11 5-13 0c1 6-1 10-5 9c3 3 2 7 0 7z',
@@ -112,7 +117,7 @@ function kid(who, pose = 'hold') {
 
   // The head is drawn a little larger than the body, growing upwards from the neck.
   const big = part => `<g transform="translate(50 68) translate(0 -6) scale(1.1) translate(-50 -68)">${part}</g>`;
-  return floor(96, 27) + big(hairBack) + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + big(head + hat + curls) + (style === 'girl' ? shape('M50 74q-6-9-12-5q-4 5 2 7q5 1 10-2q5 3 10 2q6-2 2-7q-6-4-12 5zM49 75l-5 8 5-1zM51 75l5 8-5-1z', '#fff') + dot(50, 74.500, 2.6, '#fff') : '') + arms[pose] + sweat;
+  return floor(96, 27) + big(hairBack) + legs + (p.legs ? '' : line('M44 90v3M56 90v3', '#fff', 6)) + shape('M36 97q-1-6 7-6h6v6zM64 97q1-6-7-6h-6v6z', g(p.shoes)) + body + big(head + hat + curls) + (style === 'girl' ? `<g transform="translate(50 71) scale(.66) translate(-50 -73)">${shape('M49 72C42 63 33 66 36 73S46 76 49 73zM51 72C58 63 67 66 64 73S54 76 51 73zM48 74q-7 4-6 9q5 1 8-7zM52 74q7 4 6 9q-5 1-8-7z', '#fff') + oval(50, 73, 3, 2.600, '#fff')}</g>` : '') + arms[pose] + sweat;
 }
 ART.beyza = kid('beyza');
 ART['hat-chef'] = `<g transform="translate(-35 25) scale(1.7)">${CHEF_HAT}${shape('M30 16h40v12H30z', g('white'))}</g>`;

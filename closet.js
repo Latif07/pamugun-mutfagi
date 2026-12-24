@@ -10,6 +10,7 @@ const WARDROBE = [
   {slot: 'hat', id: 'space', name: 'Uzay başlığı', stars: 16},
   {slot: 'hat', id: 'berry', name: 'Çilek başlığı', gems: 4},
   {slot: 'hat', id: 'kitten', name: 'Kedi başlığı', gems: 6},
+  {slot: 'dress', id: 'honey', name: 'Bal rengi'},
   {slot: 'dress', id: 'teal', name: 'Turkuaz'},
   {slot: 'dress', id: 'blue', name: 'Mavi'},
   {slot: 'dress', id: 'yellow', name: 'Sarı'},
@@ -17,6 +18,7 @@ const WARDROBE = [
   {slot: 'dress', id: 'green', name: 'Yeşil', stars: 12},
   {slot: 'dress', id: 'purple', name: 'Mor', stars: 20},
   {slot: 'dress', id: 'red', name: 'Kırmızı', gems: 4},
+  {slot: 'apron', id: 'none', name: 'Önlüksüz'},
   {slot: 'apron', id: 'plain', name: 'Düz önlük'},
   {slot: 'apron', id: 'tulip', name: 'Lale önlük'},
   {slot: 'apron', id: 'heart', name: 'Kalpli önlük', stars: 11},
@@ -39,7 +41,7 @@ const WARDROBE = [
   {slot: 'glasses', id: 'round', name: 'Gözlüklü', tab: 'look'},
 ];
 const DEFAULTS = {
-  beyza: {hat: 'plush', dress: 'yellow', apron: 'tulip', clip: 'dot', skin: 'light', hair: 'hair', glasses: 'none'},
+  beyza: {hat: 'plush', dress: 'honey', apron: 'none', clip: 'dot', skin: 'light', hair: 'hair', glasses: 'none'},
   yunus: {hat: 'chef', dress: 'yellow', apron: 'plain', skin: 'tan', hair: 'dark', glasses: 'none'},
   anne: {hat: 'chef', dress: 'purple', apron: 'plain', skin: 'light', hair: 'dark', glasses: 'none'},
   baba: {hat: 'chef', dress: 'blue', apron: 'plain', skin: 'peach', hair: 'dark', glasses: 'none'},
