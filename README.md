@@ -12,7 +12,7 @@
 - **Okumayı bilmeyenler için:** Anne-Baba Köşesi'nden **Seslendirme** açılırsa ekranlar okunur ve dokunulan düğme adını söyler (başlangıçta kapalı; üstteki tekrar dinle düğmesi her zaman okur); karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
 - **Ana ekran:** gezinen kediler, Beyza'nın yemek fikri balonu (dokununca o yemeğe gider) ve oyun için yazılmış fon müziği (kapatılabilir).
-- **Beyza'yı doyurma:** sofrada son pişirilen yemekler durur; dokunarak ya da sürükleyerek Beyza'ya verilir.
+- **Sofram:** sofrada yalnız pişirilen yemekler durur; Beyza'ya dokunarak ya da sürükleyerek verilir, yenen tabak kalkar. Sofranın şekli, örtüsü ve üstündeki yemekler değiştirilebilir.
 - **Atölye:** kurabiyeye şekil verip süsleme, pankek ve krep yapıp üstünü donatma, meyve parçalarıyla serbest resim.
 - **Bahçe:** tohum ekilir, sulanır, olgunlaşınca toplanır (bekleme yok, hiçbir şey solmaz).
 - **Albümüm:** atölyede yapılan kurabiye, krep ve meyve resimleri cihazda saklanır.

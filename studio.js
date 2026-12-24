@@ -87,11 +87,12 @@ function fruitPlate() {
   canvas({title: 'Meyvelerle resim yap', base: 'fruitplate', tray: FRUIT, pieces, doneText: 'Bitti!', done: html => {
     keepPicture('fruitplate', pieces);
     screen(`<h2>Ne güzel bir tabak!</h2>${showMade('fruitplate', html)}<div class="friends"><span id="eater">${figure('beyza', 'wave')}</span></div>
-      <button class="big" id="eat-plate">Beyza'ya ver</button><button class="quiet" id="again">Yeni tabak</button>`, 'party');
+      <button class="big" id="eat-plate">Beyza'ya ver</button><button class="quiet" id="to-table">Sofraya koy</button><button class="quiet" id="again">Yeni tabak</button>`, 'party');
+    on('to-table', () => { servePlate('fruit'); store(); sfx('plop'); start(); });
     sfx('yay'); confetti(30);
     on('again', fruitPlate);
     on('eat-plate', () => {
-      $('eat-plate').disabled = true; $('eater').innerHTML = figure('beyza', 'eat'); servePlate('fruit'); save.stars += 1; earn(3);
+      $('eat-plate').disabled = true; $('eater').innerHTML = figure('beyza', 'eat'); save.stars += 1; earn(3);
       sfx('plop'); say('Bismillah... Ham ham!'); later(workshop, 2200);
     });
   }});

@@ -22,6 +22,9 @@ Object.assign(HOODS, {
 });
 const HOOD_FRONT = {scarf: `<path fill-rule="evenodd" fill="${g('pink')}" d="M13 40a37 36 0 1 0 74 0a37 36 0 1 0-74 0zM23 47c0-13 12-21 27-21s27 8 27 21s-12 20-27 20s-27-7-27-20z"/>` + shine(32, 14, 8, 3.5, -25, .45) + line('M28 68q22 9 44 0', '#e8528a', 4), space: line('M20 70q30 12 60 0', '#93a3ba', 6), chick: shape('M45 11h10l-5 7z', g('orange')) + dot(40, 9, 1.8, INK) + dot(60, 9, 1.8, INK)};
 
+// A big glossy eye: dark oval, warm lower iris and two highlights.
+const kidEye = (x, y, rx, ry) => `<g stroke="none">${oval(x, y, rx, ry, '#4a2418')}${oval(x, y + ry * .42, rx * .72, ry * .42, '#a9603a')}${dot(x - rx * .32, y - ry * .36, rx * .44, '#fff')}${dot(x + rx * .36, y + ry * .34, rx * .21, '#fff')}</g>`;
+
 function kid(who, pose = 'hold') {
   const {style} = PEOPLE[who];
   // Everyone wears what the player picked; wardrobes are only read once the game has started.
@@ -72,21 +75,26 @@ function kid(who, pose = 'hold') {
     man: 'M21 38q-4-28 29-28t29 28q-5-3-6-12q-23 7-46 0q-1 8-6 12z',
   }[style];
   const hairFront = pick('hat') === 'scarf' ? '' : shape(bangs, tone) + shine(34, 19, 8, 3.5, -20, .35);
-  const beard = style === 'man' ? shape('M22 46q3 24 28 22t28-22q-5 14-17 9q-11-6-22 0q-12 5-17-9z', tone) : '';
-  const eyeR = style === 'man' ? 3.2 : 4.6;
+  const beard = style === 'man' ? shape('M22 52q3 19 28 18t28-18q-6 11-18 6q-10-5-20 0q-13 5-18-6z', tone) : '';
+  const girlish = style === 'girl' || style === 'woman';
+  const [rx, ry] = style === 'man' ? [4, 5] : style === 'woman' ? [5.6, 6.8] : [6.2, 7.8];
   const eyes = pose === 'tired'
-    ? line('M32 45q5 4 10 0M58 45q5 4 10 0', INK, 2.4)
-    : `<g class="eyes">${eye(37, 45, eyeR)}${eye(63, 45, eyeR)}</g>` + (style === 'girl' || style === 'woman' ? line('M31.5 41.500l-3.500-2M68.500 41.500l3.500-2', INK, 1.6) : '');
-  const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#3b4a8c" stroke-width="2.4"><circle cx="37" cy="45" r="9"/><circle cx="63" cy="45" r="9"/><path d="M46 44q4-3 8 0M28 43l-8-3M72 43l8-3"/></g>` : '';
-  const mouth = pose === 'tired' ? line('M46 56q4-3 8 0', '#b3303a', 2.2)
-    : `<g class="${pose === 'eat' ? 'chomp' : ''}">${shape('M45.500 52q4.500 2 9 0q-.500 6-4.500 6t-4.500-6z', '#c2404a')}</g>`;
-  const head = dot(20.500, 45, 4.5, p.skin) + dot(79.500, 45, 4.5, p.skin) +
-    shape('M20 38q0-26 30-26t30 26q2 29-30 29t-30-29z', p.skin) + beard + hairFront + eyes + glasses + mouth +
-    `<g stroke="none" opacity=".65">${oval(29, 53, 5.5, 3.6, '#ff8a96')}${oval(71, 53, 5.5, 3.6, '#ff8a96')}</g>`;
+    ? line('M30 49q6 5 12 0M58 49q6 5 12 0', INK, 2.4)
+    : `<g class="eyes">${kidEye(36, 49, rx, ry)}${kidEye(64, 49, rx, ry)}</g>` + (girlish ? line(`M${36 - rx} ${49 - ry * .55}l-3-2.5M${64 + rx} ${49 - ry * .55}l3-2.5`, INK, 1.7) : '');
+  const brows = line('M31 37.500q5-3 10-.500M59 37q5-2.500 10 .500', INK, 1.3);
+  const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#3b4a8c" stroke-width="2.2"><circle cx="36" cy="49" r="10.500"/><circle cx="64" cy="49" r="10.500"/><path d="M46.500 48q3.500-3 7 0M25.500 47l-6-3M74.500 47l6-3"/></g>` : '';
+  const mouth = pose === 'tired' ? line('M46.500 62q3.500-3 7 0', '#b3303a', 2)
+    : pose === 'hold' ? line('M45 59q2.500 3 5 0q2.500 3 5 0', '#a03a30', 1.8)
+    : `<g class="${pose === 'eat' ? 'chomp' : ''}">${shape('M45.500 58q4.500 1.500 9 0q-.500 6.500-4.500 6.500t-4.500-6.500z', '#d9566a')}</g>`;
+  const blush = [28, 72].map(x => `<g stroke="none">${oval(x, 58.500, 6.5, 3.8, '#ff8a9c')}${line(`M${x - 3.5} 60l2-3M${x + .5} 60l2-3`, '#e8607a', 1)}</g>`).join('');
+  const head = dot(19, 47, 4.5, p.skin) + dot(81, 47, 4.5, p.skin) +
+    shape('M18 41q0-28 32-28t32 28q2 30-32 30t-32-30z', p.skin) + beard + hairFront + brows + eyes + glasses + mouth + `<g opacity=".7">${blush}</g>`;
   const hat = hood ? HOOD_FRONT[pick('hat')] || '' : CHEF_HAT + (style === 'girl' ? clip : '');
   const sweat = pose === 'tired' ? `<g class="puff">${shape('M84 22q8 10 0 13t0-13z', g('blue'))}</g>` : '';
 
-  return floor(96, 27) + hairBack + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + head + hat + arms[pose] + sweat;
+  // The head is drawn a little larger than the body, growing upwards from the neck.
+  const big = part => `<g transform="translate(50 68) scale(1.09) translate(-50 -68)">${part}</g>`;
+  return floor(96, 27) + big(hairBack) + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + big(head + hat) + arms[pose] + sweat;
 }
 ART.beyza = kid('beyza');
 ART['hat-chef'] = `<g transform="translate(-35 25) scale(1.7)">${CHEF_HAT}${shape('M30 16h40v12H30z', g('white'))}</g>`;
