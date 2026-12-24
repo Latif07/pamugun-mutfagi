@@ -1,12 +1,12 @@
 // Chibi cooking friends: a big round head on a tiny body, built from parts so the arms can move.
 // kid(who, pose), poses: hold, stir, eat, wave, tired.
 const PEOPLE = {
-  beyza: {style: 'girl', name: 'Beyza', skin: '#fff0e4', top: 'yellow', apron: 'cream', legs: null, shoes: 'red'},
+  beyza: {style: 'girl', name: 'Beyza', skin: '#fff2e8', top: 'yellow', apron: 'cream', legs: null, shoes: 'red'},
   yunus: {style: 'boy', name: 'Yunus', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
   baba: {style: 'man', name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
   anne: {style: 'woman', name: 'Anne', skin: '#ffd9bd', top: 'purple', apron: 'pink', legs: null, shoes: 'brown'},
 };
-const SKINS = {light: '#ffe0c8', peach: '#f2c49c', tan: '#d79c6e', deep: '#9a6244'};
+const SKINS = {light: '#ffeee3', peach: '#f2c49c', tan: '#d79c6e', deep: '#9a6244'};
 const CHEF_HAT = shape('M32 15q-13-1-9-11q6-8 15-3q9-10 22-1q11-6 16 3q4 11-9 12q-17-4-35 0z', g('white')) + line('M41 8v5M50 6v7M59 8v5', '#c9d5e6', 1.5);
 // Animal and fruit hoods: the back is drawn behind the head, so only its rim and ears show.
 const HOODS = {
@@ -95,18 +95,18 @@ function kid(who, pose = 'hold') {
     ? locks(shape('M22 40c-9-1-15 6-12 13c-7 3-7 13 1 15c-2 8 8 13 13 8c6 2 10-4 7-9c-5 1-8-3-6-7c-6 0-8-6-3-9c2-3 3-8 0-11z', tone) + line('M13 52q3 3 7 1M12 67q4 2 7-1', toneLine, 1.4)) + shine(15, 47, 3, 4.500, 30, .4)
     : '';
   const beard = style === 'man' ? locks(shape('M24 61q5 13 26 12t26-12q-8 8-17 3q-9-3-18 0q-10 5-17-3z', tone)) : '';
-  const [rx, ry] = style === 'man' ? [2.9, 3.6] : [3.8, 4.9];
+  const [rx, ry] = style === 'man' ? [2.8, 3.5] : [3.4, 4.3];
   const eyes = pose === 'tired'
     ? line('M29 55q5 3.500 10 0M61 55q5 3.500 10 0', KID_INK, 2)
     : `<g class="eyes">${kidEye(34, 54, rx, ry)}${kidEye(66, 54, rx, ry)}</g>`;
   const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#6b78b4" stroke-width="1.8"><circle cx="34" cy="54" r="8"/><circle cx="66" cy="54" r="8"/><path d="M42 53q8-4 16 0M26 52l-9-3M74 52l9-3"/></g>` : '';
   const mouth = pose === 'tired' ? line('M47.500 64q2.500-2 5 0', '#c4525a', 1.6)
-    : pose === 'hold' ? bare(oval(50, 61, 1.9, 2.1, '#d96a70'))
+    : pose === 'hold' ? bare(oval(50, 59.500, 1.800, 1.900, '#c8656a'))
     : pose === 'eat' ? `<g class="chomp">${oval(50, 62, 3.400, 3.600, '#e0707a')}</g>`
-    : shape('M47 60.500q3 1 6 0q-.500 4-3 4t-3-4z', '#e0707a');
-  const blush = [26, 74].map(x => `<g stroke="none">${oval(x, 62, 5.200, 3.900, '#ffa3ab')}</g>`).join('');
+    : shape('M47.500 59q2.500 .800 5 0q-.400 3.600-2.500 3.600t-2.500-3.600z', '#e0707a');
+  const blush = [26.500, 73.500].map(x => `<g stroke="none">${oval(x, 63, 4.800, 4.200, '#f99ca2')}</g>`).join('');
   const head = dot(16, 52, 4.2, p.skin) + dot(84, 52, 4.2, p.skin) +
-    shape('M15 46q0-31 35-31t35 31q3 28-35 28t-35-28z', p.skin) + beard + hairFront + eyes + glasses + mouth + `<g opacity=".8">${blush}</g>`;
+    shape('M16 45c1-20 15-30 34-30s33 10 34 30c0 6 4 11 3 17c-2 10-19 13-37 13s-35-3-37-13c-1-6 3-11 3-17z', p.skin) + beard + hairFront + eyes + glasses + mouth + `<g opacity=".8">${blush}</g>`;
   const hat = hood ? roomy(HOOD_FRONT[pick('hat')]) || '' : `<g transform="translate(50 12) scale(.84) translate(-50 -12)">${CHEF_HAT}</g>` + (style === 'girl' ? clip : '');
   const sweat = pose === 'tired' ? `<g class="puff">${shape('M84 22q8 10 0 13t0-13z', g('blue'))}</g>` : '';
 
