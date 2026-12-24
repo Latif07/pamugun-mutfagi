@@ -25,7 +25,7 @@ const HOOD_FRONT = {scarf: `<path fill-rule="evenodd" fill="${g('pink')}" d="M13
 // Soft storybook drawing: warm thin outlines, flat pastel hair, small dot eyes set wide apart.
 const KID_INK = '#9a5f48';
 const HAIR = {hair: ['#b7805a', '#8a553a'], dark: ['#6d5a72', '#4c3c52'], blonde: ['#f8d27c', '#cf9a3c'], ginger: ['#f09a64', '#c0663a']};
-const kidEye = (x, y, rx, ry) => `<g stroke="none">${oval(x, y, rx, ry, '#5a3028')}${dot(x - rx * .3, y - ry * .4, rx * .3, '#fff')}</g>`;
+const kidEye = (x, y, rx, ry) => `<g stroke="none">${oval(x, y, rx, ry, '#66302a')}${dot(x - rx * .3, y - ry * .45, rx * .22, '#fff')}</g>`;
 
 // Beyza's fluffy cat-eared hood: a soft ring around the face and fringe, drawn at the size of the big head.
 const PLUSH_RING = 'M50-4C86-4 98 20 98 45C98 68 82 80 50 80S2 68 2 45C2 20 14-4 50-4zM50 9C27 9 16 27 16 46C16 65 29 75 50 75S84 65 84 46C84 27 73 9 50 9z';
@@ -83,18 +83,22 @@ function kid(who, pose = 'hold') {
     shape('M43 71q7-2 14 0l2 13q-9 3-18 0z', g(p.apron)) + (emblem || '');
   // Thick fringes with a wavy edge.
   const bangs = {
-    girl: 'M13 52q-9-47 37-47t37 47q-7 1-9-7q-2 6-9 4q-4-2-4-6q-4 8-12 5q-3-1-3-4q-5 7-14 4q-3-1-3-4q-5 6-11 3q-1 8-12 5z',
+    girl: 'M17 62c-7 2-11-4-7-9c-6-3-6-11 1-13c-4-9 3-17 11-17c1-11 13-18 23-14c8-8 24-7 30 2c11 1 18 12 15 22c3 9 1 18-2 24c-5 1-8-3-8-9c-4 3-10 1-11-4c-3 6-12 7-16 2c-4 7-15 7-18 0c-4 5-11 5-13 0c1 6-1 10-5 9c3 3 2 7 0 7z',
     boy: 'M15 45q-7-39 35-39t35 39q-7 2-10-5q-4 6-11 2q-5 6-12 1q-5 6-12 1q-5 5-11 0q-4 6-14 1z',
     woman: 'M14 52q-9-46 36-46t36 46q-9 0-12-15q-5 7-12 4q-8 9-20 6q-6 9-28 5z',
     man: 'M17 43q-5-34 33-34t33 34q-6-1-8-9q-6 5-12 1q-6 5-12 0q-6 5-12 0q-6 4-12 1q-2 6-10 7z',
   }[style];
-  const hairFront = pick('hat') === 'scarf' ? '' : locks(shape(bangs, tone) + line('M24 26q5-9 15-12M58 13q12 3 18 14M36 33q3-5 9-7', toneLine, 1.4)) + shine(33, 17, 9, 4, -20, .3);
+  const hairFront = pick('hat') === 'scarf' ? '' : locks(shape(bangs, tone) + line('M21 33q2-8 10-10M36 16q7-6 15-3M62 13q10 1 15 10M45 40q6-2 8-9M68 37q4-3 4-8M26 42q4-1 6-5M14 51q3 3 7 1', toneLine, 1.4)) +
+    shine(29, 20, 8, 4.500, -32, .38) + shine(56, 11, 7, 3, 8, .3);
+  // With the plush hood on, a tumble of curls spills out over its edge.
+  const curls = pick('hat') === 'plush' && style === 'girl'
+    ? locks(shape('M22 40c-9-1-15 6-12 13c-7 3-7 13 1 15c-2 8 8 13 13 8c6 2 10-4 7-9c-5 1-8-3-6-7c-6 0-8-6-3-9c2-3 3-8 0-11z', tone) + line('M13 52q3 3 7 1M12 67q4 2 7-1', toneLine, 1.4)) + shine(15, 47, 3, 4.500, 30, .4)
+    : '';
   const beard = style === 'man' ? locks(shape('M24 61q5 13 26 12t26-12q-8 8-17 3q-9-3-18 0q-10 5-17-3z', tone)) : '';
-  const girlish = style === 'girl' || style === 'woman';
-  const [rx, ry] = style === 'man' ? [2.6, 3.2] : [3.3, 4.2];
+  const [rx, ry] = style === 'man' ? [2.9, 3.6] : [3.8, 4.9];
   const eyes = pose === 'tired'
     ? line('M29 55q5 3.500 10 0M61 55q5 3.500 10 0', KID_INK, 2)
-    : `<g class="eyes">${kidEye(34, 54, rx, ry)}${kidEye(66, 54, rx, ry)}</g>` + (girlish ? line(`M${34 - rx} 52.500l-2.500-1.500M${66 + rx} 52.500l2.500-1.500`, '#5a3028', 1.3) : '');
+    : `<g class="eyes">${kidEye(34, 54, rx, ry)}${kidEye(66, 54, rx, ry)}</g>`;
   const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#6b78b4" stroke-width="1.8"><circle cx="34" cy="54" r="8"/><circle cx="66" cy="54" r="8"/><path d="M42 53q8-4 16 0M26 52l-9-3M74 52l9-3"/></g>` : '';
   const mouth = pose === 'tired' ? line('M47.500 64q2.500-2 5 0', '#c4525a', 1.6)
     : pose === 'hold' ? bare(oval(50, 61, 1.9, 2.1, '#d96a70'))
@@ -108,7 +112,7 @@ function kid(who, pose = 'hold') {
 
   // The head is drawn a little larger than the body, growing upwards from the neck.
   const big = part => `<g transform="translate(50 68) translate(0 -6) scale(1.1) translate(-50 -68)">${part}</g>`;
-  return floor(96, 27) + big(hairBack) + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + big(head + hat) + (style === 'girl' ? shape('M50 74q-6-9-12-5q-4 5 2 7q5 1 10-2q5 3 10 2q6-2 2-7q-6-4-12 5zM49 75l-5 8 5-1zM51 75l5 8-5-1z', '#fff') + dot(50, 74.500, 2.6, '#fff') : '') + arms[pose] + sweat;
+  return floor(96, 27) + big(hairBack) + legs + shape('M37 96q-1-6 7-6h4v6zM63 96q1-6-7-6h-4v6z', g(p.shoes)) + body + big(head + hat + curls) + (style === 'girl' ? shape('M50 74q-6-9-12-5q-4 5 2 7q5 1 10-2q5 3 10 2q6-2 2-7q-6-4-12 5zM49 75l-5 8 5-1zM51 75l5 8-5-1z', '#fff') + dot(50, 74.500, 2.6, '#fff') : '') + arms[pose] + sweat;
 }
 ART.beyza = kid('beyza');
 ART['hat-chef'] = `<g transform="translate(-35 25) scale(1.7)">${CHEF_HAT}${shape('M30 16h40v12H30z', g('white'))}</g>`;
