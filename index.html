@@ -45,6 +45,7 @@
 <script src="badges.js"></script>
 <script src="table.js"></script>
 <script src="surprise.js"></script>
+<script src="pets.js"></script>
 <script src="shop.js"></script>
 <script>
 const DISHES = [
@@ -133,6 +134,7 @@ function start() {
       <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'basket', 'Bakkal')}${item('paket', 'scooter', 'Paket', '', coins())}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}${item('garden', 'carrot', 'Bahçe')}</nav>
       <div class="stagehome">
         ${thought()}
+        <button class="petswap" id="petswap" aria-label="Hayvanımı değiştir">${art('paw')}</button>
         <button class="surprise" id="surprise" aria-label="Sürpriz kutular">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button>
         <button class="gachabtn" id="gachabtn" aria-label="Hediye makinesi">${art('gachamachine')}${tokens() >= SPIN_COST && !pulledToday() ? '<i>!</i>' : ''}</button>
         ${chefs('wave', '', 'beyza')}
@@ -142,12 +144,12 @@ function start() {
       </div>
       <nav class="side">${item('store', 'stall', 'Dükkan')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}${place(PLACES[3])}</nav>
     </div>
-    <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${art('cat')} Pamuk'u besle${catIsHungry() ? '<i class="badge">Miyav!</i>' : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
+    <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${petPicture()} Pamuk'u besle${catIsHungry() ? `<i class="badge">${PETS[myPet()].call}</i>` : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
     <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
   on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('paket', delivery); on('workshop', workshop); on('garden', () => garden()); on('album', openAlbum); on('pairs', games);
-  on('wardrobe', () => closet()); on('daily', wheel); on('store', () => shop());
+  on('wardrobe', () => closet()); on('daily', wheel); on('store', () => shop()); on('petswap', () => shop('pets'));
   PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
   on('lang', () => { save.lang = isEnglish() ? 'tr' : 'en'; store(); start(); });
 }

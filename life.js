@@ -16,36 +16,38 @@ const CAT_DISHES = [
   {id: 'chicken', name: 'Tavuklu mama', steps: [['chicken', 'Pişmiş tavuk koyalım'], ['rice', 'Biraz pirinç'], ['water', 'Biraz su']]},
 ];
 const BAD_FOR_CATS = {onion: 'Soğan kedilere zarar verir!', chocolate: 'Çikolata kedilere zarar verir!', salt: 'Tuz kediye iyi gelmez!'};
-const CAT_NAMES = {fish: 'Balık', chicken: 'Tavuk', water: 'Su', carrot: 'Havuç', rice: 'Pirinç', onion: 'Soğan', chocolate: 'Çikolata', salt: 'Tuz'};
+const CAT_NAMES = {fish: 'Balık', chicken: 'Tavuk', water: 'Su', carrot: 'Havuç', rice: 'Pirinç', parsley: 'Maydanoz', maize: 'Mısır', appleslice: 'Elma', onion: 'Soğan', chocolate: 'Çikolata', salt: 'Tuz'};
+
+const petMenu = () => PET_DISHES[myPet()] || CAT_DISHES;
 
 function catKitchen() {
   run = null;
-  screen(`<h2>Pamuk ne yesin?</h2><div class="friends"><button class="pet bob" aria-label="Pamuk'u sev">${art('cat', '100%')}</button></div>
-    <div class="grid">${CAT_DISHES.map(d => `<button class="card" id="cat-${d.id}"><b>${art(d.id)}</b>${d.name}</button>`).join('')}</div><button class="big alt" id="bath">${art('soap')} Pamuk'u yıka</button>`, 'cook');
-  on('bath', () => bathCat());
-  CAT_DISHES.forEach(d => on('cat-' + d.id, () => catStep(d, 0)));
+  screen(`<h2>Pamuk ne yesin?</h2><div class="friends"><button class="pet bob" aria-label="${PETS[myPet()].acc} sev">${petPicture('100%')}</button></div>
+    <div class="grid">${petMenu().map(d => `<button class="card" id="cat-${d.id}"><b>${art(d.icon || d.id)}</b>${d.name}</button>`).join('')}</div><button class="big alt" id="bath">${art('soap')} Pamuk'u yıka</button><button class="quiet" id="swap">Hayvanımı değiştir</button>`, 'cook');
+  on('bath', () => bathCat()); on('swap', () => shop('pets'));
+  petMenu().forEach(d => on('cat-' + d.id, () => catStep(d, 0)));
 }
 function catStep(dish, i) {
   if (i === dish.steps.length) return catEats(dish);
   run = {cat: true};
   const [icon, text] = dish.steps[i];
   const options = shuffle([icon, ...shuffle(Object.keys(BAD_FOR_CATS)).slice(0, 2)]);
-  screen(`<p>${art('cat')} ${dish.name} · ${i + 1}/${dish.steps.length}</p><div class="bubble">${art(icon)} ${text}</div>
+  screen(`<p>${petPicture()} ${dish.name} · ${i + 1}/${dish.steps.length}</p><div class="bubble">${art(icon)} ${text}</div>
     <div class="stage"><span class="cook">${figure(helper(), 'stir')}</span><div class="catbowl" id="bowl">${art('plate', '100%')}<span class="added">${dish.steps.slice(0, i).map(s => art(s[0])).join('')}</span></div></div>
     <div class="choices">${options.map((o, n) => `<button class="card" id="c${n}"><b>${art(o)}</b>${CAT_NAMES[o]}</button>`).join('')}</div>`, 'cook');
   let picked = false;
   options.forEach((o, n) => on('c' + n, () => {
     if (picked) return;
-    if (o !== icon) return oops($('c' + n), BAD_FOR_CATS[o], icon);
+    if (o !== icon) return oops($('c' + n), myPet() === 'cat' ? BAD_FOR_CATS[o] : 'Bu ona zarar verir!', icon);
     picked = true; sfx('plop'); fly(icon, $('c' + n), $('bowl'));
     later(() => catStep(dish, i + 1), 700);
   }));
 }
 function catEats(dish) {
   run = null; save.catFed = today(); save.stars += 1; store(); taskDone('cat');
-  screen(`<h2>Afiyet olsun Pamuk!</h2><div class="friends eating"><span class="pet">${art('cat', '100%')}</span><span class="food">${art(dish.id, '100%')}</span></div>
-    <div class="bubble">Mırr... Çok güzelmiş! Yarın yine acıkırım.</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
-  sfx('meow'); setTimeout(() => sfx('meow'), 900); confetti(40);
+  screen(`<h2>Afiyet olsun Pamuk!</h2><div class="friends eating"><span class="pet">${petPicture('100%')}</span><span class="food">${art(dish.icon || dish.id, '100%')}</span></div>
+    <div class="bubble">Mmm... Çok güzelmiş! Yarın yine acıkırım.</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
+  petVoice(); setTimeout(petVoice, 900); confetti(40);
   on('hub', start);
 }
 
@@ -72,7 +74,7 @@ function snackBreak(stars) {
 // ---------- A calm place to stop ----------
 function restTime() {
   run = null; mealsThisSession = 0;
-  screen(`<h2>Mutfak toplandı!</h2><div class="friends"><span>${figure(helper(), 'wave')}</span><span class="pet">${art('cat', '100%')}</span></div>
+  screen(`<h2>Mutfak toplandı!</h2><div class="friends"><span>${figure(helper(), 'wave')}</span><span class="pet">${petPicture('100%')}</span></div>
     <div class="bubble">Elhamdülillah, bugünlük bu kadar. Şimdi gerçek sofraya yardım edelim.</div><button class="big" id="hub">Tamam</button>`, 'sahur');
   on('hub', start);
 }

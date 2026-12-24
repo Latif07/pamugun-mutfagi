@@ -28,7 +28,7 @@ function tasks() {
   run = null;
   const done = tasksDone(), all = done.length === 3;
   screen(`<h2>Günün görevleri</h2><div class="bubble">${all ? 'Hepsi tamam! 2 elmas kazandın.' : 'Üçünü de yap, 2 elmas kazan!'}</div>
-    <div class="tasks">${todaysTasks().map(t => `<button class="card task${done.includes(t.id) ? ' complete' : ''}" id="task-${t.id}"><b>${art(t.icon)}</b><span>${t.name}</span><i>${done.includes(t.id) ? '✓' : '›'}</i></button>`).join('')}</div>
+    <div class="tasks">${todaysTasks().map(t => `<button class="card task${done.includes(t.id) ? ' complete' : ''}" id="task-${t.id}"><b>${t.icon === 'cat' ? petPicture() : art(t.icon)}</b><span>${t.name}</span><i>${done.includes(t.id) ? '✓' : '›'}</i></button>`).join('')}</div>
     <button class="quiet" id="hub">Ana sayfa</button>`, 'party');
   todaysTasks().forEach(t => on('task-' + t.id, () => done.includes(t.id) ? oops($('task-' + t.id), 'Bunu yaptın, aferin!') : t.go()));
   on('hub', start);
@@ -48,7 +48,7 @@ function bathCat(stage = 0) {
   const foam = stage === 1 ? BUBBLE_SPOTS : [];
   const foamHtml = ([x, y]) => `<i class="foam" style="left:${x}%;top:${y}%"></i>`;
   screen(`<h2>Pamuk'un banyosu</h2><div class="bubble">${art(step.tool)} ${step.text}</div>
-    <div class="tub${stage === 2 ? ' wet' : ''}" id="tub">${art('cat', '100%')}${foam.map(foamHtml).join('')}</div>
+    <div class="tub${stage === 2 ? ' wet' : ''}" id="tub">${petPicture('100%')}${foam.map(foamHtml).join('')}</div>
     <button class="big tool" id="tool" aria-label="${step.text}">${art(step.tool)}</button>`, 'cook');
   const use = () => {
     if (taps >= step.taps) return;
@@ -67,7 +67,7 @@ function bathed() {
   const first = save.bathed !== today();
   if (first) { save.bathed = today(); save.stars += 1; store(); }
   count('baths'); taskDone('bath');
-  screen(`<h2>Pamuk mis gibi oldu!</h2><div class="friends"><span class="pet bob">${art('cat', '100%')}</span></div>
-    <div class="bubble">Mırr... Temizlik ne güzel!</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
-  sfx('meow'); confetti(30); on('hub', start);
+  screen(`<h2>Pamuk mis gibi oldu!</h2><div class="friends"><span class="pet bob">${petPicture('100%')}</span></div>
+    <div class="bubble">Mmm... Temizlik ne güzel!</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
+  petVoice(); confetti(30); on('hub', start);
 }

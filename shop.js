@@ -1,12 +1,4 @@
 // The shop: everything that can be changed or bought, behind small picture tabs, with Beyza shown on top.
-const PETS = {
-  cat: {name: 'Pamuk', art: 'cat'},
-  bunny: {name: 'Tavşan', art: 'petbunny', coins: 60},
-  chick: {name: 'Civciv', art: 'petchick', coins: 90},
-  lamb: {name: 'Kuzu', art: 'petlamb', gems: 12},
-  bird: {name: 'Muhabbet kuşu', art: 'petbird', gems: 15},
-};
-const myPet = () => PETS[save.pet] ? save.pet : 'cat';
 const SHOP_TABS = [['popular', 'star', 'Popüler'], ['gems', 'gem', 'Elmaslık'], ['clothes', 'dress-honey', 'Kıyafetler'], ['pets', 'paw', 'Evcil hayvanlar'],
   ['wall', 'wallpaper', 'Duvar kâğıdı'], ['table', 'tableicon', 'Sofra'], ['food', 'fruit', 'Yiyecekler']];
 const TREAT_PRICE = 8;
@@ -22,7 +14,7 @@ function goods() {
     give: () => { save.owned = [...(save.owned || []), w.slot + ':' + w.id]; },
   }));
   const own = (key, price) => ({key, price, owned: () => !price || hasBought(key), give: () => { save.bought = [...(save.bought || []), key]; }});
-  const pets = Object.entries(PETS).map(([id, p]) => ({...own('pet:' + id, p.coins ? {coins: p.coins} : p.gems ? {gems: p.gems} : null), group: 'pets', name: p.name, pic: art(p.art),
+  const pets = Object.entries(PETS).map(([id, p]) => ({...own('pet:' + id, p.coins ? {coins: p.coins} : p.gems ? {gems: p.gems} : null), group: 'pets', name: p.name, pic: petPicture('1em', id),
     active: () => myPet() === id, use: () => { save.pet = id; }}));
   const walls = Object.entries(BACKDROPS).map(([id, name]) => ({...own('wall:' + id, WALL_PRICES[id]), group: 'wall', name, pic: `<i class="swatchbox bd-${id}"></i>`,
     active: () => myBackdrop() === id, use: () => { save.backdrop = id; paintBackdrop(); }}));
@@ -33,7 +25,11 @@ function goods() {
   // Food is used up when eaten, so it is bought each time.
   const food = TREATS.map(t => ({key: 'food:' + t.icon, group: 'food', name: t.name, pic: art(t.icon), price: {coins: TREAT_PRICE}, each: true,
     owned: () => false, active: () => false, give: () => {}, use: () => servePlate(t.icon)}));
-  return [...clothes, ...pets, ...walls, ...shapes, ...cloths, ...food];
+  const petClothes = Object.entries(PET_WEAR).map(([id, w]) => ({...own('petwear:' + id, w.gems ? {gems: w.gems} : {coins: w.coins}), group: 'pets', name: w.name,
+    pic: petPicture('1em', myPet(), [id]), active: () => petWearing(w.slot) === id,
+    // A second press takes it off again.
+    use: () => { save.petWear = {...save.petWear, [w.slot]: petWearing(w.slot) === id ? null : id}; }}));
+  return [...clothes, ...pets, ...petClothes, ...walls, ...shapes, ...cloths, ...food];
 }
 const onShelf = tab => goods().filter(g => tab === 'popular' ? POPULAR.includes(g.key) : tab === 'gems' ? !!g.price?.gems : g.group === tab);
 const priceTag = price => price.gems ? `${price.gems} ${art('gem')}` : `${price.coins} ${art('coin')}`;
@@ -43,7 +39,7 @@ const pay = price => { if (price.gems) save.gems -= price.gems; else save.coins 
 function shop(tab = 'popular', message = 'Ne alalım?') {
   run = null;
   const shelf = onShelf(tab);
-  screen(`<div class="shoptop"><span class="mirror" id="mirror">${figure('beyza', 'wave')}</span><span class="shoppet">${art(PETS[myPet()].art, '100%')}</span></div>
+  screen(`<div class="shoptop"><span class="mirror" id="mirror">${figure('beyza', 'wave')}</span><span class="shoppet">${petPicture('100%')}</span></div>
     <div class="bubble purse">${art('coin')} <b>${coins()}</b> ${art('gem')} <b>${save.gems || 0}</b></div>
     <div class="shoptabs">${SHOP_TABS.map(([id, icon, name]) => `<button class="shoptab${id === tab ? ' used' : ''}" id="tab-${id}" aria-label="${name}">${art(icon)}</button>`).join('')}</div>
     <div class="bubble" id="note">${message}</div>

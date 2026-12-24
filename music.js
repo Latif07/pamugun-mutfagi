@@ -24,7 +24,7 @@ function playAhead() {
   // Quieter while the game is talking, silent when switched off.
   let talking = false;
   try { talking = speechSynthesis.speaking; } catch (e) {}
-  volume.gain.setTargetAtTime(!musicOn() ? 0 : talking ? .25 : 1, band.currentTime, .15);
+  volume.gain.setTargetAtTime(!musicOn() ? 0 : talking ? .1 : .35, band.currentTime, .15);
   while (nextBeat < band.currentTime + .5) {
     const [melody, bass] = TUNE[Math.floor(beatNo / 8) % TUNE.length], i = beatNo % 8;
     if (musicOn()) {
@@ -39,7 +39,7 @@ document.addEventListener('pointerdown', () => {
   try {
     if (!band) {
       band = new (window.AudioContext || window.webkitAudioContext)();
-      volume = band.createGain(); volume.connect(band.destination);
+      volume = band.createGain(); volume.gain.value = .35; volume.connect(band.destination);
       setInterval(playAhead, 150);
     }
     if (!document.hidden) band.resume();

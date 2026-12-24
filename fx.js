@@ -53,7 +53,7 @@ function windowView() {
     shape('M6 6h288v14H6z', g('wood')), 'window');
 }
 
-const chefs = (pose = 'wave', extra = '', who = helper()) => `<div class="friends"><span class="bob" id="eater" role="img" aria-label="${PEOPLE[who].name}">${figure(who, pose)}</span>${extra}<button class="pet bob" aria-label="Pamuk'u sev">${art(PETS[myPet()].art, '100%')}</button></div>`;
+const chefs = (pose = 'wave', extra = '', who = helper()) => `<div class="friends"><span class="bob" id="eater" role="img" aria-label="${PEOPLE[who].name}">${figure(who, pose)}</span>${extra}<button class="pet bob" aria-label="${PETS[myPet()].acc} sev">${petPicture('100%')}</button></div>`;
 
 // ---------- Vessels: a 200x150 drawing with a mouth the ingredients drop into ----------
 const flames = () => `<g class="flames">${spread(5, i => `<g transform="translate(${48 + i * 21} 126)"><g class="flame">${art('fire', 26)}</g></g>`)}</g>`;
@@ -157,12 +157,13 @@ function oops(target, text, wanted) {
   const el = document.createElement('div');
   el.className = 'toast';
   el.setAttribute('role', 'status');
-  el.innerHTML = `<span class="who">${art('cat', '100%')}</span><span><b>${text}</b>${wanted ? `<span class="need">${art(wanted, '100%')}</span>` : ''}</span>`;
+  el.innerHTML = `<span class="who">${petPicture('100%')}</span><span><b>${text}</b>${wanted ? `<span class="need">${art(wanted, '100%')}</span>` : ''}</span>`;
   document.getElementById('fx').appendChild(el);
   setTimeout(() => el.remove(), 1800);
 }
 
 // ---------- Sounds ----------
+const LOUDNESS = .4;
 let audio = null;
 function tone(freq, {at = 0, len = .22, type = 'sine', vol = .14, to = 0} = {}) {
   if (save.mute) return;
@@ -174,7 +175,7 @@ function tone(freq, {at = 0, len = .22, type = 'sine', vol = .14, to = 0} = {}) 
     o.frequency.setValueAtTime(freq, t);
     if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
     v.gain.setValueAtTime(.001, t);
-    v.gain.exponentialRampToValueAtTime(vol, t + .015);
+    v.gain.exponentialRampToValueAtTime(vol * LOUDNESS, t + .015);
     v.gain.exponentialRampToValueAtTime(.001, t + len);
     o.connect(v).connect(audio.destination);
     o.start(t);
@@ -194,5 +195,5 @@ function beep(freq) { tone(freq, {type: 'triangle'}); }
 
 document.addEventListener('click', e => {
   const pet = e.target.closest('.pet');
-  if (pet) { sfx('meow'); sparkle(pet, 7); }
+  if (pet) { petVoice(); sparkle(pet, 7); }
 });

@@ -69,6 +69,7 @@ Object.assign(EN, {"Bal rengi": "Honey", "Önlüksüz": "No apron"});
 Object.assign(EN, {"Ayıcık şekerliği": "Bear sweet jar", "Civciv çöreği": "Chick bun", "Gökkuşağı pastası": "Rainbow cake", "Yıldızlı jöle": "Star jelly", "Kedili puding": "Kitty pudding", "Renkli çubuklar": "Colourful sticks", "Sürpriz kutular": "Surprise boxes", "Bir kutu seç bakalım!": "Pick a box!", "Bir kutu 3 altın. Hangisi?": "A box costs 3 coins. Which one?", "Kutu": "Box", "Altın lazım: yemek yap ya da sipariş götür!": "You need coins: cook or deliver an order!", "Sürpriz!": "Surprise!", "Bir kutu daha": "One more box"});
 Object.assign(EN, {"Tavşan": "Bunny", "Civciv": "Chick", "Kuzu": "Lamb", "Muhabbet kuşu": "Budgie", "Popüler": "Popular", "Elmaslık": "For gems", "Kıyafetler": "Clothes", "Evcil hayvanlar": "Pets", "Duvar kâğıdı": "Wallpaper", "Yiyecekler": "Food", "Ne alalım?": "What shall we get?", "Kişiler ve görünüş": "People and looks", "Mutfak süsü": "Kitchen decorations", "Elmas yetmiyor. Çarkı ve görevleri dene!": "Not enough gems. Try the wheel and the tasks!", "Altın yetmiyor. Yemek yap, sipariş götür!": "Not enough coins. Cook or deliver an order!", "Almak için bir daha bas": "Press again to buy", "Sofraya kondu!": "It's on the table!", "Çok güzel oldu!": "That looks lovely!", "10 altın": "10 coins", "3 elmas": "3 gems", "Üç jetonla çevir!": "Turn it with three tokens!", "Hediye makinesi": "Gift machine", "Jeton için Beyza’yı ya da komşuyu doyur!": "Feed Beyza or a neighbour to win tokens!", "Hediyen!": "Your gift!", "Dükkana git": "Go to the shop", "Dükkan": "Shop", "Bayram odası": "Eid room", "Karlı pencere": "Snowy window", "Yaldızlı": "Golden"});
 Object.assign(EN, {"Kumbara bugünlük doldu. Yarın yine altın var!": "The piggy bank is full for today. More coins tomorrow!", "Kutular bitti. Yarın yenileri gelecek!": "No more boxes. New ones tomorrow!", "Bir kutu 10 altın. Hangisi?": "A box costs 10 coins. Which one?", "5 altın": "5 coins", "1 elmas": "1 gem", "Makine uyuyor. Yarın yine çevir!": "The machine is asleep. Try again tomorrow!", "Beş jetonla çevir!": "Turn it with five tokens!", "Yedi günde büyük hediye": "A big gift every seven days", "Şimdi uyku zamanı. Yarın olgunlaşacak!": "Bedtime now. It will be ripe tomorrow!", "Yarın olgunlaşacak, yine gel!": "Ripe tomorrow. Come back!", "Bahçeyle ilgilen": "Look after the garden", "Hepsi tamam! 2 elmas kazandın.": "All done! You won 2 gems.", "Üçünü de yap, 2 elmas kazan!": "Do all three and win 2 gems!"});
+Object.assign(EN, {"Hayvanımı değiştir": "Change my pet", "Bu ona zarar verir!": "That is bad for them!", "Mmm... Çok güzelmiş! Yarın yine acıkırım.": "Mmm... That was lovely! I'll be hungry again tomorrow.", "Mmm... Temizlik ne güzel!": "Mmm... It is lovely to be clean!", "Pati kurdelesi": "Pet bow", "Parti şapkası": "Party hat", "Pati çiçeği": "Pet flower", "Pati tacı": "Pet crown", "Pati gözlüğü": "Pet glasses", "Pati atkısı": "Pet scarf", "Pembe pati elbisesi": "Pink pet dress", "Mavi pati elbisesi": "Blue pet dress", "Bayramlık pati elbisesi": "Eid pet dress", "Havuç tabağı": "Carrot plate", "Yeşillik tabağı": "Greens plate", "Mısır tabağı": "Corn plate", "Yem tabağı": "Seed plate", "Havuç koyalım": "Let's add carrot", "Biraz maydanoz": "Some parsley", "Taze yeşillik koyalım": "Let's add fresh greens", "Azıcık elma": "A little apple", "Mısır koyalım": "Let's add corn", "Ufalanmış mısır koyalım": "Let's add crushed corn", "Mısır": "Corn", "Elma": "Apple"});
 const EN_PATTERNS = [
   [/^Yedinci gün hediyesi: (.+)!$/, (m, gift) => `Your seventh day gift: ${english(gift)}!`],
   [/^Çevir (\d+)$/, 'Turn $1'],
@@ -104,12 +105,13 @@ const tr = text => isEnglish() ? english(text) : text;
 const trSpeech = text => !isEnglish() ? text : (EN[text] ?? text.split(/(?<=[.!?:])\.? +|\. /).map(english).join('. '));
 
 function translateTree(root) {
-  if (root.nodeType === 3) { const out = english(root.data); if (out !== root.data) root.data = out; return; }
+  if (root.nodeType === 3) { const out = petWords(isEnglish() ? english(root.data) : root.data); if (out !== root.data) root.data = out; return; }
   if (root.nodeType !== 1) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) translateTree(node);
 }
 new MutationObserver(changes => {
-  if (!isEnglish()) return;
+  // The game may still be loading.
+  if (typeof save === 'undefined' || typeof myPet !== 'function' || (!isEnglish() && myPet() === 'cat')) return;
   changes.forEach(change => change.type === 'characterData' ? translateTree(change.target) : change.addedNodes.forEach(translateTree));
 }).observe(document.body, {childList: true, subtree: true, characterData: true});
