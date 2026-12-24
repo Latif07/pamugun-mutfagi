@@ -16,7 +16,7 @@ const CAT_DISHES = [
   {id: 'chicken', name: 'Tavuklu mama', steps: [['chicken', 'Pişmiş tavuk koyalım'], ['rice', 'Biraz pirinç'], ['water', 'Biraz su']]},
 ];
 const BAD_FOR_CATS = {onion: 'Soğan kedilere zarar verir!', chocolate: 'Çikolata kedilere zarar verir!', salt: 'Tuz kediye iyi gelmez!'};
-const CAT_NAMES = {fish: 'Balık', chicken: 'Tavuk', water: 'Su', carrot: 'Havuç', rice: 'Pirinç', parsley: 'Maydanoz', maize: 'Mısır', appleslice: 'Elma', onion: 'Soğan', chocolate: 'Çikolata', salt: 'Tuz'};
+const CAT_NAMES = {fish: 'Balık', chicken: 'Tavuk', water: 'Su', carrot: 'Havuç', rice: 'Pirinç', parsley: 'Yeşillik', tomato: 'Domates', maize: 'Mısır', appleslice: 'Elma', onion: 'Soğan', chocolate: 'Çikolata', salt: 'Tuz'};
 
 const petMenu = () => PET_DISHES[myPet()] || CAT_DISHES;
 

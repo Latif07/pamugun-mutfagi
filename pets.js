@@ -5,6 +5,10 @@ const PETS = {
   chick: {name: 'Limon', art: 'petchick', coins: 90, call: 'Cik cik!', acc: "Limon'u", gen: "Limon'un", top: 26, eyes: [50, 39, 61], neck: 72},
   lamb: {name: 'Bulut', art: 'petlamb', gems: 12, call: 'Mee!', acc: "Bulut'u", gen: "Bulut'un", top: 14, eyes: [50, 42, 58], neck: 73},
   bird: {name: 'Boncuk', art: 'petbird', gems: 15, call: 'Cik!', acc: "Boncuk'u", gen: "Boncuk'un", top: 14, eyes: [32, 42, 58], neck: 50},
+  penguin: {name: 'Buz', art: 'petpenguin', coins: 80, call: 'Vak vak!', acc: "Buz'u", gen: "Buz'un", top: 20, eyes: [44, 40, 60], neck: 64},
+  panda: {name: 'Bambu', art: 'petpanda', gems: 15, call: 'Mmm!', acc: "Bambu'yu", gen: "Bambu'nun", top: 24, eyes: [49, 37, 63], neck: 72},
+  koala: {name: 'Pofuduk', art: 'petkoala', coins: 100, call: 'Hımm!', acc: "Pofuduk'u", gen: "Pofuduk'un", top: 28, eyes: [48, 38, 62], neck: 74},
+  turtle: {name: 'Tosbik', art: 'petturtle', coins: 70, call: 'Tıp tıp!', acc: "Tosbik'i", gen: "Tosbik'in", top: 15, eyes: [37, 39, 61], neck: 62},
 };
 const myPet = () => PETS[save.pet] ? save.pet : 'cat';
 
@@ -30,12 +34,16 @@ const petWords = text => myPet() === 'cat' ? text : text.replace(/Pamuk('un|'u)?
   (m, end) => end === "'u" ? PETS[myPet()].acc : end === "'un" ? PETS[myPet()].gen : PETS[myPet()].name);
 function petVoice() {
   if (myPet() === 'cat') return sfx('meow');
-  const high = {bunny: 700, chick: 1500, lamb: 380, bird: 1800}[myPet()];
+  const high = {bunny: 700, chick: 1500, lamb: 380, bird: 1800, penguin: 520, panda: 300, koala: 340, turtle: 440}[myPet()];
   beep(high); setTimeout(() => beep(high * 1.15), 130);
 }
 
 // ---------- What each pet eats ----------
 const PET_DISHES = {
+  penguin: [{id: 'fishes', icon: 'fish', name: 'Balık tabağı', steps: [['fish', 'Kılçıksız balık koyalım'], ['water', 'Biraz su']]}],
+  panda: [{id: 'shoots', icon: 'parsley', name: 'Yeşillik tabağı', steps: [['parsley', 'Taze yeşillik koyalım'], ['carrot', 'Azıcık havuç'], ['water', 'Biraz su']]}],
+  koala: [{id: 'leaves', icon: 'parsley', name: 'Yaprak tabağı', steps: [['parsley', 'Taze yaprak koyalım'], ['water', 'Biraz su']]}],
+  turtle: [{id: 'lettuce', icon: 'salad', name: 'Salata tabağı', steps: [['parsley', 'Taze yeşillik koyalım'], ['tomato', 'Biraz domates'], ['water', 'Biraz su']]}],
   bunny: [{id: 'salad', icon: 'carrot', name: 'Havuç tabağı', steps: [['carrot', 'Havuç koyalım'], ['parsley', 'Biraz maydanoz'], ['water', 'Biraz su']]},
     {id: 'greens', icon: 'parsley', name: 'Yeşillik tabağı', steps: [['parsley', 'Taze yeşillik koyalım'], ['appleslice', 'Azıcık elma'], ['water', 'Biraz su']]}],
   chick: [{id: 'corn', icon: 'maize', name: 'Mısır tabağı', steps: [['maize', 'Mısır koyalım'], ['rice', 'Biraz pirinç'], ['water', 'Biraz su']]}],

@@ -226,30 +226,36 @@ function step() {
     });
   }
 }
+const SWEET = ['gullac', 'sutlac', 'baklava', 'icecream', 'parfait', 'cookie', 'pancake', 'crepe', 'fruit'];
 function served() {
-  const items = [run.ramadan ? ['date','Hurma'] : ['bread','Ekmek'],['water','Su'],['olive','Zeytin'],['salad','Salata']];
+  const sides = SWEET.includes(run.dish.id) ? [['water','Su'],['milk','Süt'],['fruit','Meyve'],['walnut','Ceviz']] : [['bread','Ekmek'],['water','Su'],['olive','Zeytin'],['salad','Salata'],['cheese','Peynir']];
+  const items = run.ramadan ? [['date','Hurma'], ...sides.filter(x => x[0] !== 'bread')] : sides;
   const put = new Set();
-  screen(`<h2>${art(run.dish.icon)} Eline sağlık!</h2><div class="bubble">${!run.ramadan ? 'Sofrayı kuralım' : run.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table">${sofra()}<div class="spread" id="table">${art(run.dish.icon)}</div></div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${art(x[0])}</b>${x[1]}</button>`).join('')}</div>`, 'cook');
+  run.sides = [];
+  screen(`<h2>${art(run.dish.icon)} Eline sağlık!</h2><div class="bubble">${!run.ramadan ? 'Sofrayı kuralım' : run.sahur ? 'Sahur sofrasını kuralım' : 'Ezandan önce sofrayı kuralım'}</div><div class="table">${sofra()}<div class="spread" id="table">${art(run.dish.icon)}</div></div><div class="grid">${items.map((x, i) => `<button class="card" id="s${i}"><b>${art(x[0])}</b>${x[1]}</button>`).join('')}</div><button class="big" id="ready">Sofra hazır</button>`, 'cook');
+  // A press puts a thing on the table, another takes it off again. Nothing has to be chosen.
   items.forEach((x, i) => on('s' + i, () => {
-    if (put.has(i)) return;
-    put.add(i); $('table').insertAdjacentHTML('beforeend', art(x[0])); $('s' + i).style.visibility = 'hidden'; sfx('plop'); sparkle($('table'), 6);
-    if (put.size === items.length) later(!run.ramadan ? meal : run.sahur ? sahur : iftar, 700);
+    if (put.delete(i)) { $('table').querySelector('.side-' + i)?.remove(); beep(400); }
+    else { put.add(i); $('table').insertAdjacentHTML('beforeend', `<span class="side-${i}">${art(x[0])}</span>`); sfx('plop'); sparkle($('table'), 6); }
+    $('s' + i).classList.toggle('used', put.has(i));
+    run.sides = items.filter((y, n) => put.has(n)).map(y => y[0]);
   }));
+  on('ready', () => (!run.ramadan ? meal : run.sahur ? sahur : iftar)());
 }
 function iftar() {
   if (!run) return;
-  screen(`<h2>${art('mosque')} İftar vakti!</h2>${chefs()}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble" data-quiet>Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">${sofra()}<div class="spread">${art('date')}${art('water')}${art(run.dish.icon)}</div></div><button class="big" id="eat">Afiyet olsun ${art('date')}</button>`, 'iftar');
+  screen(`<h2>${art('mosque')} İftar vakti!</h2>${chefs()}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble" data-quiet>Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">${sofra()}<div class="spread">${[...new Set(['date', 'water', ...run.sides])].map(k => art(k)).join('')}${art(run.dish.icon)}</div></div><button class="big" id="eat">Afiyet olsun ${art('date')}</button>`, 'iftar');
   sfx('chime');
   on('eat', eat);
 }
 function meal() {
   if (!run) return;
-  screen(`<h2>Sofra hazır!</h2>${chefs()}<div class="bubble">Bismillah, ailece sofradayız.</div><div class="table">${sofra()}<div class="spread">${art(run.dish.icon)}${art('bread')}${art('water')}${art('salad')}</div></div><button class="big" id="eat">Afiyet olsun</button>`, 'cook');
+  screen(`<h2>Sofra hazır!</h2>${chefs()}<div class="bubble">Bismillah, ailece sofradayız.</div><div class="table">${sofra()}<div class="spread">${art(run.dish.icon)}${run.sides.map(k => art(k)).join('')}</div></div><button class="big" id="eat">Afiyet olsun</button>`, 'cook');
   on('eat', eat);
 }
 function sahur() {
   if (!run) return;
-  screen(`<h2>${art('moon')} Sahur vakti!</h2>${chefs()}<div class="bubble">Bismillah, ailece sahur sofrasındayız.</div><div class="table">${sofra()}<div class="spread">${art(run.dish.icon)}${art('water')}${art('olive')}${art('salad')}</div></div><button class="big" id="eat">Afiyet olsun</button>`, 'sahur');
+  screen(`<h2>${art('moon')} Sahur vakti!</h2>${chefs()}<div class="bubble">Bismillah, ailece sahur sofrasındayız.</div><div class="table">${sofra()}<div class="spread">${art(run.dish.icon)}${run.sides.map(k => art(k)).join('')}</div></div><button class="big" id="eat">Afiyet olsun</button>`, 'sahur');
   on('eat', eat);
 }
 function eat() {
