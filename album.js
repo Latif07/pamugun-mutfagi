@@ -1,7 +1,7 @@
 // "My album": the pictures made in the workshop are kept on this device and can be looked at again.
 const ALBUM_MAX = 24;
 const album = () => save.album || [];
-const addToAlbum = picture => { save.album = [picture, ...album()].slice(0, ALBUM_MAX); store(); };
+const addToAlbum = picture => { save.album = [picture, ...album()].slice(0, ALBUM_MAX); store(); taskDone('art'); };
 const keepPicture = (base, pieces) => addToAlbum({base, pieces: pieces.map(({kind, x, y, turn, baked}) => ({kind, x: Math.round(x), y: Math.round(y), turn, baked}))});
 const keepColouring = (page, fills) => addToAlbum({page, fills: {...fills}});
 const pictureHtml = ({base, pieces, page, fills}) => page !== undefined ? colouringSvg(page, fills) : `<div class="board ${base} finished">${pieces.map(p =>

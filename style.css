@@ -342,3 +342,12 @@ span.placed{display:block}
 .stain[hidden]{display:none}
 @media (orientation:landscape) and (max-height:900px){.easel{width:min(100%,19rem)}.swatch{width:2.75rem;height:2.75rem}main:has(.easel){gap:.3rem;padding-top:.3rem}main:has(.easel) h2{font-size:1.2rem}}
 .tray:has(.swatch){max-width:19rem}@media (orientation:landscape) and (max-height:900px){.tray:has(.swatch){max-width:32rem}}
+/* tasks and Pamuk's bath */
+.tasks{display:flex;flex-direction:column;gap:.6rem;width:min(100%,24rem)}
+.card.task{flex-direction:row;justify-content:flex-start;gap:.8rem;text-align:left;padding:.4rem .9rem;width:100%}
+.card.task b .art{width:3.2rem;height:3.2rem}.card.task span{flex:1}.card.task i{font-style:normal;font-size:1.8rem;font-weight:800;color:#c9782f}
+.card.task.complete{background:#d9fff7;border-color:#16a394}.card.task.complete i{color:#0b8a7d}
+.tub{position:relative;width:min(70%,14rem);aspect-ratio:1;background:linear-gradient(transparent 62%,#4aa9ff 62%,#bfe3f7);border-radius:0 0 45% 45%;border-bottom:8px solid #fff;cursor:pointer}
+.tub .art{width:100%;height:100%}.tub.wet .art{filter:brightness(.82) saturate(.8)}
+.foam{position:absolute;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 40%,#d6efff);box-shadow:14px 8px 0 -4px #fff,-12px 10px 0 -5px #eaf7ff;pointer-events:none}
+.big.tool .art{width:3.6rem;height:3.6rem}

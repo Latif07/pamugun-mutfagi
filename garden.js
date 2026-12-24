@@ -31,7 +31,7 @@ function tend(i) {
     next[i] = null; picked = true; save.harvest = (save.harvest || 0) + 1; message = 'Elhamdülillah, topladık!'; sound = 'yay';
   }
   save.garden = next; store(); sfx(sound);
-  if (picked) earn(1);
+  if (picked) { earn(1); taskDone('harvest'); }
   garden(message);
   sparkle($('plot' + i), picked ? 10 : 4);
   say(message);

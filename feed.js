@@ -22,6 +22,7 @@ function giveFood(plate, icon) {
   fly(icon, plate, eater); plate.classList.add('eaten'); sfx('plop');
   setTimeout(() => {
     if (!eater.isConnected) return;
+    taskDone('beyza');
     eater.innerHTML = figure('beyza', 'eat'); sfx('yay'); sparkle(eater, 8);
     const full = ++bites >= FULL_AFTER;
     if (full) fullSince = Date.now();

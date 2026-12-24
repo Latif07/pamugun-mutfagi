@@ -21,7 +21,8 @@ const CAT_NAMES = {fish: 'Balık', chicken: 'Tavuk', water: 'Su', carrot: 'Havu�
 function catKitchen() {
   run = null;
   screen(`<h2>Pamuk ne yesin?</h2><div class="friends"><button class="pet bob" aria-label="Pamuk'u sev">${art('cat', '100%')}</button></div>
-    <div class="grid">${CAT_DISHES.map(d => `<button class="card" id="cat-${d.id}"><b>${art(d.id)}</b>${d.name}</button>`).join('')}</div>`, 'cook');
+    <div class="grid">${CAT_DISHES.map(d => `<button class="card" id="cat-${d.id}"><b>${art(d.id)}</b>${d.name}</button>`).join('')}</div><button class="big alt" id="bath">${art('soap')} Pamuk'u yıka</button>`, 'cook');
+  on('bath', () => bathCat());
   CAT_DISHES.forEach(d => on('cat-' + d.id, () => catStep(d, 0)));
 }
 function catStep(dish, i) {
@@ -41,7 +42,7 @@ function catStep(dish, i) {
   }));
 }
 function catEats(dish) {
-  run = null; save.catFed = today(); save.stars += 1; store();
+  run = null; save.catFed = today(); save.stars += 1; store(); taskDone('cat');
   screen(`<h2>Afiyet olsun Pamuk!</h2><div class="friends eating"><span class="pet">${art('cat', '100%')}</span><span class="food">${art(dish.id, '100%')}</span></div>
     <div class="bubble">Mırr... Çok güzelmiş! Yarın yine acıkırım.</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
   sfx('meow'); setTimeout(() => sfx('meow'), 900); confetti(40);

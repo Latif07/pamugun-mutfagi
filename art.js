@@ -191,6 +191,9 @@ const ART = {
   album: shape('M16 12h60q8 0 8 8v60q0 8-8 8H16z', g('pink')) + line('M28 12v76', '#c23a6e', 4) + shape('M38 28h36v36H38z', g('white')) + dot(56, 47, 10, g('yellow')) + dot(52, 45, 1.8, INK) + dot(60, 45, 1.8, INK) + line('M51 50q5 5 10 0', INK, 2),
   palette: shape('M50 12c-26 0-42 17-42 38s18 38 40 38q14 0 9-12q-3-10 10-10h10q15 0 15-18c0-22-18-36-42-36z', g('bread')) + dot(30, 36, 8, g('red')) + dot(52, 28, 8, g('yellow')) + dot(72, 40, 8, g('blue')) + dot(28, 60, 8, g('green')),
   sponge: shape('M16 38q34-10 68 0v34q-34 10-68 0z', g('yellow')) + shape('M16 38q34-10 68 0v11q-34 10-68 0z', g('green')) + dot(34, 66, 3, '#e0a100') + dot(58, 64, 4, '#e0a100') + dot(72, 70, 2.5, '#e0a100') + dot(80, 20, 7, g('white')) + dot(68, 12, 4, g('white')),
+  soap: shape('M18 56q0-14 20-14h28q18 0 18 14v10q0 14-18 14H38q-20 0-20-14z', g('pink')) + shine(36, 52, 10, 4) + dot(30, 28, 10, g('white')) + dot(52, 20, 7, g('white')) + dot(68, 32, 5, g('white')),
+  shower: line('M84 84V34q0-20-22-20', '#93a3ba', 8) + shape('M28 30q4-18 24-18t24 18z', g('steel')) + [[36, 44], [52, 48], [68, 44], [40, 62], [56, 68], [68, 60]].map(([x, y]) => oval(x, y, 3.5, 6, g('blue'))).join(''),
+  towel: shape('M22 16h56v68H22z', g('teal')) + line('M22 66h56M22 74h56', '#fff', 4) + line('M14 16h72', '#a9683f', 7),
 };
 
 function art(key, size = '1em') {

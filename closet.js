@@ -121,7 +121,8 @@ function wheel() {
   run = null;
   screen(`<h2>Günlük Çark</h2><div class="wheelbox"><i class="pointer"></i>${wheelDrawing()}</div>
     <div class="bubble" id="note">${canSpin() ? 'Çevir bakalım!' : 'Bugünkü hediyeni aldın. Yarın yine gel.'}</div>
-    ${canSpin() ? '<button class="big" id="spin">Çevir!</button>' : '<button class="big" id="hub">Ana sayfa</button>'}`, 'party');
+    ${canSpin() ? '<button class="big" id="spin">Çevir!</button>' : '<button class="big" id="hub">Ana sayfa</button>'}<button class="quiet" id="tasks">Günün görevleri</button>`, 'party');
+  on('tasks', tasks);
   if ($('hub')) return on('hub', start);
   on('spin', () => {
     if (!canSpin()) return;

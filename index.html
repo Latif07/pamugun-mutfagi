@@ -41,6 +41,7 @@
 <script src="garden.js"></script>
 <script src="album.js"></script>
 <script src="games.js"></script>
+<script src="chores.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -258,7 +259,7 @@ function finish(name) {
   const sticker = STICKERS[save.meals - 1];
   const last = save.day >= 30;
   save.day = last ? 1 : save.day + 1;
-  servePlate(d.icon); earn(3); run = null;
+  servePlate(d.icon); earn(3); taskDone('cook'); run = null;
   const enough = ++mealsThisSession >= 3;
   screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>${art('coin')} 3 altın kazandın!</p>${sticker ? `<p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>` : ''}${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}${enough ? '<div class="bubble">Çok güzel pişirdin! Mutfağı toplayalım mı?</div><button class="big" id="rest">Toplayalım</button><button class="quiet" id="again">Bir tane daha</button>' : '<button class="big" id="again">Yeni yemek</button>'}`, 'party');
   sfx('yay'); confetti();
