@@ -12,6 +12,7 @@
 - **Okumayı bilmeyenler için:** Anne-Baba Köşesi'nden **Seslendirme** açılırsa ekranlar okunur ve dokunulan düğme adını söyler (başlangıçta kapalı; üstteki tekrar dinle düğmesi her zaman okur); karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
 - **Ana ekran:** gezinen kediler, Beyza'nın yemek fikri balonu (dokununca o yemeğe gider) ve oyun için yazılmış fon müziği (kapatılabilir).
+- **Sürpriz kutular** (sofranın köşesindeki kutu): içinden altı farklı yiyecekten biri çıkar; Beyza'ya verilir ya da sofraya konur. Günde 5 kutu bedava, sonrası 3 oyun altını.
 - **Süsle** (sofradaki palet düğmesi): yedi arka plan, sofra şekli, örtü ve üstündeki yemekler.
 - **Sofram:** sofrada yalnız pişirilen yemekler durur; Beyza'ya dokunarak ya da sürükleyerek verilir, yenen tabak kalkar. Sofranın şekli, örtüsü ve üstündeki yemekler değiştirilebilir.
 - **Atölye:** kurabiyeye şekil verip süsleme, pankek ve krep yapıp üstünü donatma, meyve parçalarıyla serbest resim.

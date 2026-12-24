@@ -1,7 +1,7 @@
 // Feeding Beyza from the home table: only cooked dishes wait there, and an eaten one is gone until it is cooked again.
 const FULL_AFTER = 5, ON_TABLE = 5, WAITING = 12;
 let bites = 0, fullSince = 0;
-const dishOf = icon => DISHES.find(d => d.icon === icon);
+const dishOf = icon => DISHES.find(d => d.icon === icon) || TREATS.find(t => t.icon === icon);
 const FIRST_PLATES = ['soup', 'baklava', 'fruit'];
 const waiting = () => (save.plates || FIRST_PLATES).filter(dishOf);
 const hiddenPlates = () => save.off || [];
@@ -11,7 +11,7 @@ function servePlate(icon) {
   save.off = hiddenPlates().filter(p => p !== icon);
 }
 const emptyTable = () => `<button class="quiet empty" id="cookfirst">Sofra boş. Yemek yap!</button>`;
-const feast = () => `<div class="feast">${tabletop()}${plates().map((icon, i) => `<button class="plate" id="f${i}" aria-label="${dishOf(icon).name}">${art(icon)}</button>`).join('') || emptyTable()}<button class="settable" id="settable" aria-label="Süsle">${art('palette')}</button></div>`;
+const feast = () => `<div class="feast">${tabletop()}${plates().map((icon, i) => `<button class="plate" id="f${i}" aria-label="${dishOf(icon).name}">${art(icon)}</button>`).join('') || emptyTable()}<button class="surprise" id="surprise" aria-label="Sürpriz kutular">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button><button class="settable" id="settable" aria-label="Süsle">${art('palette')}</button></div>`;
 
 function yum(text) {
   const bubble = $('yum');
@@ -43,6 +43,7 @@ function giveFood(plate, icon) {
 }
 function bindFeast() {
   on('settable', setTable);
+  on('surprise', surpriseBoxes);
   if ($('cookfirst')) on('cookfirst', cuisines);
   plates().forEach((icon, i) => {
     const plate = $('f' + i);

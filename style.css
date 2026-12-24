@@ -402,3 +402,19 @@ span.placed{display:block}
 /* room for the hood's ears under the thought bubble */
 @media (orientation:portrait) and (max-height:899px){.stagehome .friends{margin-top:2.7rem}}
 @media (orientation:landscape) and (max-height:900px){.stagehome .friends{margin-top:1.8rem}}
+/* surprise boxes */
+.surprise{position:absolute;left:-.3rem;bottom:-.5rem;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;border:3px solid #ff6f9d;padding:.2rem;z-index:5;animation:hop 1.4s ease-in-out infinite}
+.surprise .art,.feast .surprise .art{width:100%;max-width:none;height:100%}
+.surprise i{position:absolute;top:-.4rem;right:-.4rem;min-width:1.3rem;line-height:1.3rem;border-radius:99px;background:#d8262f;color:#fff;font-style:normal;font-weight:800;font-size:.8rem}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-6px) rotate(-8deg)}90%{transform:rotate(8deg)}}
+.boxes{display:flex;gap:.6rem;justify-content:center;width:min(100%,24rem)}
+.giftbox{flex:1;max-width:7.5rem;background:none;border:0;padding:0;animation:hop 1.6s ease-in-out infinite}
+.giftbox:nth-child(2){animation-delay:.3s}.giftbox:nth-child(3){animation-delay:.6s}
+.giftbox .art{width:100%;height:auto;aspect-ratio:1}
+.giftbox.shaking{animation:shake-box .18s linear infinite}@keyframes shake-box{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.prize{width:9rem;height:9rem;background:radial-gradient(#fff 40%,#fff0 72%);border:0;padding:0;animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}
+.prize .art{width:100%;height:100%}.prize.gone{visibility:hidden}
+@keyframes pop-out{from{transform:scale(0) rotate(-40deg)}}
+@media (max-height:780px){.prize{width:6.5rem;height:6.5rem}main:has(.prize){gap:.4rem;padding-top:.4rem}main:has(.prize) .friends>span{width:7rem;height:7rem}}
+.big[hidden],.quiet[hidden]{display:none}
+.prize~.friends{margin-top:2.4rem}

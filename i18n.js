@@ -66,6 +66,7 @@ Object.assign(EN, {"Sofra boş. Yemek yap!": "The table is empty. Cook something
 Object.assign(EN, {"Süsle": "Decorate", "Arka plan": "Background", "Sofra": "Table", "Gökyüzü": "Sky", "Nane": "Mint", "Lila": "Lilac", "Yıldızlı gece": "Starry night", "Çimenlik": "Meadow"});
 Object.assign(EN, {"Pamuk kapüşonu": "Pamuk hood"});
 Object.assign(EN, {"Bal rengi": "Honey", "Önlüksüz": "No apron"});
+Object.assign(EN, {"Ayıcık şekerliği": "Bear sweet jar", "Civciv çöreği": "Chick bun", "Gökkuşağı pastası": "Rainbow cake", "Yıldızlı jöle": "Star jelly", "Kedili puding": "Kitty pudding", "Renkli çubuklar": "Colourful sticks", "Sürpriz kutular": "Surprise boxes", "Bir kutu seç bakalım!": "Pick a box!", "Bir kutu 3 altın. Hangisi?": "A box costs 3 coins. Which one?", "Kutu": "Box", "Altın lazım: yemek yap ya da sipariş götür!": "You need coins: cook or deliver an order!", "Sürpriz!": "Surprise!", "Bir kutu daha": "One more box"});
 const EN_PATTERNS = [
   [/^(.+) bunu istiyor:$/, (m, who) => `${english(who)} would like this:`],
   [/^(.+) teşekkür etti\. 5 altın kazandın!$/, (m, who) => `${english(who)} said thank you. You earned 5 coins!`],
