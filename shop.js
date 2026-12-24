@@ -1,15 +1,15 @@
 // The shop: everything that can be changed or bought, behind small picture tabs, with Beyza shown on top.
 const PETS = {
   cat: {name: 'Pamuk', art: 'cat'},
-  bunny: {name: 'Tavşan', art: 'petbunny', coins: 20},
-  chick: {name: 'Civciv', art: 'petchick', coins: 30},
-  lamb: {name: 'Kuzu', art: 'petlamb', gems: 6},
-  bird: {name: 'Muhabbet kuşu', art: 'petbird', gems: 8},
+  bunny: {name: 'Tavşan', art: 'petbunny', coins: 60},
+  chick: {name: 'Civciv', art: 'petchick', coins: 90},
+  lamb: {name: 'Kuzu', art: 'petlamb', gems: 12},
+  bird: {name: 'Muhabbet kuşu', art: 'petbird', gems: 15},
 };
 const myPet = () => PETS[save.pet] ? save.pet : 'cat';
 const SHOP_TABS = [['popular', 'star', 'Popüler'], ['gems', 'gem', 'Elmaslık'], ['clothes', 'dress-honey', 'Kıyafetler'], ['pets', 'paw', 'Evcil hayvanlar'],
   ['wall', 'wallpaper', 'Duvar kâğıdı'], ['table', 'tableicon', 'Sofra'], ['food', 'fruit', 'Yiyecekler']];
-const TREAT_PRICE = 5;
+const TREAT_PRICE = 8;
 const POPULAR = ['hat:plush', 'dress:honey', 'hat:berry', 'dress:pink', 'pet:bunny', 'pet:lamb', 'wall:eid', 'wall:snow', 'food:treatcake', 'food:treatbear'];
 
 const hasBought = key => (save.bought || []).includes(key);
@@ -65,19 +65,23 @@ function shop(tab = 'popular', message = 'Ne alalım?') {
 }
 
 // ---------- The gift machine: special tokens, won by feeding others, give a surprise ----------
-const SPIN_COST = 3;
+const SPIN_COST = 5, TOKENS_A_DAY = 3;
+const pulledToday = () => save.pulledOn === today();
 const tokens = () => save.tokens || 0;
-function addToken(n = 1) { save.tokens = tokens() + n; store(); }
+function addToken(n = 1) {
+  const got = save.tokenDay?.day === today() ? save.tokenDay.got : 0, give = Math.min(n, TOKENS_A_DAY - got);
+  save.tokenDay = {day: today(), got: got + give}; save.tokens = tokens() + give; store();
+}
 function drawPrize(roll = Math.random()) {
   const shut = goods().filter(g => !g.each && !g.owned());
   const pick = list => list[Math.floor(Math.random() * list.length)];
   const dresses = shut.filter(g => g.group === 'clothes'), friends = shut.filter(g => g.group === 'pets');
-  if (roll < .25 && dresses.length) return pick(dresses);
-  if (roll < .4 && friends.length) return pick(friends);
-  if (roll < .75) return {name: '10 altın', pic: art('coin'), give: () => { save.coins = coins() + 10; }};
-  return {name: '3 elmas', pic: art('gem'), give: () => { save.gems = (save.gems || 0) + 3; }};
+  if (roll < .15 && dresses.length) return pick(dresses);
+  if (roll < .23 && friends.length) return pick(friends);
+  if (roll < .85) return {name: '5 altın', pic: art('coin'), give: () => { save.coins = coins() + 5; }};
+  return {name: '1 elmas', pic: art('gem'), give: () => { save.gems = (save.gems || 0) + 1; }};
 }
-function machine(message = 'Üç jetonla çevir!') {
+function machine(message = pulledToday() ? 'Makine uyuyor. Yarın yine çevir!' : 'Beş jetonla çevir!') {
   run = null;
   screen(`<h2>Hediye makinesi</h2><div class="gacha" id="gacha">${art('gachamachine', '100%')}</div>
     <div class="bubble purse">${art('token')} <b>${tokens()}</b></div><div class="bubble" id="note">${message}</div>
@@ -87,15 +91,16 @@ function machine(message = 'Üç jetonla çevir!') {
   let busy = false;
   on('pull', () => {
     if (busy) return;
+    if (pulledToday()) return oops($('pull'), 'Makine uyuyor. Yarın yine çevir!', 'token');
     if (tokens() < SPIN_COST) return oops($('pull'), 'Jeton için Beyza’yı ya da komşuyu doyur!', 'token');
-    busy = true; save.tokens = tokens() - SPIN_COST;
+    busy = true; save.tokens = tokens() - SPIN_COST; save.pulledOn = today();
     const prize = drawPrize(); prize.give(); store();
     $('gacha').classList.add('shaking'); sfx('chime');
     later(() => {
       screen(`<h2>Hediyen!</h2><div class="prize">${prize.pic}</div><div class="bubble">${prize.name}</div>
-        <button class="big" id="more">Bir daha</button><button class="quiet" id="wear">Dükkana git</button><button class="quiet" id="hub">Ana sayfa</button>`, 'party');
+        <button class="big" id="wear">Dükkana git</button><button class="quiet" id="hub">Ana sayfa</button>`, 'party');
       sfx('yay'); confetti(50);
-      on('more', () => machine()); on('wear', () => shop(prize.group === 'pets' ? 'pets' : 'clothes')); on('hub', start);
+      on('wear', () => shop(prize.group === 'pets' ? 'pets' : 'clothes')); on('hub', start);
     }, 1200);
   });
 }

@@ -49,7 +49,7 @@ function countGame(round = 0, last = 0) {
     answered = true; sfx('chime'); sparkle($('n' + x), 8); $('note').textContent = 'Aferin, doğru!'; say('Aferin, doğru!');
     later(() => {
       if (round + 1 < COUNT_ROUNDS) return countGame(round + 1, n);
-      count('counted'); earn(2); reward(1, 'Ne güzel saydın!', () => countGame());
+      count('counted'); earn(2); reward(dailyStar('count'), 'Ne güzel saydın!', () => countGame());
     }, 1100);
   }));
 }

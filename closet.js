@@ -4,30 +4,30 @@ const WARDROBE = [
   {slot: 'hat', id: 'plush', name: 'Pamuk kapüşonu'},
   {slot: 'hat', id: 'chef', name: 'Aşçı şapkası'},
   {slot: 'hat', id: 'scarf', name: 'Başörtüsü', only: ['girl', 'woman']},
-  {slot: 'hat', id: 'bunny', name: 'Tavşan başlığı', stars: 3},
-  {slot: 'hat', id: 'dino', name: 'Dinozor başlığı', stars: 7},
-  {slot: 'hat', id: 'chick', name: 'Civciv başlığı', stars: 10},
-  {slot: 'hat', id: 'space', name: 'Uzay başlığı', stars: 16},
-  {slot: 'hat', id: 'berry', name: 'Çilek başlığı', gems: 4},
-  {slot: 'hat', id: 'kitten', name: 'Kedi başlığı', gems: 6},
+  {slot: 'hat', id: 'bunny', name: 'Tavşan başlığı', stars: 10},
+  {slot: 'hat', id: 'dino', name: 'Dinozor başlığı', stars: 25},
+  {slot: 'hat', id: 'chick', name: 'Civciv başlığı', stars: 40},
+  {slot: 'hat', id: 'space', name: 'Uzay başlığı', stars: 60},
+  {slot: 'hat', id: 'berry', name: 'Çilek başlığı', gems: 8},
+  {slot: 'hat', id: 'kitten', name: 'Kedi başlığı', gems: 12},
   {slot: 'dress', id: 'honey', name: 'Bal rengi'},
   {slot: 'dress', id: 'teal', name: 'Turkuaz'},
   {slot: 'dress', id: 'blue', name: 'Mavi'},
   {slot: 'dress', id: 'yellow', name: 'Sarı'},
-  {slot: 'dress', id: 'pink', name: 'Pembe', stars: 8},
-  {slot: 'dress', id: 'green', name: 'Yeşil', stars: 12},
-  {slot: 'dress', id: 'purple', name: 'Mor', stars: 20},
-  {slot: 'dress', id: 'red', name: 'Kırmızı', gems: 4},
+  {slot: 'dress', id: 'pink', name: 'Pembe', stars: 30},
+  {slot: 'dress', id: 'green', name: 'Yeşil', stars: 45},
+  {slot: 'dress', id: 'purple', name: 'Mor', stars: 75},
+  {slot: 'dress', id: 'red', name: 'Kırmızı', gems: 8},
   {slot: 'apron', id: 'none', name: 'Önlüksüz'},
   {slot: 'apron', id: 'plain', name: 'Düz önlük'},
   {slot: 'apron', id: 'tulip', name: 'Lale önlük'},
-  {slot: 'apron', id: 'heart', name: 'Kalpli önlük', stars: 11},
-  {slot: 'apron', id: 'strawberry', name: 'Çilekli önlük', gems: 3},
-  {slot: 'apron', id: 'star', name: 'Yıldızlı önlük', gems: 5},
+  {slot: 'apron', id: 'heart', name: 'Kalpli önlük', stars: 40},
+  {slot: 'apron', id: 'strawberry', name: 'Çilekli önlük', gems: 8},
+  {slot: 'apron', id: 'star', name: 'Yıldızlı önlük', gems: 12},
   {slot: 'clip', id: 'dot', name: 'Boncuk toka', only: 'girl'},
-  {slot: 'clip', id: 'bow', name: 'Kurdele', stars: 5, only: 'girl'},
-  {slot: 'clip', id: 'flower', name: 'Çiçek toka', stars: 14, only: 'girl'},
-  {slot: 'clip', id: 'crown', name: 'Taç', gems: 8, only: 'girl'},
+  {slot: 'clip', id: 'bow', name: 'Kurdele', stars: 20, only: 'girl'},
+  {slot: 'clip', id: 'flower', name: 'Çiçek toka', stars: 50, only: 'girl'},
+  {slot: 'clip', id: 'crown', name: 'Taç', gems: 15, only: 'girl'},
   // How someone looks is always free.
   {slot: 'skin', id: 'light', name: 'Açık ten', tab: 'look'},
   {slot: 'skin', id: 'peach', name: 'Buğday ten', tab: 'look'},
@@ -107,7 +107,11 @@ function tryOn(who, item) {
 }
 
 // One free spin a day. Every slice gives something and a missed day costs nothing.
-const PRIZES = [{stars: 2}, {gems: 1}, {stars: 3}, {gift: true}, {stars: 2}, {gems: 2}, {stars: 5}, {gems: 1}];
+const PRIZES = [{stars: 1}, {gems: 1}, {stars: 2}, {gift: true}, {stars: 1}, {gems: 1}, {stars: 3}, {stars: 2}];
+// A stamp for each day the wheel is turned; every seventh brings a big gift. Days need not be in a row.
+const WEEK = 7;
+const stampsShown = () => (save.stamps || 0) % WEEK || (canSpin() || !save.stamps ? 0 : WEEK);
+const calendar = () => `<div class="calendar" aria-label="Yedi günde büyük hediye">${Array.from({length: WEEK}, (_, i) => `<i class="${i < stampsShown() ? 'got' : ''}">${i === WEEK - 1 ? art('gift') : i < stampsShown() ? '✓' : i + 1}</i>`).join('')}</div>`;
 const canSpin = () => save.spunOn !== today();
 function wheelDrawing() {
   const colors = ['#ff8a70', '#8fd4ff', '#ffd45c', '#cf9cf5', '#a5e66a', '#ffb3cc', '#55e0cf', '#ffc266'];
@@ -123,7 +127,7 @@ function wheelDrawing() {
 function wheel() {
   run = null;
   screen(`<h2>Günlük Çark</h2><div class="wheelbox"><i class="pointer"></i>${wheelDrawing()}</div>
-    <div class="bubble" id="note">${canSpin() ? 'Çevir bakalım!' : 'Bugünkü hediyeni aldın. Yarın yine gel.'}</div>
+    ${calendar()}<div class="bubble" id="note">${canSpin() ? 'Çevir bakalım!' : 'Bugünkü hediyeni aldın. Yarın yine gel.'}</div>
     ${canSpin() ? '<button class="big" id="spin">Çevir!</button>' : '<button class="big" id="hub">Ana sayfa</button>'}<button class="quiet" id="tasks">Günün görevleri</button>`, 'party');
   on('tasks', tasks);
   if ($('hub')) return on('hub', start);
@@ -138,7 +142,12 @@ function wheel() {
       else { save.gems = (save.gems || 0) + 3; text = 'Sürpriz: 3 elmas!'; }
     } else if (prize.gems) { save.gems = (save.gems || 0) + prize.gems; text = `${prize.gems} elmas kazandın!`; }
     else { save.stars += prize.stars; text = `${prize.stars} yıldız kazandın!`; }
-    save.spunOn = today(); store();
+    save.spunOn = today(); save.stamps = (save.stamps || 0) + 1;
+    if (save.stamps % WEEK === 0) {
+      const big = drawPrize(Math.random() * .23); big.give(); save.gems = (save.gems || 0) + 3;
+      text = `Yedinci gün hediyesi: ${tr(big.name)}!`;
+    }
+    store();
     $('spin').remove();
     $('wheel').style.transform = `rotate(${1800 - n * 45}deg)`;
     for (let i = 0; i < 18; i++) setTimeout(() => sfx('tap'), i * i * 9);

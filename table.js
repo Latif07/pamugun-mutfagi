@@ -11,11 +11,11 @@ const CLOTHS = {
   dots: {name: 'Pembe puantiyeli', base: '#ffb9d2', extra: '<circle cx="3" cy="3" r="1.8" fill="#fff"/><circle cx="8" cy="8" r="1.8" fill="#fff"/>'},
   stripes: {name: 'Mavi çizgili', base: '#bfe3ff', extra: '<path d="M0 0h4v10H0z" fill="#4aa9ff" opacity=".55"/>'},
   mint: {name: 'Yeşil', base: '#b8edc4', extra: '<path d="M5 2l1 2.500 2.500.500-2 1.700.500 2.600L5 8 3 9.300l.500-2.600-2-1.700L4 4.500z" fill="#fff"/>'},
-  gold: {name: 'Yaldızlı', gems: 3, base: '#f6c445', extra: '<path d="M5 1l1.2 3 3 .3-2.3 2 .7 3L5 7.700 2.400 9.300l.7-3-2.300-2 3-.3z" fill="#fff3b0"/>'},
+  gold: {name: 'Yaldızlı', gems: 8, base: '#f6c445', extra: '<path d="M5 1l1.2 3 3 .3-2.3 2 .7 3L5 7.700 2.400 9.300l.7-3-2.300-2 3-.3z" fill="#fff3b0"/>'},
   wood: {name: 'Ahşap', base: '#d9a066', extra: '<path d="M0 3q5-2 10 0M0 8q5 2 10 0" stroke="#a9683f" fill="none" stroke-width=".7"/>'},
 };
 const BACKDROPS = {sky: 'Gökyüzü', pink: 'Pembe', mint: 'Nane', lilac: 'Lila', night: 'Yıldızlı gece', garden: 'Çimenlik', kitchen: 'Mutfak', eid: 'Bayram odası', snow: 'Karlı pencere'};
-const WALL_PRICES = {eid: {coins: 25}, snow: {gems: 5}};
+const WALL_PRICES = {eid: {coins: 60}, snow: {gems: 10}};
 const myBackdrop = () => BACKDROPS[save.backdrop] ? save.backdrop : 'sky';
 // The colour only shows on the home screen; the style sheet reads this mark.
 const paintBackdrop = () => { document.getElementById('bg').dataset.backdrop = myBackdrop(); };

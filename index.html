@@ -80,6 +80,12 @@ const $ = id => document.getElementById(id);
 const main = $('main');
 let save = {day:1, stars:0, done:{}};
 try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+// Items already unlocked under the earlier, lower star counts stay unlocked.
+if (!save.economy) {
+  const before = {'hat:bunny': 3, 'hat:dino': 7, 'hat:chick': 10, 'hat:space': 16, 'dress:pink': 8, 'dress:green': 12, 'dress:purple': 20, 'apron:heart': 11, 'clip:bow': 5, 'clip:flower': 14};
+  save.owned = [...new Set([...(save.owned || []), ...Object.keys(before).filter(k => save.stars >= before[k])])];
+  save.economy = 2;
+}
 // Saves made before the friends were renamed keep their helper and outfits.
 const RENAMED = {elif: 'beyza', ali: 'yunus'};
 if (RENAMED[save.helper]) save.helper = RENAMED[save.helper];
@@ -128,7 +134,7 @@ function start() {
       <div class="stagehome">
         ${thought()}
         <button class="surprise" id="surprise" aria-label="Sürpriz kutular">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button>
-        <button class="gachabtn" id="gachabtn" aria-label="Hediye makinesi">${art('gachamachine')}${tokens() >= SPIN_COST ? '<i>!</i>' : ''}</button>
+        <button class="gachabtn" id="gachabtn" aria-label="Hediye makinesi">${art('gachamachine')}${tokens() >= SPIN_COST && !pulledToday() ? '<i>!</i>' : ''}</button>
         ${chefs('wave', '', 'beyza')}
         <p class="yum" id="yum" hidden></p>
         ${feast()}

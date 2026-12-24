@@ -3,12 +3,12 @@ const TASKS = [
   {id: 'cook', icon: 'soup', name: 'Bir yemek pişir', go: () => cuisines()},
   {id: 'cat', icon: 'cat', name: "Pamuk'u besle", go: () => catKitchen()},
   {id: 'beyza', icon: 'baklava', name: "Beyza'yı doyur", go: () => start()},
-  {id: 'harvest', icon: 'carrot', name: 'Bahçeden ürün topla', go: () => garden()},
+  {id: 'harvest', icon: 'carrot', name: 'Bahçeyle ilgilen', go: () => garden()},
   {id: 'art', icon: 'palette', name: 'Bir resim yap', go: () => games()},
   {id: 'wash', icon: 'sponge', name: 'Bulaşıkları yıka', go: () => washDishes(0)},
   {id: 'bath', icon: 'soap', name: "Pamuk'u yıka", go: () => bathCat()},
 ];
-const TASK_GEMS = 3;
+const TASK_GEMS = 2;
 // The same three tasks all day, a different set on other days.
 function todaysTasks() {
   let n = [...today()].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -27,7 +27,7 @@ function taskDone(id) {
 function tasks() {
   run = null;
   const done = tasksDone(), all = done.length === 3;
-  screen(`<h2>Günün görevleri</h2><div class="bubble">${all ? 'Hepsi tamam! 3 elmas kazandın.' : 'Üçünü de yap, 3 elmas kazan!'}</div>
+  screen(`<h2>Günün görevleri</h2><div class="bubble">${all ? 'Hepsi tamam! 2 elmas kazandın.' : 'Üçünü de yap, 2 elmas kazan!'}</div>
     <div class="tasks">${todaysTasks().map(t => `<button class="card task${done.includes(t.id) ? ' complete' : ''}" id="task-${t.id}"><b>${art(t.icon)}</b><span>${t.name}</span><i>${done.includes(t.id) ? '✓' : '›'}</i></button>`).join('')}</div>
     <button class="quiet" id="hub">Ana sayfa</button>`, 'party');
   todaysTasks().forEach(t => on('task-' + t.id, () => done.includes(t.id) ? oops($('task-' + t.id), 'Bunu yaptın, aferin!') : t.go()));

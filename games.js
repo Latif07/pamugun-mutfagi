@@ -70,7 +70,7 @@ function washDishes(done) {
     $('note').textContent = 'Tertemiz oldu!'; board.classList.add('clean'); sfx('chime'); say('Tertemiz oldu!');
     later(() => {
       if (done + 1 < DISHES_TO_WASH) return washDishes(done + 1);
-      count('washed'); earn(2); taskDone('wash'); reward(1, 'Mutfak tertemiz, eline sağlık!', () => washDishes(0));
+      count('washed'); earn(2); taskDone('wash'); reward(dailyStar('wash'), 'Mutfak tertemiz, eline sağlık!', () => washDishes(0));
     }, 1200);
   }
   // A rub counts each time the finger comes onto a stain, so both rubbing and tapping work.

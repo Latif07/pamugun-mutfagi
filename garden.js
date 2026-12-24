@@ -1,4 +1,4 @@
-// The garden: plant a seed, water it until it is ripe, then pick it. No waiting and nothing ever withers.
+// The garden: plant a seed and water it; it ripens the next day. Nothing ever withers.
 const CROPS = {tomato: 'Domates', pepper: 'Biber', strawberry: 'Çilek', carrot: 'Havuç', maize: 'Süt mısır', parsley: 'Maydanoz'};
 const PLOTS = 6, RIPE = 4;
 let seed = 'tomato';
@@ -23,9 +23,11 @@ function tend(i) {
   const next = plots(), plot = next[i];
   let message, sound = 'plop', picked = false;
   if (!plot) { next[i] = {crop: seed, stage: 1}; message = 'Bismillah, ektik! Şimdi sula.'; }
+  else if (plot.stage === RIPE - 1 && plot.day === today()) { message = 'Şimdi uyku zamanı. Yarın olgunlaşacak!'; sound = 'tap'; }
   else if (plot.stage < RIPE) {
-    next[i] = {...plot, stage: plot.stage + 1};
-    message = next[i].stage === RIPE ? 'Olgunlaştı! Toplamak için dokun.' : 'Büyüyor! Bir daha sula.';
+    next[i] = {...plot, stage: plot.stage + 1, day: today()};
+    message = next[i].stage === RIPE ? 'Olgunlaştı! Toplamak için dokun.' : next[i].stage === RIPE - 1 ? 'Yarın olgunlaşacak, yine gel!' : 'Büyüyor! Bir daha sula.';
+    taskDone('harvest');
     if (next[i].stage === RIPE) sound = 'chime';
   } else {
     next[i] = null; picked = true; save.harvest = (save.harvest || 0) + 1; message = 'Elhamdülillah, topladık!'; sound = 'yay';

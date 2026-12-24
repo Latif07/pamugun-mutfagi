@@ -7,14 +7,14 @@ const TREATS = [
   {icon: 'treatpudding', name: 'Kedili puding'},
   {icon: 'treatsticks', name: 'Renkli çubuklar'},
 ];
-const FREE_BOXES = 5, BOX_PRICE = 3;
+const FREE_BOXES = 1, BOX_PRICE = 10, MAX_BOXES = 3;
 const boxesOpened = () => save.boxes?.day === today() ? save.boxes.opened : 0;
 const freeBoxes = () => Math.max(0, FREE_BOXES - boxesOpened());
 
 function surpriseBoxes() {
   run = null;
   const free = freeBoxes();
-  screen(`<h2>Sürpriz kutular</h2><div class="bubble">${free ? 'Bir kutu seç bakalım!' : `Bir kutu 3 altın. Hangisi?`}</div>
+  screen(`<h2>Sürpriz kutular</h2><div class="bubble">${boxesOpened() >= MAX_BOXES ? 'Kutular bitti. Yarın yenileri gelecek!' : free ? 'Bir kutu seç bakalım!' : 'Bir kutu 10 altın. Hangisi?'}</div>
     <div class="boxes">${['boxred', 'boxblue', 'boxmint'].map((box, i) => `<button class="giftbox" id="box${i}" aria-label="Kutu">${art(box)}</button>`).join('')}</div>
     <p class="basket-count">${free ? `${art('gift')} <b>${free}</b>` : `${art('coin')} <b>${coins()}</b>`}</p>
     <button class="quiet" id="hub">Ana sayfa</button>`, 'party');
@@ -22,6 +22,7 @@ function surpriseBoxes() {
   let picked = false;
   [0, 1, 2].forEach(i => on('box' + i, () => {
     if (picked) return;
+    if (boxesOpened() >= MAX_BOXES) return oops($('box' + i), 'Kutular bitti. Yarın yenileri gelecek!', 'gift');
     if (!freeBoxes()) {
       if (coins() < BOX_PRICE) return oops($('box' + i), 'Altın lazım: yemek yap ya da sipariş götür!', 'coin');
       save.coins = coins() - BOX_PRICE;

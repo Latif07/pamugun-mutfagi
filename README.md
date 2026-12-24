@@ -12,9 +12,10 @@
 - **Okumayı bilmeyenler için:** Anne-Baba Köşesi'nden **Seslendirme** açılırsa ekranlar okunur ve dokunulan düğme adını söyler (başlangıçta kapalı; üstteki tekrar dinle düğmesi her zaman okur); karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
 - **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
 - **Ana ekran:** gezinen kediler, Beyza'nın yemek fikri balonu (dokununca o yemeğe gider) ve oyun için yazılmış fon müziği (kapatılabilir).
-- **Sürpriz kutular** (Beyza’nın sağ üstündeki kutu): içinden altı farklı yiyecekten biri çıkar; Beyza'ya verilir ya da sofraya konur. Günde 5 kutu bedava, sonrası 3 oyun altını.
+- **Sürpriz kutular** (Beyza’nın sağ üstündeki kutu): içinden altı farklı yiyecekten biri çıkar; Beyza'ya verilir ya da sofraya konur. Günde 1 kutu bedava, 2 kutu daha 10’ar altın.
 - **Dükkan:** simgeli sekmeler (popüler, elmaslık, kıyafet, evcil hayvan, duvar kâğıdı, sofra, yiyecek); oyun altını ve elmasla alınır, gerçek para yoktur.
 - **Hediye makinesi:** Beyza'ya ya da komşuya yemek verince kazanılan jetonla kıyafet, hayvan, altın ya da elmas çıkar.
+- **Yarın yine gel:** altın günde en çok 20, jeton günde en çok 3; hediye makinesi günde bir kez 5 jetonla döner; bahçe ertesi gün olgunlaşır; çarkı çevirilen her 7. günde büyük hediye. Gün atlamak hiçbir şeyi silmez.
 - **Süsle** (sofradaki palet düğmesi): yedi arka plan, sofra şekli, örtü ve üstündeki yemekler.
 - **Sofram:** sofrada yalnız pişirilen yemekler durur; Beyza'ya dokunarak ya da sürükleyerek verilir, yenen tabak kalkar. Sofranın şekli, örtüsü ve üstündeki yemekler değiştirilebilir.
 - **Atölye:** kurabiyeye şekil verip süsleme, pankek ve krep yapıp üstünü donatma, meyve parçalarıyla serbest resim.
