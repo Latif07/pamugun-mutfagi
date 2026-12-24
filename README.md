@@ -16,6 +16,7 @@
 - **Atölye:** kurabiyeye şekil verip süsleme, pankek ve krep yapıp üstünü donatma, meyve parçalarıyla serbest resim.
 - **Bahçe:** tohum ekilir, sulanır, olgunlaşınca toplanır (bekleme yok, hiçbir şey solmaz).
 - **Albümüm:** atölyede yapılan kurabiye, krep ve meyve resimleri cihazda saklanır.
+- **Oyunlar:** eş bulma, dört resimlik boyama (Albüm'e kaydedilir) ve bulaşık yıkama.
 - **Paket Servis:** sipariş götürerek ve yemek yaparak oyun içi altın kazanılır, altınla eve yemek söylenir (gerçek para yok).
 - **Dekor ve eşleştirme oyunu.**
 - **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.

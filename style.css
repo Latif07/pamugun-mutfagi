@@ -330,3 +330,15 @@ span.placed{display:block}
 .side{gap:.25rem}
 @media (orientation:landscape) and (max-height:900px){.plots{width:min(100%,19rem);gap:.4rem}.menu{min-height:2.7rem}.side{gap:.15rem}}
 @media (max-height:780px){.menu{min-height:3.2rem}.menu b .art{width:2.05rem;height:2.05rem}}
+/* colouring and washing up */
+.easel{width:min(100%,21rem);background:#fff;border:6px solid #a9683f;border-radius:1rem;box-shadow:0 8px 16px #0004;line-height:0}
+.colouring{width:100%;height:auto;border-radius:.6rem}
+.thumb .colouring{display:block}
+.swatch{width:2.9rem;height:2.9rem;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 0 #0003}
+.swatch.used{outline:5px solid #6a3524;transform:scale(1.12)}
+.board.sinkplate.clean::before{box-shadow:0 0 0 10px #ffd45c,0 8px 16px #0004}
+.stain{position:absolute;width:24%;height:21%;border:0;padding:0;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;transform:translate(-50%,-50%)}
+.stain:active{transform:translate(-50%,-50%) scale(.95)}
+.stain[hidden]{display:none}
+@media (orientation:landscape) and (max-height:900px){.easel{width:min(100%,19rem)}.swatch{width:2.75rem;height:2.75rem}main:has(.easel){gap:.3rem;padding-top:.3rem}main:has(.easel) h2{font-size:1.2rem}}
+.tray:has(.swatch){max-width:19rem}@media (orientation:landscape) and (max-height:900px){.tray:has(.swatch){max-width:32rem}}

@@ -189,6 +189,8 @@ const ART = {
   sprout: line('M50 54V34', '#3f9d3a', 5) + oval(39, 32, 12, 7, g('green'), 28) + oval(61, 32, 12, 7, g('green'), -28),
   bush: line('M50 54V20', '#3f9d3a', 5) + [[36, 42, 30], [64, 42, -30], [35, 26, 30], [65, 26, -30]].map(([x, y, a]) => oval(x, y, 14, 8, g('green'), a)).join('') + oval(50, 16, 9, 11, g('green')),
   album: shape('M16 12h60q8 0 8 8v60q0 8-8 8H16z', g('pink')) + line('M28 12v76', '#c23a6e', 4) + shape('M38 28h36v36H38z', g('white')) + dot(56, 47, 10, g('yellow')) + dot(52, 45, 1.8, INK) + dot(60, 45, 1.8, INK) + line('M51 50q5 5 10 0', INK, 2),
+  palette: shape('M50 12c-26 0-42 17-42 38s18 38 40 38q14 0 9-12q-3-10 10-10h10q15 0 15-18c0-22-18-36-42-36z', g('bread')) + dot(30, 36, 8, g('red')) + dot(52, 28, 8, g('yellow')) + dot(72, 40, 8, g('blue')) + dot(28, 60, 8, g('green')),
+  sponge: shape('M16 38q34-10 68 0v34q-34 10-68 0z', g('yellow')) + shape('M16 38q34-10 68 0v11q-34 10-68 0z', g('green')) + dot(34, 66, 3, '#e0a100') + dot(58, 64, 4, '#e0a100') + dot(72, 70, 2.5, '#e0a100') + dot(80, 20, 7, g('white')) + dot(68, 12, 4, g('white')),
 };
 
 function art(key, size = '1em') {
