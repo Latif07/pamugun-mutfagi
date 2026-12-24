@@ -19,6 +19,8 @@
 - **Oyunlar:** eş bulma, dört resimlik boyama (Albüm'e kaydedilir) ve bulaşık yıkama.
 - **Günün görevleri** (Çark ekranında): her gün üç küçük görev, hepsi yapılınca 3 elmas.
 - **Pamuk'a banyo** (kedi ekranında): sabunla, durula, kurula.
+- **Kaç tane?** (Oyunlar'da): sayma oyunu; Anne-Baba Köşesi'nde Zor seçilirse 10'a kadar.
+- **Rozetlerim** (Albümüm'de): sekiz rozet, yapılanlara göre dolar.
 - **Paket Servis:** sipariş götürerek ve yemek yaparak oyun içi altın kazanılır, altınla eve yemek söylenir (gerçek para yok).
 - **Dekor ve eşleştirme oyunu.**
 - **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.

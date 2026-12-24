@@ -66,7 +66,7 @@ function bathCat(stage = 0) {
 function bathed() {
   const first = save.bathed !== today();
   if (first) { save.bathed = today(); save.stars += 1; store(); }
-  taskDone('bath');
+  count('baths'); taskDone('bath');
   screen(`<h2>Pamuk mis gibi oldu!</h2><div class="friends"><span class="pet bob">${art('cat', '100%')}</span></div>
     <div class="bubble">Mırr... Temizlik ne güzel!</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
   sfx('meow'); confetti(30); on('hub', start);

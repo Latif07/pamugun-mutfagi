@@ -2,8 +2,8 @@
 function games() {
   run = null;
   const card = (id, icon, name) => `<button class="card" id="${id}"><b>${art(icon)}</b>${name}</button>`;
-  screen(`<h2>Oyunlar</h2><div class="grid">${card('g-pairs', 'cards', 'Eşini bul')}${card('g-color', 'palette', 'Boyama')}${card('g-wash', 'sponge', 'Bulaşık')}</div>`, 'party');
-  on('g-pairs', pairs); on('g-color', colouringPages); on('g-wash', () => washDishes(0));
+  screen(`<h2>Oyunlar</h2><div class="grid">${card('g-pairs', 'cards', 'Eşini bul')}${card('g-color', 'palette', 'Boyama')}${card('g-wash', 'sponge', 'Bulaşık')}${card('g-count', 'strawberry', 'Kaç tane?')}</div>`, 'party');
+  on('g-pairs', pairs); on('g-color', colouringPages); on('g-wash', () => washDishes(0)); on('g-count', () => countGame());
 }
 
 // ---------- Colouring: tap a colour, then tap a part of the picture ----------
@@ -70,7 +70,7 @@ function washDishes(done) {
     $('note').textContent = 'Tertemiz oldu!'; board.classList.add('clean'); sfx('chime'); say('Tertemiz oldu!');
     later(() => {
       if (done + 1 < DISHES_TO_WASH) return washDishes(done + 1);
-      earn(2); taskDone('wash'); reward(1, 'Mutfak tertemiz, eline sağlık!', () => washDishes(0));
+      count('washed'); earn(2); taskDone('wash'); reward(1, 'Mutfak tertemiz, eline sağlık!', () => washDishes(0));
     }, 1200);
   }
   // A rub counts each time the finger comes onto a stain, so both rubbing and tapping work.

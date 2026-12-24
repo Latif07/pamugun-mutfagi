@@ -10,11 +10,13 @@ const pictureHtml = ({base, pieces, page, fills}) => page !== undefined ? colour
 function openAlbum() {
   run = null;
   if (!album().length) {
-    screen(`<h2>Albümüm</h2><div class="bubble">Albümün boş. Atölyede ya da boyamada bir şey yap!</div><button class="big" id="to-workshop">Atölyeye git</button>`, 'party');
+    screen(`<h2>Albümüm</h2><div class="bubble">Albümün boş. Atölyede ya da boyamada bir şey yap!</div><button class="big" id="to-workshop">Atölyeye git</button><button class="big alt" id="badges">${art('crown')} Rozetlerim</button>`, 'party');
+    on('badges', badges);
     return on('to-workshop', workshop);
   }
-  screen(`<h2>Albümüm</h2><div class="pictures">${album().map((p, i) => `<button class="thumb" id="pic${i}" aria-label="Resim">${pictureHtml(p)}</button>`).join('')}</div>`, 'party');
+  screen(`<h2>Albümüm</h2><button class="big alt" id="badges">${art('crown')} Rozetlerim</button><div class="pictures">${album().map((p, i) => `<button class="thumb" id="pic${i}" aria-label="Resim">${pictureHtml(p)}</button>`).join('')}</div>`, 'party');
   album().forEach((p, i) => on('pic' + i, () => showPicture(i)));
+  on('badges', badges);
 }
 function showPicture(i) {
   screen(`<h2>Albümüm</h2><div class="bigpicture">${pictureHtml(album()[i])}</div>
