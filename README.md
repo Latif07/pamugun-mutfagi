@@ -17,6 +17,7 @@
 - **Hediye makinesi:** Beyza'ya ya da komşuya yemek verince kazanılan jetonla kıyafet, hayvan, altın ya da elmas çıkar.
 - **Yarın yine gel:** altın günde en çok 20, jeton günde en çok 3; hediye makinesi günde bir kez 5 jetonla döner; bahçe ertesi gün olgunlaşır; çarkı çevirilen her 7. günde büyük hediye. Gün atlamak hiçbir şeyi silmez.
 - **Evcil hayvan:** Pamuk, Fındık (tavşan), Limon (civciv), Bulut (kuzu), Boncuk (kuş), Buz (penguen), Bambu (panda), Pofuduk (koala), Tosbik (kaplumbağa); oyun altını ya da elmasla alınır, şapka ve elbise giydirilir, her biri kendi yiyeceğini yer.
+- **İsimler** (dükkân ve besleme ekranı): Beyza, aile ve evcil hayvanların adı değiştirilir; boş bırakılırsa ilk adı döner.
 - **Süsle** (sofradaki palet düğmesi): yedi arka plan, sofra şekli, örtü ve üstündeki yemekler.
 - **Sofram:** sofrada yalnız pişirilen yemekler durur; Beyza'ya dokunarak ya da sürükleyerek verilir, yenen tabak kalkar. Sofranın şekli, örtüsü ve üstündeki yemekler değiştirilebilir.
 - **Atölye:** kurabiyeye şekil verip süsleme, pankek ve krep yapıp üstünü donatma, meyve parçalarıyla serbest resim.

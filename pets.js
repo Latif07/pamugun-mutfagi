@@ -29,9 +29,6 @@ const PET_WEAR = {
 const petWearing = slot => save.petWear?.[slot];
 const petPicture = (size = '1em', pet = myPet(), wear = ['body', 'head'].map(petWearing)) =>
   art(PETS[pet].art, size).replace(/<\/svg>$/, () => wear.filter(id => PET_WEAR[id]).map(id => PET_WEAR[id].draw(PETS[pet])).join('') + '</svg>');
-// Texts are written about Pamuk; another pet takes over the name. Things named after Pamuk keep it.
-const petWords = text => myPet() === 'cat' ? text : text.replace(/Pamuk('un|'u)?(?! kapüşonu| minderi| hood| cushion)/g,
-  (m, end) => end === "'u" ? PETS[myPet()].acc : end === "'un" ? PETS[myPet()].gen : PETS[myPet()].name);
 function petVoice() {
   if (myPet() === 'cat') return sfx('meow');
   const high = {bunny: 700, chick: 1500, lamb: 380, bird: 1800, penguin: 520, panda: 300, koala: 340, turtle: 440}[myPet()];

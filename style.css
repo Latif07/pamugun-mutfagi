@@ -446,3 +446,7 @@ div.prize{animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}div.prize .swatchbox{w
 .card[id^=s].used{border-color:#16a394;background:#d9fff7}
 .spread span[class^=side-]{display:contents}
 .card[id^=s].used{border-color:#16a394;background:#d9fff7}
+.namelist{display:flex;flex-direction:column;gap:.5rem;width:min(100%,22rem)}
+.namerow{display:flex;align-items:center;gap:.6rem}
+.namerow>span{width:3.6rem;height:3.6rem;flex:none;display:block}.namerow .kid,.namerow .art{width:100%;height:100%}
+.namerow input.name{flex:1;min-width:0;width:auto}

@@ -46,6 +46,7 @@
 <script src="table.js"></script>
 <script src="surprise.js"></script>
 <script src="pets.js"></script>
+<script src="names.js"></script>
 <script src="shop.js"></script>
 <script>
 const DISHES = [
@@ -98,7 +99,7 @@ function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catc
 function say(text, asked) {
   try {
     speechSynthesis.cancel();
-    if (!save.mute && (save.voice || asked)) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(trSpeech(text)), {lang: isEnglish() ? 'en-GB' : 'tr-TR', rate:.9}));
+    if (!save.mute && (save.voice || asked)) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(nameWords(trSpeech(text))), {lang: isEnglish() ? 'en-GB' : 'tr-TR', rate:.9}));
   } catch (e) {}
 }
 function later(fn, ms) { pending = setTimeout(fn, ms); }
@@ -107,7 +108,7 @@ function screen(html, place = 'home') {
   $('day').innerHTML = `${art('moon')} Sofra ${save.day}`;
   $('stars').innerHTML = `${art('star')} ${save.stars} ${art('gem')} ${save.gems || 0}`;
   document.documentElement.lang = isEnglish() ? 'en-GB' : 'tr';
-  document.title = "Beyza's Kitchen";
+  document.title = nameWords("Beyza's Kitchen");
   ART.beyza = kid('beyza');
   main.innerHTML = html;
   showStrollers(false);
@@ -297,7 +298,7 @@ on('home', () => {
   armed = 0; homeIcon(); start();
 });
 muteIcon(); homeIcon();
-loadPeople(); paintBackdrop();
+loadPeople(); applyNames(); paintBackdrop();
 start();
 </script>
 </body>

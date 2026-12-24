@@ -44,9 +44,9 @@ function shop(tab = 'popular', message = 'Ne alalım?') {
     <div class="shoptabs">${SHOP_TABS.map(([id, icon, name]) => `<button class="shoptab${id === tab ? ' used' : ''}" id="tab-${id}" aria-label="${name}">${art(icon)}</button>`).join('')}</div>
     <div class="bubble" id="note">${message}</div>
     <div class="shelf">${shelf.map((g, i) => `<button class="card ware${!g.each && g.active() ? ' used' : ''}" id="g${i}" aria-label="${g.name}"><b>${g.pic}</b><small>${g.owned() ? (g.active() ? '✓' : '') : priceTag(g.price)}</small></button>`).join('')}</div>
-    <div class="actions"><button class="quiet" id="people">Kişiler ve görünüş</button><button class="quiet" id="kitchenlook">Mutfak süsü</button></div>`, 'home');
+    <div class="actions"><button class="quiet" id="people">Kişiler ve görünüş</button><button class="quiet" id="kitchenlook">Mutfak süsü</button><button class="quiet" id="rename">İsimleri değiştir</button></div>`, 'home');
   SHOP_TABS.forEach(([id]) => on('tab-' + id, () => shop(id)));
-  on('people', () => closet()); on('kitchenlook', () => kitchen());
+  on('people', () => closet()); on('rename', namesScreen); on('kitchenlook', () => kitchen());
   let asked = -1;
   shelf.forEach((g, i) => on('g' + i, () => {
     if (!g.owned()) {

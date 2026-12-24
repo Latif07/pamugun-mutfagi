@@ -23,8 +23,8 @@ const petMenu = () => PET_DISHES[myPet()] || CAT_DISHES;
 function catKitchen() {
   run = null;
   screen(`<h2>Pamuk ne yesin?</h2><div class="friends"><button class="pet bob" aria-label="${PETS[myPet()].acc} sev">${petPicture('100%')}</button></div>
-    <div class="grid">${petMenu().map(d => `<button class="card" id="cat-${d.id}"><b>${art(d.icon || d.id)}</b>${d.name}</button>`).join('')}</div><button class="big alt" id="bath">${art('soap')} Pamuk'u yıka</button><button class="quiet" id="swap">Hayvanımı değiştir</button>`, 'cook');
-  on('bath', () => bathCat()); on('swap', () => shop('pets'));
+    <div class="grid">${petMenu().map(d => `<button class="card" id="cat-${d.id}"><b>${art(d.icon || d.id)}</b>${d.name}</button>`).join('')}</div><button class="big alt" id="bath">${art('soap')} Pamuk'u yıka</button><button class="quiet" id="swap">Hayvanımı değiştir</button><button class="quiet" id="rename">İsim değiştir</button>`, 'cook');
+  on('bath', () => bathCat()); on('swap', () => shop('pets')); on('rename', namesScreen);
   petMenu().forEach(d => on('cat-' + d.id, () => catStep(d, 0)));
 }
 function catStep(dish, i) {

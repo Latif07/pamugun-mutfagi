@@ -71,6 +71,7 @@ Object.assign(EN, {"Tavşan": "Bunny", "Civciv": "Chick", "Kuzu": "Lamb", "Muhab
 Object.assign(EN, {"Kumbara bugünlük doldu. Yarın yine altın var!": "The piggy bank is full for today. More coins tomorrow!", "Kutular bitti. Yarın yenileri gelecek!": "No more boxes. New ones tomorrow!", "Bir kutu 10 altın. Hangisi?": "A box costs 10 coins. Which one?", "5 altın": "5 coins", "1 elmas": "1 gem", "Makine uyuyor. Yarın yine çevir!": "The machine is asleep. Try again tomorrow!", "Beş jetonla çevir!": "Turn it with five tokens!", "Yedi günde büyük hediye": "A big gift every seven days", "Şimdi uyku zamanı. Yarın olgunlaşacak!": "Bedtime now. It will be ripe tomorrow!", "Yarın olgunlaşacak, yine gel!": "Ripe tomorrow. Come back!", "Bahçeyle ilgilen": "Look after the garden", "Hepsi tamam! 2 elmas kazandın.": "All done! You won 2 gems.", "Üçünü de yap, 2 elmas kazan!": "Do all three and win 2 gems!"});
 Object.assign(EN, {"Hayvanımı değiştir": "Change my pet", "Bu ona zarar verir!": "That is bad for them!", "Mmm... Çok güzelmiş! Yarın yine acıkırım.": "Mmm... That was lovely! I'll be hungry again tomorrow.", "Mmm... Temizlik ne güzel!": "Mmm... It is lovely to be clean!", "Pati kurdelesi": "Pet bow", "Parti şapkası": "Party hat", "Pati çiçeği": "Pet flower", "Pati tacı": "Pet crown", "Pati gözlüğü": "Pet glasses", "Pati atkısı": "Pet scarf", "Pembe pati elbisesi": "Pink pet dress", "Mavi pati elbisesi": "Blue pet dress", "Bayramlık pati elbisesi": "Eid pet dress", "Havuç tabağı": "Carrot plate", "Yeşillik tabağı": "Greens plate", "Mısır tabağı": "Corn plate", "Yem tabağı": "Seed plate", "Havuç koyalım": "Let's add carrot", "Biraz maydanoz": "Some parsley", "Taze yeşillik koyalım": "Let's add fresh greens", "Azıcık elma": "A little apple", "Mısır koyalım": "Let's add corn", "Ufalanmış mısır koyalım": "Let's add crushed corn", "Mısır": "Corn", "Elma": "Apple"});
 Object.assign(EN, {"Penguen": "Penguin", "Vak vak!": "Quack!", "Hımm!": "Hmm!", "Tıp tıp!": "Tap tap!", "Yaprak tabağı": "Leaf plate", "Taze yaprak koyalım": "Let's add fresh leaves", "Salata tabağı": "Salad plate", "Biraz domates": "A little tomato", "Yeşillik": "Greens", "Sofra hazır": "Table is ready", "Meyve": "Fruit", "Peynir": "Cheese", "Ceviz": "Walnut", "Süt": "Milk"});
+Object.assign(EN, {"İsimler": "Names", "İstediğin ismi yaz, sonra kaydet.": "Type the name you like, then save.", "Kaydet": "Save", "İsimleri değiştir": "Change names", "İsim değiştir": "Change a name"});
 const EN_PATTERNS = [
   [/^Yedinci gün hediyesi: (.+)!$/, (m, gift) => `Your seventh day gift: ${english(gift)}!`],
   [/^Çevir (\d+)$/, 'Turn $1'],
@@ -105,14 +106,22 @@ const tr = text => isEnglish() ? english(text) : text;
 // A spoken line can be several texts joined with full stops.
 const trSpeech = text => !isEnglish() ? text : (EN[text] ?? text.split(/(?<=[.!?:])\.? +|\. /).map(english).join('. '));
 
+// What was last written into each text node, so that a chosen name is put in only once.
+const written = new WeakMap();
 function translateTree(root) {
-  if (root.nodeType === 3) { const out = petWords(isEnglish() ? english(root.data) : root.data); if (out !== root.data) root.data = out; return; }
+  if (root.nodeType === 3) {
+    if (written.get(root) === root.data) return;
+    const out = nameWords(isEnglish() ? english(root.data) : root.data);
+    written.set(root, out);
+    if (out !== root.data) root.data = out;
+    return;
+  }
   if (root.nodeType !== 1) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) translateTree(node);
 }
 new MutationObserver(changes => {
   // The game may still be loading.
-  if (typeof save === 'undefined' || typeof myPet !== 'function' || (!isEnglish() && myPet() === 'cat')) return;
+  if (typeof save === 'undefined' || typeof nameWords !== 'function' || (!isEnglish() && !renamed())) return;
   changes.forEach(change => change.type === 'characterData' ? translateTree(change.target) : change.addedNodes.forEach(translateTree));
 }).observe(document.body, {childList: true, subtree: true, characterData: true});
