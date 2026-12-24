@@ -1,7 +1,7 @@
 // Chibi cooking friends: a big round head on a tiny body, built from parts so the arms can move.
 // kid(who, pose), poses: hold, stir, eat, wave, tired.
 const PEOPLE = {
-  beyza: {style: 'girl', name: 'Beyza', skin: '#fff0e4', top: 'teal', apron: 'cream', legs: null, shoes: 'red'},
+  beyza: {style: 'girl', name: 'Beyza', skin: '#fff0e4', top: 'yellow', apron: 'cream', legs: null, shoes: 'red'},
   yunus: {style: 'boy', name: 'Yunus', skin: '#e2ab7e', top: 'yellow', apron: 'red', legs: 'blue', shoes: 'brown'},
   baba: {style: 'man', name: 'Baba', skin: '#f2c49c', top: 'blue', apron: 'green', legs: 'dark', shoes: 'brown'},
   anne: {style: 'woman', name: 'Anne', skin: '#ffd9bd', top: 'purple', apron: 'pink', legs: null, shoes: 'brown'},
@@ -27,6 +27,13 @@ const KID_INK = '#9a5f48';
 const HAIR = {hair: ['#b7805a', '#8a553a'], dark: ['#6d5a72', '#4c3c52'], blonde: ['#f8d27c', '#cf9a3c'], ginger: ['#f09a64', '#c0663a']};
 const kidEye = (x, y, rx, ry) => `<g stroke="none">${oval(x, y, rx, ry, '#5a3028')}${dot(x - rx * .3, y - ry * .4, rx * .3, '#fff')}</g>`;
 
+// Beyza's fluffy cat-eared hood: a soft ring around the face and fringe, drawn at the size of the big head.
+const PLUSH_RING = 'M50-4C86-4 98 20 98 45C98 68 82 80 50 80S2 68 2 45C2 20 14-4 50-4zM50 9C27 9 16 27 16 46C16 65 29 75 50 75S84 65 84 46C84 27 73 9 50 9z';
+const plushEar = (x, side) => `<path d="M${x - 14 * side} 4Q${x - 12 * side}-22 ${x - 2 * side}-20Q${x + 12 * side}-14 ${x + 15 * side} 12z" fill="#fff8ee"/><path d="M${x - 8 * side} 1Q${x - 7 * side}-14 ${x - side}-12Q${x + 7 * side}-8 ${x + 9 * side} 7z" fill="#ffc4cc" stroke="none"/>`;
+HOODS.plush = plushEar(22, 1) + plushEar(78, -1) + `<path d="M50-4C86-4 98 20 98 45C98 68 82 80 50 80S2 68 2 45C2 20 14-4 50-4z" fill="#fff8ee"/>`;
+HOOD_FRONT.plush = `<path fill-rule="evenodd" fill="#fff8ee" d="${PLUSH_RING}"/>` + shine(24, 12, 9, 4.500, -38, .9) +
+  `<g stroke="none">${oval(12, 62, 3.500, 3, '#ffdfc2')}${oval(88, 62, 3.500, 3, '#ffdfc2')}</g>` + shape('M76 14q8-7 13 0q-2 9-13 0zM76 14q-8 5-2 12q9 0 2-12z', '#ffb3c4') + dot(76, 14, 2.800, '#ff8fa8');
+
 function kid(who, pose = 'hold') {
   const {style} = PEOPLE[who];
   // Everyone wears what the player picked; wardrobes are only read once the game has started.
@@ -36,7 +43,7 @@ function kid(who, pose = 'hold') {
   const [tone, toneLine] = HAIR[pick('hair')] || HAIR.hair;
   const locks = body => `<g stroke="${toneLine}">${body}</g>`;
   // Hoods are drawn around the wider head.
-  const roomy = part => part && `<g transform="translate(50 46) scale(1.11 1.08) translate(-50 -44)">${part}</g>`;
+  const roomy = part => part && (pick('hat') === 'plush' ? part : `<g transform="translate(50 46) scale(1.11 1.08) translate(-50 -44)">${part}</g>`);
   const hood = roomy(HOODS[pick('hat')]);
   const limb = (d, w = 6.5) => line(d, KID_INK, w + 3) + line(d, g(p.top), w);
   const hand = (x, y) => dot(x, y, 4.4, p.skin);
@@ -109,7 +116,10 @@ Object.entries(SKINS).forEach(([k, c]) => { ART['skin-' + k] = dot(50, 52, 34, c
 ['hair', 'dark', 'blonde', 'ginger'].forEach(k => { ART['hair-' + k] = oval(50, 54, 32, 32, '#ffe0c8') + shape('M16 54q-4-40 34-40t34 40q-7-2-10-13q-22 10-48 0q-2 9-10 13z', g(k)); });
 ART['glasses-none'] = eye(34, 52, 9) + eye(66, 52, 9);
 ART['glasses-round'] = `<g fill="none" stroke="#3b4a8c" stroke-width="6"><circle cx="30" cy="52" r="18"/><circle cx="70" cy="52" r="18"/><path d="M48 50q2-3 4 0"/></g>`;
-Object.keys(HOODS).forEach(k => { ART['hat-' + k] = `<g transform="translate(-2 10) scale(1.04)">${HOODS[k]}${oval(50, 44, 24, 22, '#ffe0c8')}${kidEye(41, 46, 2.6, 3.4)}${kidEye(59, 46, 2.6, 3.4)}${HOOD_FRONT[k] || ''}</g>`; });
+Object.keys(HOODS).forEach(k => { ART['hat-' + k] = `<g transform="${k === 'plush' ? 'translate(10 20) scale(.8)' : 'translate(-2 10) scale(1.04)'}">${HOODS[k]}${oval(50, 44, 24, 22, '#ffe0c8')}${kidEye(41, 46, 2.6, 3.4)}${kidEye(59, 46, 2.6, 3.4)}${HOOD_FRONT[k] || ''}</g>`; });
+
+// Its wardrobe picture needs a face that fills the wider opening.
+ART['hat-plush'] = `<g transform="translate(10 18) scale(.8)">${HOODS.plush}${oval(50, 46, 34, 29, '#ffe0c8')}${kidEye(37, 50, 3.500, 4.500)}${kidEye(63, 50, 3.500, 4.500)}${HOOD_FRONT.plush}</g>`;
 
 // A kid drawing sized by its container.
 const figure = (who, pose) => `<svg class="art kid ${who}" viewBox="0 0 100 100" stroke="${KID_INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kid(who, pose)}</svg>`;

@@ -1,6 +1,7 @@
 // Wardrobes for all three friends and the daily wheel. Stars unlock by total; diamonds are only won in the game and spent here.
 const TABS = [['hat', 'Başlık'], ['top', 'Kıyafet'], ['apron', 'Önlük'], ['clip', 'Toka'], ['look', 'Görünüş']];
 const WARDROBE = [
+  {slot: 'hat', id: 'plush', name: 'Pamuk kapüşonu'},
   {slot: 'hat', id: 'chef', name: 'Aşçı şapkası'},
   {slot: 'hat', id: 'scarf', name: 'Başörtüsü', only: ['girl', 'woman']},
   {slot: 'hat', id: 'bunny', name: 'Tavşan başlığı', stars: 3},
@@ -38,7 +39,7 @@ const WARDROBE = [
   {slot: 'glasses', id: 'round', name: 'Gözlüklü', tab: 'look'},
 ];
 const DEFAULTS = {
-  beyza: {hat: 'chef', dress: 'teal', apron: 'tulip', clip: 'dot', skin: 'light', hair: 'hair', glasses: 'none'},
+  beyza: {hat: 'plush', dress: 'yellow', apron: 'tulip', clip: 'dot', skin: 'light', hair: 'hair', glasses: 'none'},
   yunus: {hat: 'chef', dress: 'yellow', apron: 'plain', skin: 'tan', hair: 'dark', glasses: 'none'},
   anne: {hat: 'chef', dress: 'purple', apron: 'plain', skin: 'light', hair: 'dark', glasses: 'none'},
   baba: {hat: 'chef', dress: 'blue', apron: 'plain', skin: 'peach', hair: 'dark', glasses: 'none'},

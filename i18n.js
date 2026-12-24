@@ -64,6 +64,7 @@ Object.assign(EN, {"Pamuk'un banyosu": "Pamuk's bath", "Pamuk'u yıka": "Wash Pa
 Object.assign(EN, {"Rozetlerim": "My badges", "İlk yemek": "First dish", "Usta aşçı": "Master chef", "Bahçıvan": "Gardener", "Ressam": "Artist", "Tertemiz": "Squeaky clean", "Pamuk'un dostu": "Pamuk's friend", "Cömert": "Generous", "Sayı ustası": "Number star", "Kaç tane?": "How many?", "Say bakalım, kaç tane var?": "Count them: how many are there?", "Say": "Count", "Bir daha sayalım!": "Let's count again!", "Aferin, doğru!": "Well done, that's right!", "Ne güzel saydın!": "Great counting!"});
 Object.assign(EN, {"Sofra boş. Yemek yap!": "The table is empty. Cook something!", "Sofrayı değiştir": "Change the table", "Sofraya koy": "Put it on the table", "Sofram": "My table", "Yemeklerim": "My dishes", "Sofra doldu!": "The table is full!", "Yuvarlak": "Round", "Köşeli": "Square", "Yıldızlı": "Starry", "Kırmızı kareli": "Red check", "Pembe puantiyeli": "Pink dots", "Mavi çizgili": "Blue stripes", "Ahşap": "Wood"});
 Object.assign(EN, {"Süsle": "Decorate", "Arka plan": "Background", "Sofra": "Table", "Gökyüzü": "Sky", "Nane": "Mint", "Lila": "Lilac", "Yıldızlı gece": "Starry night", "Çimenlik": "Meadow"});
+Object.assign(EN, {"Pamuk kapüşonu": "Pamuk hood"});
 const EN_PATTERNS = [
   [/^(.+) bunu istiyor:$/, (m, who) => `${english(who)} would like this:`],
   [/^(.+) teşekkür etti\. 5 altın kazandın!$/, (m, who) => `${english(who)} said thank you. You earned 5 coins!`],
