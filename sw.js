@@ -1,7 +1,7 @@
 // Network first, so an update shows as soon as the tablet is online; the saved copy answers when it is not.
 const CACHE = 'beyzas-kitchen';
 const FILES = ['./', 'index.html', 'style.css', 'fonts.css', 'manifest.webmanifest',
-  'art.js', 'i18n.js', 'kids.js', 'fx.js', 'modes.js', 'life.js', 'closet.js', 'play.js', 'touch.js', 'offline.js', 'music.js', 'friends.js', 'delivery.js', 'feed.js', 'people.js', 'studio.js', 'garden.js', 'album.js', 'games.js', 'chores.js', 'badges.js', 'table.js', 'surprise.js',
+  'art.js', 'i18n.js', 'kids.js', 'fx.js', 'modes.js', 'life.js', 'closet.js', 'play.js', 'touch.js', 'offline.js', 'music.js', 'friends.js', 'delivery.js', 'feed.js', 'people.js', 'studio.js', 'garden.js', 'album.js', 'games.js', 'chores.js', 'badges.js', 'table.js', 'surprise.js', 'shop.js',
   'fonts/baloo-2-latin-600-normal.woff2', 'fonts/baloo-2-latin-800-normal.woff2',
   'fonts/baloo-2-latin-ext-600-normal.woff2', 'fonts/baloo-2-latin-ext-800-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];

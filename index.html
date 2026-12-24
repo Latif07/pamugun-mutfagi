@@ -45,6 +45,7 @@
 <script src="badges.js"></script>
 <script src="table.js"></script>
 <script src="surprise.js"></script>
+<script src="shop.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -123,22 +124,24 @@ function start() {
   const place = p => item('pl-' + p.id, p.icon, p.name);
   screen(`<h1 translate="no"><em>Beyza's</em> Kitchen</h1>
     <div class="hub">
-      <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'stall', 'Bakkal')}${item('paket', 'scooter', 'Paket', '', coins())}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}${item('garden', 'carrot', 'Bahçe')}</nav>
+      <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'basket', 'Bakkal')}${item('paket', 'scooter', 'Paket', '', coins())}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}${item('garden', 'carrot', 'Bahçe')}</nav>
       <div class="stagehome">
         ${thought()}
+        <button class="surprise" id="surprise" aria-label="Sürpriz kutular">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button>
+        <button class="gachabtn" id="gachabtn" aria-label="Hediye makinesi">${art('gachamachine')}${tokens() >= SPIN_COST ? '<i>!</i>' : ''}</button>
         ${chefs('wave', '', 'beyza')}
         <p class="yum" id="yum" hidden></p>
         ${feast()}
         <div class="stickers">${got}</div>
       </div>
-      <nav class="side">${item('decorate', 'lantern', 'Dekor')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}${place(PLACES[3])}</nav>
+      <nav class="side">${item('store', 'stall', 'Dükkan')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}${place(PLACES[3])}</nav>
     </div>
     <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${art('cat')} Pamuk'u besle${catIsHungry() ? '<i class="badge">Miyav!</i>' : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
     <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
   on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('paket', delivery); on('workshop', workshop); on('garden', () => garden()); on('album', openAlbum); on('pairs', games);
-  on('wardrobe', () => closet()); on('daily', wheel); on('decorate', () => kitchen());
+  on('wardrobe', () => closet()); on('daily', wheel); on('store', () => shop());
   PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
   on('lang', () => { save.lang = isEnglish() ? 'tr' : 'en'; store(); start(); });
 }
@@ -262,7 +265,7 @@ function finish(name) {
   const sticker = STICKERS[save.meals - 1];
   const last = save.day >= 30;
   save.day = last ? 1 : save.day + 1;
-  servePlate(d.icon); earn(3); taskDone('cook'); count('shared'); run = null;
+  servePlate(d.icon); earn(3); taskDone('cook'); count('shared'); addToken(2); run = null;
   const enough = ++mealsThisSession >= 3;
   screen(`<h1>${art('star', 52).repeat(stars)}</h1>${chefs()}<div class="bubble">${name} çok sevindi: “Allah razı olsun!”</div><p>${art('coin')} 3 altın kazandın!</p>${sticker ? `<p>Yeni çıkartman: <span>${art(sticker, 56)}</span></p>` : ''}${last ? '<h2>🎉 30 sofra! Maşallah!</h2>' : ''}${enough ? '<div class="bubble">Çok güzel pişirdin! Mutfağı toplayalım mı?</div><button class="big" id="rest">Toplayalım</button><button class="quiet" id="again">Bir tane daha</button>' : '<button class="big" id="again">Yeni yemek</button>'}`, 'party');
   sfx('yay'); confetti();

@@ -11,7 +11,7 @@ function servePlate(icon) {
   save.off = hiddenPlates().filter(p => p !== icon);
 }
 const emptyTable = () => `<button class="quiet empty" id="cookfirst">Sofra boş. Yemek yap!</button>`;
-const feast = () => `<div class="feast">${tabletop()}${plates().map((icon, i) => `<button class="plate" id="f${i}" aria-label="${dishOf(icon).name}">${art(icon)}</button>`).join('') || emptyTable()}<button class="surprise" id="surprise" aria-label="Sürpriz kutular">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button><button class="settable" id="settable" aria-label="Süsle">${art('palette')}</button></div>`;
+const feast = () => `<div class="feast">${tabletop()}${plates().map((icon, i) => `<button class="plate" id="f${i}" aria-label="${dishOf(icon).name}">${art(icon)}</button>`).join('') || emptyTable()}<button class="settable" id="settable" aria-label="Süsle">${art('palette')}</button></div>`;
 
 function yum(text) {
   const bubble = $('yum');
@@ -29,7 +29,7 @@ function giveFood(plate, icon) {
   fly(icon, plate, eater); plate.classList.add('eaten'); sfx('plop');
   setTimeout(() => {
     if (!eater.isConnected) return;
-    taskDone('beyza');
+    taskDone('beyza'); addToken();
     save.plates = waiting().filter(p => p !== icon); store();
     eater.innerHTML = figure('beyza', 'eat'); sfx('yay'); sparkle(eater, 8);
     const full = ++bites >= FULL_AFTER;
@@ -44,6 +44,7 @@ function giveFood(plate, icon) {
 function bindFeast() {
   on('settable', setTable);
   on('surprise', surpriseBoxes);
+  on('gachabtn', () => machine());
   if ($('cookfirst')) on('cookfirst', cuisines);
   plates().forEach((icon, i) => {
     const plate = $('f' + i);

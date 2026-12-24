@@ -45,7 +45,7 @@ function openedBox(treat) {
     if (eaten) return;
     eaten = true; fly(treat.icon, $('prize'), $('eater'));
     $('prize').classList.add('gone'); $('give').hidden = true; $('keep').hidden = true;
-    taskDone('beyza');
+    taskDone('beyza'); addToken();
     later(() => { $('eater').innerHTML = figure('beyza', 'eat'); $('note').textContent = tr('Ham ham! Çok güzel.'); sfx('yay'); sparkle($('eater'), 10); say('Ham ham! Çok güzel.'); }, 500);
   };
   on('give', give); on('prize', give);

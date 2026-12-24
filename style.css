@@ -403,8 +403,8 @@ span.placed{display:block}
 @media (orientation:portrait) and (max-height:899px){.stagehome .friends{margin-top:2.7rem}}
 @media (orientation:landscape) and (max-height:900px){.stagehome .friends{margin-top:1.8rem}}
 /* surprise boxes */
-.surprise{position:absolute;left:-.3rem;bottom:-.5rem;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;border:3px solid #ff6f9d;padding:.2rem;z-index:5;animation:hop 1.4s ease-in-out infinite}
-.surprise .art,.feast .surprise .art{width:100%;max-width:none;height:100%}
+.surprise{position:absolute;right:0;top:0;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;border:3px solid #ff6f9d;padding:.2rem;z-index:5;animation:hop 1.4s ease-in-out infinite}
+.surprise .art,.stagehome .surprise .art{width:100%;max-width:none;height:100%}
 .surprise i{position:absolute;top:-.4rem;right:-.4rem;min-width:1.3rem;line-height:1.3rem;border-radius:99px;background:#d8262f;color:#fff;font-style:normal;font-weight:800;font-size:.8rem}
 @keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-6px) rotate(-8deg)}90%{transform:rotate(8deg)}}
 .boxes{display:flex;gap:.6rem;justify-content:center;width:min(100%,24rem)}
@@ -418,3 +418,21 @@ span.placed{display:block}
 @media (max-height:780px){.prize{width:6.5rem;height:6.5rem}main:has(.prize){gap:.4rem;padding-top:.4rem}main:has(.prize) .friends>span{width:7rem;height:7rem}}
 .big[hidden],.quiet[hidden]{display:none}
 .prize~.friends{margin-top:2.4rem}
+/* the shop and the gift machine */
+.shoptop{display:flex;align-items:flex-end;justify-content:center;flex:none}
+.shoptop .mirror{width:9rem;height:9rem;display:block}.shoptop .mirror .kid{width:100%;height:100%}.shoppet{width:5rem;height:5rem;margin-left:-.5rem}
+.shoptabs{display:flex;gap:.2rem;justify-content:center;width:100%}
+.shoptab{flex:1;max-width:3.6rem;aspect-ratio:1;min-width:0;background:#fffbe9;border:3px solid #fff;border-radius:.9rem;padding:.15rem;box-shadow:0 3px 0 #0003}
+.shoptab .art{width:100%;height:100%}.shoptab.used{border-color:#16a394;background:#d9fff7;transform:translateY(-3px)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4rem,1fr));gap:.5rem;width:100%}
+.card.ware{min-height:5.6rem;padding:.3rem}.card.ware b .art{width:3.4rem;height:3.4rem}.card.ware small{display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:1.2rem}.card.ware small .art{width:1.1rem;height:1.1rem}
+.swatchbox{display:block;width:3.4rem;height:3.4rem;margin:auto;border-radius:.8rem;background:var(--back);border:2px solid #c9782f}
+.swatchbox.bd-sky{background:#8fd0f5}.swatchbox.bd-pink{background:#ff9fc4}.swatchbox.bd-mint{background:#8fdfc0}.swatchbox.bd-lilac{background:#b79cf0}.swatchbox.bd-kitchen{background:linear-gradient(#ffd9a0 60%,#c9783c 60%)}
+.tablebox{display:block;position:relative;width:4rem;height:2.8rem;margin:auto;isolation:isolate}.tablebox .tabletop{z-index:0}
+.stagehome{position:relative}
+.gachabtn{position:absolute;left:0;top:0;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;border:3px solid #a678ee;padding:.15rem;z-index:5}
+.gachabtn .art,.stagehome .gachabtn .art{width:100%;max-width:none;height:100%}
+.gachabtn i{position:absolute;top:-.4rem;right:-.3rem;width:1.3rem;line-height:1.3rem;border-radius:50%;background:#d8262f;color:#fff;font-style:normal;font-weight:800;font-size:.85rem}
+.gacha{width:11rem;height:11rem;flex:none}.gacha.shaking{animation:shake-box .18s linear infinite}
+div.prize{animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}div.prize .swatchbox{width:100%;height:100%}
+.shoptop{padding-top:2.2rem}@media (max-height:780px){.shoptop .mirror{width:7rem;height:7rem}.shoppet{width:4rem;height:4rem}.shoptop{padding-top:1.6rem}}
