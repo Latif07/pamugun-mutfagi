@@ -1,28 +1,29 @@
 // Secret codes: tiny writing hidden around the game, typed into the code machine in the shop for a present.
 // Lasting codes work once and only show up after enough play; three more come new every day.
+// A code is a short word and one digit, easy for a young child to copy.
 // `spot` is the part of a screen the tiny writing sits on, `ready` says when it may appear.
 const stampsSoFar = () => save.stamps || 0;
 const CODES = {
-  HURMA7: {en: 'DATE7', spot: '.plots', gift: 'wall', ready: () => (save.harvest || 0) >= 3},
-  SIMIT3: {en: 'BAGEL3', spot: '.tub.wet', gift: 'clothes', ready: () => (save.baths || 0) >= 1},
-  NANE2: {en: 'MINT2', spot: '.wheelbox', gift: 'table', ready: () => stampsSoFar() >= 3},
-  LALE9: {en: 'TULIP9', spot: '.road', gift: 'money', ready: () => save.day >= 3},
-  FENER4: {en: 'LANTERN4', spot: '.easel', gift: 'food', ready: () => save.day >= 4},
-  BULUT8: {en: 'CLOUD8', spot: '.friends.eating', gift: 'gems', ready: () => (save.fed || 0) >= 3},
-  YILDIZ5: {en: 'STAR5', spot: 'main:has(#eat) .table', gift: 'pet', ready: () => save.day >= 6},
-  ZEYTIN6: {en: 'OLIVE6', spot: null, gift: 'mystery', ready: () => stampsSoFar() >= 2}, // a strolling cat, tapped nine times
-  FINDIK2: {en: 'HAZEL2', spot: '#prize', gift: 'clothes', ready: () => stampsSoFar() >= 4},
-  LIMON8: {en: 'LEMON8', spot: '.gacha', gift: 'money', ready: () => (save.pulls || 0) >= 1},
-  INCIR3: {en: 'FIG3', spot: '.namelist', gift: 'table', ready: () => save.day >= 5},
-  GUL4: {en: 'ROSE4', spot: '.pictures', gift: 'wall', ready: () => album().length >= 3},
-  CEVIZ9: {en: 'WALNUT9', spot: '#board', gift: 'gems', ready: () => (save.washed || 0) >= 2},
-  KIRAZ6: {en: 'CHERRY6', spot: 'main:has(#hear) .list', gift: 'food', ready: () => save.day >= 7},
-  PETEK1: {en: 'HONEY1', spot: '.badges', gift: 'clothes', ready: () => save.day >= 8},
-  HILAL7: {en: 'MOON7', spot: null, gift: 'pet', ready: () => stampsSoFar() >= 5}, // the moon at the top, tapped seven times
+  NAR7: {en: 'FIG7', spot: '.plots', gift: 'wall', ready: () => (save.harvest || 0) >= 3},
+  SU3: {en: 'TEA3', spot: '.tub.wet', gift: 'clothes', ready: () => (save.baths || 0) >= 1},
+  BAL2: {en: 'SUN2', spot: '.wheelbox', gift: 'table', ready: () => stampsSoFar() >= 3},
+  GUL9: {en: 'BEE9', spot: '.road', gift: 'money', ready: () => save.day >= 3},
+  KUS4: {en: 'OWL4', spot: '.easel', gift: 'food', ready: () => save.day >= 4},
+  KAR8: {en: 'SKY8', spot: '.friends.eating', gift: 'gems', ready: () => (save.fed || 0) >= 3},
+  NUR5: {en: 'CUP5', spot: 'main:has(#eat) .table', gift: 'pet', ready: () => save.day >= 6},
+  TAS6: {en: 'FOX6', spot: null, gift: 'mystery', ready: () => stampsSoFar() >= 2}, // a strolling cat, tapped nine times
+  UN2: {en: 'NUT2', spot: '#prize', gift: 'clothes', ready: () => stampsSoFar() >= 4},
+  TOP8: {en: 'TOY8', spot: '.gacha', gift: 'money', ready: () => (save.pulls || 0) >= 1},
+  ARI3: {en: 'ANT3', spot: '.namelist', gift: 'table', ready: () => save.day >= 5},
+  KUM4: {en: 'JAM4', spot: '.pictures', gift: 'wall', ready: () => album().length >= 3},
+  MUZ9: {en: 'PIE9', spot: '#board', gift: 'gems', ready: () => (save.washed || 0) >= 2},
+  KEK6: {en: 'BUN6', spot: 'main:has(#hear) .list', gift: 'food', ready: () => save.day >= 7},
+  EV1: {en: 'HAT1', spot: '.badges', gift: 'clothes', ready: () => save.day >= 8},
+  AY7: {en: 'MOON7', spot: null, gift: 'pet', ready: () => stampsSoFar() >= 5}, // the moon at the top, tapped seven times
 };
 
 // ---------- Today's three codes: a new word, number and place each day ----------
-const DAILY_WORDS = [['ARMUT', 'PEAR'], ['KAVUN', 'MELON'], ['ERIK', 'PLUM'], ['SEFTALI', 'PEACH'], ['ELMA', 'APPLE'], ['MANGO', 'MANGO'], ['KIVI', 'KIWI'], ['UZUM', 'GRAPE'], ['DUT', 'BERRY'], ['KAYISI', 'APRICOT']];
+const DAILY_WORDS = [['DUT', 'BERRY'], ['KIVI', 'KIWI'], ['ERIK', 'PLUM'], ['UZUM', 'GRAPE'], ['ELMA', 'APPLE'], ['KEDI', 'CAT'], ['AYI', 'BEAR'], ['GEMI', 'SHIP'], ['UCAK', 'PLANE'], ['BOT', 'BOAT']];
 // Only places that take some doing to reach.
 const DAILY_SPOTS = ['.tub.wet', '.friends.eating', '.road', 'main:has(#eat) .table', '.easel', '#board', '#prize', 'main:has(#hear) .list'];
 const DAILY_GIFTS = ['coins', 'jewels', 'treat'];
@@ -31,7 +32,7 @@ function dailyCodes() {
   const next = limit => { n = (n * 1103515245 + 12345) >>> 0; return (n >>> 16) % limit; };
   const words = [...DAILY_WORDS], spots = [...DAILY_SPOTS];
   return DAILY_GIFTS.map((gift, i) => {
-    const [word, en] = words.splice(next(words.length), 1)[0], number = 10 + next(90);
+    const [word, en] = words.splice(next(words.length), 1)[0], number = 2 + next(8);
     return {id: word + number, en: en + number, spot: spots.splice(next(spots.length), 1)[0], gift, i};
   });
 }
@@ -65,8 +66,8 @@ function peek(on, id) {
 let strollerTaps = 0, moonTaps = 0;
 document.addEventListener('click', e => {
   const cat = e.target.closest('.stroller'), moon = e.target.closest('#day');
-  if (cat && ++strollerTaps % 9 === 0) peek(cat, 'ZEYTIN6');
-  if (moon && ++moonTaps % 7 === 0) peek(moon, 'HILAL7');
+  if (cat && ++strollerTaps % 9 === 0) peek(cat, 'TAS6');
+  if (moon && ++moonTaps % 7 === 0) peek(moon, 'AY7');
 });
 
 // What a code gives. When the present is already owned, money is given in its place.
