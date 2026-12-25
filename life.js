@@ -44,7 +44,7 @@ function catStep(dish, i) {
   }));
 }
 function catEats(dish) {
-  run = null; save.catFed = today(); save.stars += 1; store(); taskDone('cat');
+  run = null; save.catFed = today(); save.stars += 1; store(); count('fed'); taskDone('cat');
   screen(`<h2>Afiyet olsun Pamuk!</h2><div class="friends eating"><span class="pet">${petPicture('100%')}</span><span class="food">${art(dish.icon || dish.id, '100%')}</span></div>
     <div class="bubble">Mmm... Çok güzelmiş! Yarın yine acıkırım.</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
   petVoice(); setTimeout(petVoice, 900); confetti(40);

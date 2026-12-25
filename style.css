@@ -452,9 +452,11 @@ div.prize{animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}div.prize .swatchbox{w
 .namerow input.name{flex:1;min-width:0;width:auto}
 /* secret codes and the code machine */
 .hides{position:relative}
-.secret{position:absolute;right:.2rem;bottom:.1rem;font-size:.55rem;font-weight:800;letter-spacing:.04em;line-height:1;color:#7a4a2a;opacity:.55;transform:rotate(-8deg);pointer-events:none;z-index:3}
+.secret{position:absolute;right:.2rem;bottom:.1rem;font-size:.46rem;font-weight:800;letter-spacing:.04em;line-height:1;color:#7a4a2a;opacity:.36;transform:rotate(-8deg);pointer-events:none;z-index:3}
 .road .secret{right:40%;bottom:.2rem}.wheelbox .secret{right:0;bottom:0}
-.stroller .secret{right:0;bottom:auto;top:-.3rem;opacity:.9;font-size:.65rem}
+.stroller .secret{right:0;bottom:auto;top:-.3rem;opacity:.8;font-size:.55rem}
+#day{position:relative}#day .secret{right:.6rem;bottom:.15rem;opacity:.8}
+.secret.daily{right:auto;left:.3rem;transform:rotate(7deg)}.road .secret.daily{left:35%}
 .codedoor{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.2rem;padding:.3rem 1.4rem;border-radius:99px;background:#fff;border:4px solid #a678ee;font:inherit;font-weight:800;color:inherit;box-shadow:0 4px 0 #0002;flex:none}
 .codedoor .art{width:2rem;height:2rem}
 .codebox{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem;background:#eaf7ff;border:6px solid #7cc0ee;border-radius:2rem;width:min(100%,21rem)}

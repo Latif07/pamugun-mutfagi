@@ -90,7 +90,7 @@ function machine(message = pulledToday() ? 'Makine uyuyor. Yarın yine çevir!' 
     if (busy) return;
     if (pulledToday()) return oops($('pull'), 'Makine uyuyor. Yarın yine çevir!', 'token');
     if (tokens() < SPIN_COST) return oops($('pull'), 'Jeton için Beyza’yı ya da komşuyu doyur!', 'token');
-    busy = true; save.tokens = tokens() - SPIN_COST; save.pulledOn = today();
+    busy = true; save.tokens = tokens() - SPIN_COST; save.pulledOn = today(); count('pulls');
     const prize = drawPrize(); prize.give(); store();
     $('gacha').classList.add('shaking'); sfx('chime');
     later(() => {

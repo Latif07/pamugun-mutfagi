@@ -73,6 +73,7 @@ Object.assign(EN, {"Hayvanımı değiştir": "Change my pet", "Bu ona zarar veri
 Object.assign(EN, {"Penguen": "Penguin", "Vak vak!": "Quack!", "Hımm!": "Hmm!", "Tıp tıp!": "Tap tap!", "Yaprak tabağı": "Leaf plate", "Taze yaprak koyalım": "Let's add fresh leaves", "Salata tabağı": "Salad plate", "Biraz domates": "A little tomato", "Yeşillik": "Greens", "Sofra hazır": "Table is ready", "Meyve": "Fruit", "Peynir": "Cheese", "Ceviz": "Walnut", "Süt": "Milk"});
 Object.assign(EN, {"İsimler": "Names", "İstediğin ismi yaz, sonra kaydet.": "Type the name you like, then save.", "Kaydet": "Save", "İsimleri değiştir": "Change names", "İsim değiştir": "Change a name"});
 Object.assign(EN, {"Şifre makinesi": "Code machine", "Gizli şifreyi yaz, onayla!": "Type a secret code and apply!", "Onayla": "Apply", "Dükkana dön": "Back to the shop", "Bu şifre yanlış. İyi ara!": "That code is wrong. Look carefully!", "Bu şifreyi kullandın.": "You have used this code.", "Şifre doğru!": "The code is right!", "Dükkanda bak": "See it in the shop", "Başka şifre": "Another code", "10 elmas": "10 gems", "50 altın": "50 coins", "40 altın": "40 coins", "İki sürpriz yiyecek": "Two surprise treats", "Şifre": "Code"});
+Object.assign(EN, {"Oynadıkça yeni şifreler açılır. Her gün 3 şifre daha!": "New codes appear as you play. Three more every day!", "2 elmas": "2 gems", "8 altın": "8 coins"});
 const EN_PATTERNS = [
   [/^(.+) \+ 20 altın$/, (m, gift) => `${english(gift)} + 20 coins`],
   [/^Yedinci gün hediyesi: (.+)!$/, (m, gift) => `Your seventh day gift: ${english(gift)}!`],
