@@ -465,3 +465,8 @@ div.extras,main>.extras{background:#fff;border-radius:99px;padding:.2rem .8rem;f
 .codebox{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem;background:#eaf7ff;border:6px solid #7cc0ee;border-radius:2rem;width:min(100%,21rem)}
 .codebox>.art{width:5rem;height:5rem}.codebox input.name{width:100%;text-transform:uppercase}
 @media (max-height:700px){main:has(.giftbox){gap:.3rem;padding-top:.2rem}main:has(.giftbox) .quiet{min-height:44px}}
+/* headings stay readable: a white rim against the bunting and dark skies, and room for the chefs' tall hoods */
+h1,h2{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 5px 0 #0003)}
+@media (orientation:portrait){:is(h1,h2)+.friends{margin-top:2.5rem}:is(h1,h2)+.friends>span{width:8.5rem;height:8.5rem}}
+/* a lone fifth card fills its row on a tablet */
+@media (orientation:portrait) and (min-width:700px){.grid button:last-child:nth-child(odd):nth-child(5){width:100%}}
