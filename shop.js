@@ -51,7 +51,7 @@ function shop(tab = 'popular', message = 'Ne alalım?') {
   let asked = -1;
   shelf.forEach((g, i) => on('g' + i, () => {
     if (!g.owned()) {
-      if (!enough(g.price)) return oops($('g' + i), g.price.gems ? 'Elmas yetmiyor. Çarkı ve görevleri dene!' : 'Altın yetmiyor. Yemek yap, sipariş götür!', g.price.gems ? 'gem' : 'coin');
+      if (!enough(g.price)) return oops($('g' + i), g.price.gems ? 'Elmas yetmiyor. Günlük hediyeyi ve görevleri dene!' : 'Altın yetmiyor. Yemek yap, sipariş götür!', g.price.gems ? 'gem' : 'coin');
       // Spending takes a second press, so that nothing is bought by a stray finger.
       if (asked !== i) { asked = i; $('note').textContent = tr('Almak için bir daha bas'); return beep(600); }
       pay(g.price); g.give(); confetti(20); sfx('yay');
@@ -61,7 +61,15 @@ function shop(tab = 'popular', message = 'Ne alalım?') {
   }));
 }
 
-// ---------- The gift machine: special tokens, won by feeding others, give a surprise ----------
+// ---------- Fixed gifts: nothing is drawn by luck, and the child can see what comes next ----------
+const shutIn = group => goods().filter(g => g.group === group && !g.each && !g.owned());
+const coinGift = n => ({name: `${n} altın`, pic: art('coin'), give: () => { save.coins = coins() + n; }});
+const gemGift = n => ({name: `${n} elmas`, text: `${n} elmas kazandın!`, pic: art('gem'), amount: n, give: () => { save.gems = (save.gems || 0) + n; }});
+// A present screen appears under the finger, so a second tap is ignored for a moment.
+const settle = () => { main.style.pointerEvents = 'none'; setTimeout(() => { main.style.pointerEvents = ''; }, 600); };
+const nextRow = (label, gifts) => `<div class="nextrow"><span>${label}</span>${gifts.map(g => `<i role="img" aria-label="${tr(g.name)}">${g.pic}</i>`).join('')}</div>`;
+
+// ---------- The gift machine: special tokens, won by feeding others, give the next present in line ----------
 const SPIN_COST = 5, TOKENS_A_DAY = 3;
 const pulledToday = () => save.pulledOn === today();
 const tokens = () => save.tokens || 0;
@@ -69,35 +77,36 @@ function addToken(n = 1) {
   const got = save.tokenDay?.day === today() ? save.tokenDay.got : 0, give = Math.min(n, TOKENS_A_DAY - got);
   save.tokenDay = {day: today(), got: got + give}; save.tokens = tokens() + give; store();
 }
-function drawPrize(roll = Math.random()) {
-  const shut = goods().filter(g => !g.each && !g.owned());
-  const pick = list => list[Math.floor(Math.random() * list.length)];
-  const dresses = shut.filter(g => g.group === 'clothes'), friends = shut.filter(g => g.group === 'pets');
-  if (roll < .15 && dresses.length) return pick(dresses);
-  if (roll < .23 && friends.length) return pick(friends);
-  if (roll < .85) return {name: '5 altın', pic: art('coin'), give: () => { save.coins = coins() + 5; }};
-  return {name: '1 elmas', pic: art('gem'), give: () => { save.gems = (save.gems || 0) + 1; }};
+// The order goes round; a kind with nothing left to give becomes coins.
+const MACHINE_PLAN = ['clothes', 'coins', 'gem', 'coins', 'pets', 'coins', 'coins'];
+function machineGifts(count) {
+  // From the back of the shelf, so that it does not promise what the daily present does.
+  const shut = {clothes: shutIn('clothes').reverse(), pets: shutIn('pets').reverse()};
+  return Array.from({length: count}, (_, i) => {
+    const kind = MACHINE_PLAN[((save.pulls || 0) + i) % MACHINE_PLAN.length];
+    if (kind === 'gem') return gemGift(1);
+    const item = shut[kind]?.shift();
+    return item ? {...item, group: kind} : coinGift(5);
+  });
 }
-function machine(message = pulledToday() ? 'Makine uyuyor. Yarın yine çevir!' : 'Beş jetonla çevir!') {
+function machine(message) {
   run = null;
-  screen(`<h2>Hediye makinesi</h2><div class="gacha" id="gacha">${art('gachamachine', '100%')}</div>
-    <div class="bubble purse">${art('token')} <b>${tokens()}</b></div><div class="bubble" id="note">${message}</div>
-    <button class="big" id="pull">Çevir ${SPIN_COST} ${art('token')}</button>
+  const [gift, ...rest] = machineGifts(4);
+  screen(`<h2>Hediye makinesi</h2><div class="gacha" id="gacha">${gift.pic}</div>
+    <div class="bubble">${gift.name}</div>${nextRow('Sonra:', rest)}
+    <div class="bubble purse">${art('token')} <b>${tokens()}</b></div><div class="bubble" id="note">${message || (pulledToday() ? 'Yarın yine gel, hediyen burada!' : 'Beş jetonla hediyeni al!')}</div>
+    <button class="big" id="pull">Hediyeni al ${SPIN_COST} ${art('token')}</button>
     <button class="quiet" id="hub">Ana sayfa</button>`, 'party');
   on('hub', start);
-  let busy = false;
+  let taken = false;
   on('pull', () => {
-    if (busy) return;
-    if (pulledToday()) return oops($('pull'), 'Makine uyuyor. Yarın yine çevir!', 'token');
+    if (taken) return;
+    if (pulledToday()) return oops($('pull'), 'Yarın yine gel, hediyen burada!', 'token');
     if (tokens() < SPIN_COST) return oops($('pull'), 'Jeton için Beyza’yı ya da komşuyu doyur!', 'token');
-    busy = true; save.tokens = tokens() - SPIN_COST; save.pulledOn = today(); count('pulls');
-    const prize = drawPrize(); prize.give(); store();
-    $('gacha').classList.add('shaking'); sfx('chime');
-    later(() => {
-      screen(`<h2>Hediyen!</h2><div class="prize">${prize.pic}</div><div class="bubble">${prize.name}</div>
-        <button class="big" id="wear">Dükkana git</button><button class="quiet" id="hub">Ana sayfa</button>`, 'party');
-      sfx('yay'); confetti(50);
-      on('wear', () => shop(prize.group === 'pets' ? 'pets' : 'clothes')); on('hub', start);
-    }, 1200);
+    taken = true; save.tokens = tokens() - SPIN_COST; save.pulledOn = today(); gift.give(); count('pulls'); store(); settle();
+    screen(`<h2>Hediyen!</h2><div class="prize">${gift.pic}</div><div class="bubble">${gift.name}</div>${nextRow('Sonra:', machineGifts(3))}
+      <button class="big" id="wear">Dükkana git</button><button class="quiet" id="hub">Ana sayfa</button>`, 'party');
+    sfx('yay'); confetti(50);
+    on('wear', () => shop(gift.group === 'pets' ? 'pets' : gift.group === 'clothes' ? 'clothes' : 'popular')); on('hub', start);
   });
 }

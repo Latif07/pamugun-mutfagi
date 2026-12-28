@@ -188,9 +188,6 @@ header{gap:.25rem}.pill{padding:.25rem .55rem}
 .mirror{display:block;width:10rem;height:10rem}
 .card.decor b .art{width:3rem;height:3rem}
 .pill .art-gem{margin-left:.2rem}
-.wheelbox{position:relative;width:min(100%,19rem);aspect-ratio:1;flex:none}
-.wheel{width:100%;height:100%;border-radius:50%;background:#fff;border:6px solid #fff;box-shadow:0 10px 20px #0005;transition:transform 3s cubic-bezier(.15,.8,.2,1)}
-.pointer{position:absolute;z-index:1;left:50%;top:-.6rem;margin-left:-1.1rem;border:1.1rem solid transparent;border-top:2rem solid #e1342f;filter:drop-shadow(0 3px 0 #fff)}
 .levels{display:flex;gap:.8rem;justify-content:center}.levels .used{outline:5px solid #16a394;background:#d9fff6}
 .choices:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
 /* home: menus down both sides, friends and their table in the middle */
@@ -407,11 +404,9 @@ span.placed{display:block}
 .surprise .art,.stagehome .surprise .art{width:100%;max-width:none;height:100%}
 .surprise i{position:absolute;top:-.4rem;right:-.4rem;min-width:1.3rem;line-height:1.3rem;border-radius:99px;background:#d8262f;color:#fff;font-style:normal;font-weight:800;font-size:.8rem}
 @keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-6px) rotate(-8deg)}90%{transform:rotate(8deg)}}
-.boxes{display:flex;gap:.6rem;justify-content:center;width:min(100%,24rem)}
-.giftbox{flex:1;max-width:7.5rem;background:none;border:0;padding:0;animation:hop 1.6s ease-in-out infinite}
-.giftbox:nth-child(2){animation-delay:.3s}.giftbox:nth-child(3){animation-delay:.6s}
-.giftbox .art{width:100%;height:auto;aspect-ratio:1}
-.giftbox.shaking{animation:shake-box .18s linear infinite}@keyframes shake-box{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.giftbox{display:flex;flex-direction:column;align-items:center;flex:none;width:8rem;background:none;border:0;padding:0}
+.giftbox>.art{width:8rem;height:8rem;margin-top:-2.4rem}
+.giftbox .peek{width:5rem;height:5rem;animation:hop 1.6s ease-in-out infinite}.giftbox .peek .art{width:100%;height:100%}
 .prize{width:9rem;height:9rem;background:radial-gradient(#fff 40%,#fff0 72%);border:0;padding:0;animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}
 .prize .art{width:100%;height:100%}.prize.gone{visibility:hidden}
 @keyframes pop-out{from{transform:scale(0) rotate(-40deg)}}
@@ -433,13 +428,21 @@ span.placed{display:block}
 .gachabtn{position:absolute;left:0;top:0;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;border:3px solid #a678ee;padding:.15rem;z-index:5}
 .gachabtn .art,.stagehome .gachabtn .art{width:100%;max-width:none;height:100%}
 .gachabtn i{position:absolute;top:-.4rem;right:-.3rem;width:1.3rem;line-height:1.3rem;border-radius:50%;background:#d8262f;color:#fff;font-style:normal;font-weight:800;font-size:.85rem}
-.gacha{width:11rem;height:11rem;flex:none}.gacha.shaking{animation:shake-box .18s linear infinite}
+.gacha{width:8rem;height:8rem;flex:none;animation:hop 1.6s ease-in-out infinite}.gacha>.art,.gacha>.swatchbox{width:100%;height:100%}
 div.prize{animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}div.prize .swatchbox{width:100%;height:100%}
 .shoptop{padding-top:2.2rem}@media (max-height:780px){.shoptop .mirror{width:7rem;height:7rem}.shoppet{width:4rem;height:4rem}.shoptop{padding-top:1.6rem}}
-.calendar{display:flex;gap:.25rem;justify-content:center;width:100%}
-.calendar i{width:2.5rem;height:2.5rem;border-radius:.7rem;background:#fff;border:2px solid #f2a65a;display:grid;place-items:center;font-style:normal;font-weight:800;flex:0 1 2.5rem}
-.calendar i.got{background:#d9fff7;border-color:#16a394}.calendar i .art{width:1.9rem;height:1.9rem}
-@media (max-height:780px){main:has(.calendar){gap:.3rem;padding-top:.3rem}main:has(.calendar) .wheel{width:15rem;height:15rem}main:has(.calendar) .wheelbox{width:15rem}}
+.giftpath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;width:min(100%,26rem);flex:none}
+.gifttile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:5.6rem;padding:.3rem;border-radius:1rem;background:#fff;border:3px solid #f2a65a;font-weight:800}
+.gifttile em{position:absolute;left:.3rem;top:.1rem;font-style:normal;font-size:.85rem;color:#9a5a20}
+.gifttile b{line-height:0}.gifttile b .art,.gifttile b .swatchbox{width:3rem;height:3rem}
+.gifttile small{display:flex;min-height:1.2rem;align-items:center}
+.gifttile.big7{grid-column:span 2;background:#fff3c4;border-color:#f5ad12}
+.gifttile.got{background:#d9fff7;border-color:#16a394}.gifttile.got b{opacity:.45}
+.gifttile.now{outline:5px solid #e1342f;animation:hop 1.4s ease-in-out infinite}.gifttile.next{outline:4px dashed #a678ee}
+.extras{display:flex;gap:.6rem;justify-content:center;font-weight:800}.extras>span{display:flex;align-items:center;gap:.1rem}.extras .art{width:1.4rem;height:1.4rem}
+div.extras,main>.extras{background:#fff;border-radius:99px;padding:.2rem .8rem;font-size:1.2rem}
+.nextrow{display:flex;align-items:center;justify-content:center;gap:.45rem;flex:none;font-weight:800;background:#fffbe9;border-radius:99px;padding:.3rem .9rem}
+.nextrow i{display:block;width:2.6rem;height:2.6rem}.nextrow i .art,.nextrow i .swatchbox{width:100%;height:100%}
 .petswap{position:absolute;right:0;top:3.6rem;width:3.2rem;height:3.2rem;border-radius:50%;background:#fff;border:3px solid #c98b52;padding:.35rem;z-index:5}
 .petswap .art,.stagehome .petswap .art{width:100%;max-width:none;height:100%}
 .spread span[class^=side-]{display:contents}
@@ -453,7 +456,7 @@ div.prize{animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}div.prize .swatchbox{w
 /* secret codes and the code machine */
 .hides{position:relative}
 .secret{position:absolute;right:.2rem;bottom:.1rem;font-size:.46rem;font-weight:800;letter-spacing:.04em;line-height:1;color:#7a4a2a;opacity:.36;transform:rotate(-8deg);pointer-events:none;z-index:3}
-.road .secret{right:40%;bottom:.2rem}.wheelbox .secret{right:0;bottom:0}
+.road .secret{right:40%;bottom:.2rem}.giftpath .secret{right:.4rem;bottom:-.5rem}
 .stroller .secret{right:0;bottom:auto;top:-.3rem;opacity:.8;font-size:.55rem}
 #day{position:relative}#day .secret{right:.6rem;bottom:.15rem;opacity:.8}
 .secret.daily{right:auto;left:.3rem;transform:rotate(7deg)}.road .secret.daily{left:35%}
@@ -461,3 +464,4 @@ div.prize{animation:pop-out .7s cubic-bezier(.2,1.8,.4,1)}div.prize .swatchbox{w
 .codedoor .art{width:2rem;height:2rem}
 .codebox{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1rem;background:#eaf7ff;border:6px solid #7cc0ee;border-radius:2rem;width:min(100%,21rem)}
 .codebox>.art{width:5rem;height:5rem}.codebox input.name{width:100%;text-transform:uppercase}
+@media (max-height:700px){main:has(.giftbox){gap:.3rem;padding-top:.2rem}main:has(.giftbox) .quiet{min-height:44px}}

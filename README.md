@@ -10,12 +10,13 @@
 - **Kendi kişilerin:** Dolabım → **+ Kişi ekle** ile isim ve görünüş seçilerek aile ya da komşu eklenir (yardımcı ve komşu olur; isimler yalnız cihazda saklanır).
 - **Dolabım:** Beyza, Yunus, Baba ve Anne için başlık, kıyafet, önlük ve toka (yıldız ya da oyunda kazanılan elmasla açılır, önce denenebilir); ten, saç ve gözlük seçimi ücretsiz.
 - **Okumayı bilmeyenler için:** Anne-Baba Köşesi'nden **Seslendirme** açılırsa ekranlar okunur ve dokunulan düğme adını söyler (başlangıçta kapalı; üstteki tekrar dinle düğmesi her zaman okur); karakterler dokununca güler; tencere parmakla daire çizerek karıştırılır.
-- **Günlük çark:** günde bir ücretsiz çevirme; kaçırınca bir şey kaybedilmez.
+- **Günlük hediye:** günde bir ücretsiz hediye; yedi günlük sıra sabittir ve ekranda görünür, kaçırınca bir şey kaybedilmez.
+- **Şansa bağlı ödül yoktur:** hediyeler, tatlı kutusu ve şifre hediyeleri sabit sırayla gelir.
 - **Ana ekran:** gezinen kediler, Beyza'nın yemek fikri balonu (dokununca o yemeğe gider) ve oyun için yazılmış fon müziği (kapatılabilir).
-- **Sürpriz kutular** (Beyza’nın sağ üstündeki kutu): içinden altı farklı yiyecekten biri çıkar; Beyza'ya verilir ya da sofraya konur. Günde 1 kutu bedava, 2 kutu daha 10’ar altın.
+- **Tatlı kutusu** (Beyza’nın sağ üstündeki kutu): altı yiyecek sabit sırayla gelir; kutudaki ve sıradakiler önceden görünür, Beyza'ya verilir ya da sofraya konur. Günde 1 kutu bedava, 2 kutu daha 10’ar altın.
 - **Dükkan:** simgeli sekmeler (popüler, elmaslık, kıyafet, evcil hayvan, duvar kâğıdı, sofra, yiyecek); oyun altını ve elmasla alınır, gerçek para yoktur.
-- **Hediye makinesi:** Beyza'ya ya da komşuya yemek verince kazanılan jetonla kıyafet, hayvan, altın ya da elmas çıkar.
-- **Yarın yine gel:** altın günde en çok 20, jeton günde en çok 3; hediye makinesi günde bir kez 5 jetonla döner; bahçe ertesi gün olgunlaşır; çarkı çevirilen her 7. günde büyük hediye. Gün atlamak hiçbir şeyi silmez.
+- **Hediye makinesi:** Beyza'ya ya da komşuya yemek verince kazanılan jetonla sıradaki hediye (kıyafet, hayvan eşyası, altın ya da elmas) alınır; hangisinin geleceği ekranda görünür.
+- **Yarın yine gel:** altın günde en çok 20, jeton günde en çok 3; hediye makinesinden günde bir kez 5 jetonla hediye alınır; bahçe ertesi gün olgunlaşır; günlük hediyenin alındığı her 7. günde büyük hediye. Gün atlamak hiçbir şeyi silmez.
 - **Evcil hayvan:** Pamuk, Fındık (tavşan), Limon (civciv), Bulut (kuzu), Boncuk (kuş), Buz (penguen), Bambu (panda), Pofuduk (koala), Tosbik (kaplumbağa); oyun altını ya da elmasla alınır, şapka ve elbise giydirilir, her biri kendi yiyeceğini yer.
 - **İsimler** (dükkân ve besleme ekranı): Beyza, aile ve evcil hayvanların adı değiştirilir; boş bırakılırsa ilk adı döner.
 - **Gizli şifreler:** oynadıkça ortaya çıkan 16 kalıcı şifre ve her gün yenilenen 3 günlük şifre; oyunun dilinde küçücük yazılır, dükkândaki şifre makinesine girilince hediye verir.
@@ -25,7 +26,7 @@
 - **Bahçe:** tohum ekilir, sulanır, olgunlaşınca toplanır (bekleme yok, hiçbir şey solmaz).
 - **Albümüm:** atölyede yapılan kurabiye, krep ve meyve resimleri cihazda saklanır.
 - **Oyunlar:** eş bulma, dört resimlik boyama (Albüm'e kaydedilir) ve bulaşık yıkama.
-- **Günün görevleri** (Çark ekranında): her gün üç küçük görev, hepsi yapılınca 3 elmas.
+- **Günün görevleri** (Günlük Hediye ekranında): her gün üç küçük görev, hepsi yapılınca 3 elmas.
 - **Pamuk'a banyo** (kedi ekranında): sabunla, durula, kurula.
 - **Kaç tane?** (Oyunlar'da): sayma oyunu; Anne-Baba Köşesi'nde Zor seçilirse 10'a kadar.
 - **Rozetlerim** (Albümüm'de): sekiz rozet, yapılanlara göre dolar.
@@ -46,7 +47,7 @@ Sesli okuma cihazın kendi sesini kullanır; internetsiz okuması için cihazda 
 | `art.js`, `kids.js` | Çizimler ve karakterler (hepsi bu oyun için yapıldı) |
 | `fx.js` | Sahneler, kaplar, hareket ve ses efektleri |
 | `modes.js`, `play.js` | Pazar, dekor, bakkal, eşleştirme ve ek yemekler |
-| `life.js`, `closet.js` | Kedi, mola, Anne-Baba Köşesi, dolap ve çark |
+| `life.js`, `closet.js` | Kedi, mola, Anne-Baba Köşesi, dolap ve günlük hediye |
 | `touch.js` | Dokunma: ad söyleme, gülme, daireyle karıştırma |
 | `i18n.js` | İngilizce metinler |
 | `style.css` | Görünüm |

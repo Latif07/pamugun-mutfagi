@@ -6,7 +6,7 @@ const stampsSoFar = () => save.stamps || 0;
 const CODES = {
   NAR7: {en: 'FIG7', spot: '.plots', gift: 'wall', ready: () => (save.harvest || 0) >= 3},
   SU3: {en: 'TEA3', spot: '.tub.wet', gift: 'clothes', ready: () => (save.baths || 0) >= 1},
-  BAL2: {en: 'SUN2', spot: '.wheelbox', gift: 'table', ready: () => stampsSoFar() >= 3},
+  BAL2: {en: 'SUN2', spot: '.giftpath', gift: 'table', ready: () => stampsSoFar() >= 3},
   GUL9: {en: 'BEE9', spot: '.road', gift: 'money', ready: () => save.day >= 3},
   KUS4: {en: 'OWL4', spot: '.easel', gift: 'food', ready: () => save.day >= 4},
   KAR8: {en: 'SKY8', spot: '.friends.eating', gift: 'gems', ready: () => (save.fed || 0) >= 3},
@@ -73,19 +73,18 @@ document.addEventListener('click', e => {
 // What a code gives. When the present is already owned, money is given in its place.
 function codeGift(kind) {
   const shut = goods().filter(g => !g.each && !g.owned());
-  const pick = list => list[Math.floor(Math.random() * list.length)];
   const money = n => ({name: `${n} altın`, pic: art('coin'), give: () => { save.coins = coins() + n; }, tab: 'popular'});
-  const from = (list, tab) => list.length ? {...pick(list), tab} : money(40);
+  const from = (list, tab) => list.length ? {...list[list.length >> 1], tab} : money(40);
   if (kind === 'wall') return from(shut.filter(g => g.group === 'wall'), 'wall');
   if (kind === 'clothes') return from(shut.filter(g => g.group === 'clothes'), 'clothes');
   if (kind === 'table') return from(shut.filter(g => g.group === 'table'), 'table');
   if (kind === 'pet') return from(shut.filter(g => g.key.startsWith('pet:')), 'pets');
   if (kind === 'money') return money(50);
   if (kind === 'gems') return {name: '10 elmas', pic: art('gem'), give: () => { save.gems = (save.gems || 0) + 10; }, tab: 'gems'};
-  if (kind === 'food') return {name: 'İki sürpriz yiyecek', pic: art(TREATS[0].icon), give: () => shuffle(TREATS).slice(0, 2).forEach(t => servePlate(t.icon)), tab: 'food'};
+  if (kind === 'food') return {name: 'İki tatlı yiyecek', pic: art(treatAt(0).icon), give: () => [takeTreat(), takeTreat()].forEach(t => servePlate(t.icon)), tab: 'food'};
   if (kind === 'coins') return money(8);
   if (kind === 'jewels') return {name: '2 elmas', pic: art('gem'), give: () => { save.gems = (save.gems || 0) + 2; }, tab: 'gems'};
-  if (kind === 'treat') { const treat = pick(TREATS); return {name: treat.name, pic: art(treat.icon), give: () => servePlate(treat.icon), tab: 'food'}; }
+  if (kind === 'treat') { const treat = treatAt(0); return {name: treat.name, pic: art(treat.icon), give: () => servePlate(takeTreat().icon), tab: 'food'}; }
   const extra = from(shut.filter(g => g.group === 'clothes' || g.group === 'pets'), 'clothes');
   return {name: `${extra.name} + 20 altın`, pic: art('gift'), give: () => { extra.give(); save.coins = coins() + 20; }, tab: extra.tab};
 }
@@ -97,7 +96,7 @@ function codeMachine(message = 'Oynadıkça yeni şifreler açılır. Her gün 3
     <div class="codebox">${art('lock')}<input id="code" class="name" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Şifre"></div>
     <div class="bubble" id="note">${message}</div>
     <button class="big" id="apply">Onayla</button>
-    <p class="basket-count">${art('lock')} <b translate="no">${usedCodes().length}/${total}</b> ${art('wheel')} <b translate="no">${dailyUsed().length}/${DAILY_GIFTS.length}</b></p>
+    <p class="basket-count">${art('lock')} <b translate="no">${usedCodes().length}/${total}</b> ${art('gift')} <b translate="no">${dailyUsed().length}/${DAILY_GIFTS.length}</b></p>
     <button class="quiet" id="back">Dükkana dön</button>`, 'party');
   on('back', () => shop());
   const apply = () => {
