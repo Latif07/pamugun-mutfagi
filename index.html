@@ -126,14 +126,14 @@ function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] 
 
 // Meals are counted separately from the 30-day table counter, so stickers are never lost.
 const mealCount = () => save.meals ?? save.day - 1;
+const menuButton = (id, icon, name, cls = '', gold) => `<button class="menu${cls}" id="${id}">${gold === undefined ? '' : `<small class="gold">${art('coin')}${gold}</small>`}<b>${art(icon)}</b><span>${name}</span></button>`;
 function start() {
   run = null;
+  const item = menuButton;
   const got = STICKERS.slice(0, mealCount()).map(k => art(k)).join('');
-  const item = (id, icon, name, cls = '', gold) => `<button class="menu${cls}" id="${id}">${gold === undefined ? '' : `<small class="gold">${art('coin')}${gold}</small>`}<b>${art(icon)}</b><span>${name}</span></button>`;
-  const place = p => item('pl-' + p.id, p.icon, p.name);
   screen(`<h1 translate="no"><em>Beyza's</em> Kitchen</h1>
     <div class="hub">
-      <nav class="side">${item('shop', 'basket', 'Pazar')}${item('grocer', 'basket', 'Bakkal')}${item('paket', 'scooter', 'Paket', '', coins())}${PLACES.slice(0, 2).map(place).join('')}${place(PLACES[2])}${item('garden', 'carrot', 'Bahçe')}</nav>
+      <nav class="side">${item('explore', 'globe', 'Gezinti', '', coins())}${item('store', 'stall', 'Dükkan')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('garden', 'carrot', 'Bahçe')}</nav>
       <div class="stagehome">
         ${thought()}
         <button class="petswap" id="petswap" aria-label="Hayvanımı değiştir">${art('paw')}</button>
@@ -144,16 +144,22 @@ function start() {
         ${feast()}
         <div class="stickers">${got}</div>
       </div>
-      <nav class="side">${item('store', 'stall', 'Dükkan')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}${place(PLACES[3])}</nav>
+      <nav class="side">${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}</nav>
     </div>
     <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${petPicture()} Pamuk'u besle${catIsHungry() ? `<i class="badge">${PETS[myPet()].call}</i>` : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
     <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
-  on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('shop', market); on('grocer', () => grocer()); on('paket', delivery); on('workshop', workshop); on('garden', () => garden()); on('album', openAlbum); on('pairs', games);
+  on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('explore', () => { sfx('plop'); explore(); }); on('workshop', workshop); on('garden', () => garden()); on('album', openAlbum); on('pairs', games);
   on('wardrobe', () => closet()); on('daily', wheel); on('store', () => shop()); on('petswap', () => shop('pets'));
-  PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
   on('lang', () => { save.lang = isEnglish() ? 'tr' : 'en'; store(); start(); });
+}
+// Every place to visit, on one screen with big buttons, so the home screen stays calm.
+function explore() {
+  run = null;
+  screen(`<h2>Nereye gidelim?</h2><div class="explore">${menuButton('shop', 'basket', 'Pazar')}${menuButton('grocer', 'stall', 'Bakkal')}${menuButton('paket', 'scooter', 'Paket', '', coins())}${PLACES.map(p => menuButton('pl-' + p.id, p.icon, p.name)).join('')}</div>`);
+  on('shop', market); on('grocer', () => grocer()); on('paket', delivery);
+  PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
 }
 function cuisines() {
   run = null;

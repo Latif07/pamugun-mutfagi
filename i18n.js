@@ -3,6 +3,7 @@
 const EN = {
   
   'Sofra': 'Table', 'Çık?': 'Leave?',
+  'Gezinti': 'Explore', 'Nereye gidelim?': 'Where shall we go?',
   'Selamün aleyküm! Bugün ne yapalım?': 'Assalamu alaikum! What shall we do today?',
   'Miyav! Acıktım!': "Miaow! I'm hungry!", 'Yemek yap': 'Cook', 'Pazar': 'Market', 'Mutfağım': 'My kitchen', 'Dolabım': 'My wardrobe', 'Günlük Çark': 'Daily wheel',
   'Anne-Baba Köşesi': "Parents' corner", 'Hangi mutfak?': 'Which kitchen?', 'Türk Mutfağı': 'Turkish kitchen', 'Dünya Sofraları': 'Tables of the world',

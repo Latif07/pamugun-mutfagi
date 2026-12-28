@@ -4,7 +4,7 @@
 
 ## Neler var
 - **Mutfaklar:** Türk Mutfağı, Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
-- **Yerler:** Pazar, Bakkal, Piknik, Kamp, Tatlıcı, Bayram.
+- **Yerler** (ana ekranda **Gezinti**): Pazar, Bakkal, Paket Servis, Piknik, Kamp, Tatlıcı, Bayram.
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
 - **Karakterler:** yemeğe Beyza, Yunus, Baba ya da Anne yardım eder; karıştırır, yer, el sallar.
 - **Kendi kişilerin:** Dolabım → **+ Kişi ekle** ile isim ve görünüş seçilerek aile ya da komşu eklenir (yardımcı ve komşu olur; isimler yalnız cihazda saklanır).
