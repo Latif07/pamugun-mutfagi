@@ -1,4 +1,4 @@
-// Wardrobes for all three friends and the daily wheel. Stars unlock by total; diamonds are only won in the game and spent here.
+// Wardrobes for all three friends and the daily present. Stars unlock by total; diamonds are only won in the game and spent here.
 const TABS = [['hat', 'Başlık'], ['top', 'Kıyafet'], ['apron', 'Önlük'], ['clip', 'Toka'], ['look', 'Görünüş']];
 const WARDROBE = [
   {slot: 'hat', id: 'plush', name: 'Pamuk kapüşonu'},
@@ -106,54 +106,56 @@ function tryOn(who, item) {
   }, 4000);
 }
 
-// One free spin a day. Every slice gives something and a missed day costs nothing.
-const PRIZES = [{stars: 1}, {gems: 1}, {stars: 2}, {gift: true}, {stars: 1}, {gems: 1}, {stars: 3}, {stars: 2}];
-// A stamp for each day the wheel is turned; every seventh brings a big gift. Days need not be in a row.
-const WEEK = 7;
-const stampsShown = () => (save.stamps || 0) % WEEK || (canSpin() || !save.stamps ? 0 : WEEK);
-const calendar = () => `<div class="calendar" aria-label="Yedi günde büyük hediye">${Array.from({length: WEEK}, (_, i) => `<i class="${i < stampsShown() ? 'got' : ''}">${i === WEEK - 1 ? art('gift') : i < stampsShown() ? '✓' : i + 1}</i>`).join('')}</div>`;
-const canSpin = () => save.spunOn !== today();
-function wheelDrawing() {
-  const colors = ['#ff8a70', '#8fd4ff', '#ffd45c', '#cf9cf5', '#a5e66a', '#ffb3cc', '#55e0cf', '#ffc266'];
-  const at = (angle, r) => [100 + r * Math.sin(angle), 100 - r * Math.cos(angle)].map(v => v.toFixed(1)).join(' ');
-  const slices = PRIZES.map((p, i) => {
-    const a = (i - .5) * Math.PI / 4, b = (i + .5) * Math.PI / 4;
-    const label = p.gift ? art('gift', 34) : p.gems ? art('gem', 26) : art('star', 28);
-    return `<path d="M100 100L${at(a, 94)}A94 94 0 0 1 ${at(b, 94)}z" fill="${colors[i]}"/>` +
-      `<g transform="rotate(${i * 45} 100 100)"><g transform="translate(${p.gift ? 83 : 87} 14)">${label}</g>${p.gift ? '' : `<text x="100" y="58" text-anchor="middle" font-size="17" font-weight="800" fill="${INK}" stroke="none">${p.gems || p.stars}</text>`}</g>`;
-  }).join('');
-  return `<svg class="wheel" id="wheel" viewBox="0 0 200 200" stroke="${INK}" stroke-width="2.5">${slices}<circle cx="100" cy="100" r="16" fill="#fff"/></svg>`;
+// One free present a day, in a fixed order of seven that goes round. A missed day costs nothing.
+// The seventh brings a big present too. Days need not be in a row.
+const DAILY_PLAN = [{stars: 1}, {gems: 1}, {stars: 2}, {gems: 1}, {item: true}, {stars: 3}, {stars: 2, big: true}];
+const WEEK = DAILY_PLAN.length, ITEM_DAY = DAILY_PLAN.findIndex(d => d.item);
+// `spunOn` and `stamps` keep their old names so that saved progress carries over.
+const canClaim = () => save.spunOn !== today();
+const starGift = n => ({name: `${n} yıldız`, text: `${n} yıldız kazandın!`, pic: art('star'), amount: n, give: () => { save.stars += n; }});
+// What day `i` of the week brings, seen from the next unclaimed day `pos`.
+function dailyPrize(i, pos, week) {
+  const day = DAILY_PLAN[i];
+  if (day.item) {
+    const item = shutIn('clothes')[0];
+    return item ? {...item, text: `Hediyen: ${item.name}!`} : gemGift(3);
+  }
+  if (day.big) {
+    // Pet things one week, clothes the next. The clothes of the fifth day, still to come, are skipped over.
+    const skip = pos <= ITEM_DAY ? 1 : 0;
+    const order = week % 2 ? ['clothes', 'pets'] : ['pets', 'clothes'];
+    const big = order.map(group => shutIn(group)[group === 'clothes' ? skip : 0]).find(Boolean) || coinGift(5);
+    const extra = [starGift(day.stars), gemGift(3)];
+    return {name: big.name, text: `Yedinci gün hediyesi: ${tr(big.name)}!`, pic: big.pic, extra,
+      give: () => { big.give(); extra.forEach(g => g.give()); }};
+  }
+  return day.gems ? gemGift(day.gems) : starGift(day.stars);
 }
-function wheel() {
+const extras = prize => prize.extra ? `<span class="extras">${prize.extra.map(g => `<span>${g.pic}${g.amount}</span>`).join('')}</span>` : '';
+function giftPath() {
+  // A week finished today stays ticked until tomorrow.
+  const full = !canClaim() && save.stamps && save.stamps % WEEK === 0;
+  const pos = full ? WEEK : (save.stamps || 0) % WEEK, week = Math.floor((save.stamps || 0) / WEEK);
+  return `<div class="giftpath">${DAILY_PLAN.map((day, i) => {
+    const got = i < pos, prize = got ? null : dailyPrize(i, pos, week);
+    const state = got ? ' got' : i === pos ? (canClaim() ? ' now' : ' next') : '';
+    return `<div class="gifttile${state}${day.big ? ' big7' : ''}"><em>${got ? '✓' : i + 1}</em><b role="img" aria-label="${tr(got ? 'Hediye' : prize.name || 'Hediye')}">${got ? art('gift') : prize.pic}</b><small>${got ? '' : prize.amount || extras(prize)}</small></div>`;
+  }).join('')}</div>`;
+}
+function dailyGift() {
   run = null;
-  screen(`<h2>Günlük Çark</h2><div class="wheelbox"><i class="pointer"></i>${wheelDrawing()}</div>
-    ${calendar()}<div class="bubble" id="note">${canSpin() ? 'Çevir bakalım!' : 'Bugünkü hediyeni aldın. Yarın yine gel.'}</div>
-    ${canSpin() ? '<button class="big" id="spin">Çevir!</button>' : '<button class="big" id="hub">Ana sayfa</button>'}<button class="quiet" id="tasks">Günün görevleri</button>`, 'party');
+  screen(`<h2>Günlük Hediye</h2>${giftPath()}<div class="bubble" id="note">${canClaim() ? 'Bugünkü hediyen hazır!' : 'Bugünkü hediyeni aldın. Yarın yine gel.'}</div>
+    ${canClaim() ? '<button class="big" id="claim">Hediyeni al</button>' : '<button class="big" id="hub">Ana sayfa</button>'}<button class="quiet" id="tasks">Günün görevleri</button>`, 'party');
   on('tasks', tasks);
   if ($('hub')) return on('hub', start);
-  on('spin', () => {
-    if (!canSpin()) return;
-    const n = Math.floor(Math.random() * PRIZES.length), prize = PRIZES[n];
-    let text;
-    if (prize.gift) {
-      const closed = WARDROBE.filter(item => !owns(item));
-      const item = closed[Math.floor(Math.random() * closed.length)];
-      if (item) { save.owned = [...(save.owned || []), item.slot + ':' + item.id]; text = `Sürpriz hediye: ${item.name}!`; }
-      else { save.gems = (save.gems || 0) + 3; text = 'Sürpriz: 3 elmas!'; }
-    } else if (prize.gems) { save.gems = (save.gems || 0) + prize.gems; text = `${prize.gems} elmas kazandın!`; }
-    else { save.stars += prize.stars; text = `${prize.stars} yıldız kazandın!`; }
-    save.spunOn = today(); save.stamps = (save.stamps || 0) + 1;
-    if (save.stamps % WEEK === 0) {
-      const big = drawPrize(Math.random() * .23); big.give(); save.gems = (save.gems || 0) + 3;
-      text = `Yedinci gün hediyesi: ${tr(big.name)}!`;
-    }
-    store();
-    $('spin').remove();
-    $('wheel').style.transform = `rotate(${1800 - n * 45}deg)`;
-    for (let i = 0; i < 18; i++) setTimeout(() => sfx('tap'), i * i * 9);
-    later(() => {
-      screen(`<h2>Tebrikler!</h2>${chefs('wave')}<div class="bubble">${text}</div><button class="big" id="hub">Ana sayfa</button>`, 'party');
-      sfx('yay'); confetti(); on('hub', start);
-    }, calm() ? 300 : 3300);
+  on('claim', () => {
+    if (!canClaim()) return;
+    const pos = (save.stamps || 0) % WEEK, week = Math.floor((save.stamps || 0) / WEEK);
+    const prize = dailyPrize(pos, pos, week);
+    prize.give();
+    save.spunOn = today(); save.stamps = (save.stamps || 0) + 1; store();
+    const after = save.stamps % WEEK, tomorrow = dailyPrize(after, after, Math.floor(save.stamps / WEEK));
+    screen(`<h2>Tebrikler!</h2><div class="prize">${prize.pic}</div><div class="bubble">${prize.text}</div>${extras(prize)}${chefs('wave')}${nextRow('Yarın:', [tomorrow])}<button class="big" id="hub">Ana sayfa</button>`, 'party');
+    settle(); sfx('yay'); confetti(); on('hub', start);
   });
 }

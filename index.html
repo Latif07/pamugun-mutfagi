@@ -137,21 +137,21 @@ function start() {
       <div class="stagehome">
         ${thought()}
         <button class="petswap" id="petswap" aria-label="Hayvanımı değiştir">${art('paw')}</button>
-        <button class="surprise" id="surprise" aria-label="Sürpriz kutular">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button>
-        <button class="gachabtn" id="gachabtn" aria-label="Hediye makinesi">${art('gachamachine')}${tokens() >= SPIN_COST && !pulledToday() ? '<i>!</i>' : ''}</button>
+        <button class="surprise" id="surprise" aria-label="Tatlı kutusu">${art('boxred')}${freeBoxes() ? `<i>${freeBoxes()}</i>` : ''}</button>
+        <button class="gachabtn" id="gachabtn" aria-label="Hediye makinesi">${art('token')}${tokens() >= SPIN_COST && !pulledToday() ? '<i>!</i>' : ''}</button>
         ${chefs('wave', '', 'beyza')}
         <p class="yum" id="yum" hidden></p>
         ${feast()}
         <div class="stickers">${got}</div>
       </div>
-      <nav class="side">${item('daily', 'wheel', 'Çark', canSpin() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}</nav>
+      <nav class="side">${item('daily', 'gift', 'Hediye', canClaim() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}</nav>
     </div>
     <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${petPicture()} Pamuk'u besle${catIsHungry() ? `<i class="badge">${PETS[myPet()].call}</i>` : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
     <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
   on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('explore', () => { sfx('plop'); explore(); }); on('workshop', workshop); on('garden', () => garden()); on('album', openAlbum); on('pairs', games);
-  on('wardrobe', () => closet()); on('daily', wheel); on('store', () => shop()); on('petswap', () => shop('pets'));
+  on('wardrobe', () => closet()); on('daily', dailyGift); on('store', () => shop()); on('petswap', () => shop('pets'));
   on('lang', () => { save.lang = isEnglish() ? 'tr' : 'en'; store(); start(); });
 }
 // Every place to visit, on one screen with big buttons, so the home screen stays calm.
