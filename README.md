@@ -3,7 +3,7 @@
 Çocuklar için küçük bir yemek yapma oyunu. Beyza ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Türkçe ve İngiliz İngilizcesi. Reklam, gerçek parayla satın alma ve veri toplama yoktur; ilerleme yalnız cihazda saklanır.
 
 ## Neler var
-- **Mutfaklar:** Türk Mutfağı, Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
+- **Mutfaklar:** Türk Mutfağı, Yöresel Tatlar (aşure, lahmacun, gözleme), Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
 - **Yerler** (ana ekranda **Gezinti**): Pazar, Bakkal, Paket Servis, Piknik, Kamp, Tatlıcı, Bayram.
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
 - **Karakterler:** yemeğe Beyza, Yunus, Baba ya da Anne yardım eder; karıştırır, yer, el sallar.
@@ -29,6 +29,7 @@
 - **Günün görevleri** (Günlük Hediye ekranında): her gün üç küçük görev, hepsi yapılınca 3 elmas.
 - **Pamuk'a banyo** (kedi ekranında): sabunla, durula, kurula.
 - **Kaç tane?** (Oyunlar'da): sayma oyunu; Anne-Baba Köşesi'nde Zor seçilirse 10'a kadar.
+- **İyilik Ağacı** (Gezinti ekranında): her gün evde yapılacak küçük bir iyilik; "Yaptım" denince ağaçta yaprak açar, ödül verilmez.
 - **Rozetlerim** (Albümüm'de): sekiz rozet, yapılanlara göre dolar.
 - **Paket Servis:** sipariş götürerek ve yemek yaparak oyun içi altın kazanılır, altınla eve yemek söylenir (gerçek para yok).
 - **Dekor ve eşleştirme oyunu.**
@@ -49,6 +50,7 @@ Sesli okuma cihazın kendi sesini kullanır; internetsiz okuması için cihazda 
 | `fx.js` | Sahneler, kaplar, hareket ve ses efektleri |
 | `modes.js`, `play.js` | Pazar, dekor, bakkal, eşleştirme ve ek yemekler |
 | `life.js`, `closet.js` | Kedi, mola, Anne-Baba Köşesi, dolap ve günlük hediye |
+| `deeds.js`, `gizlilik.html` | İyilik Ağacı ve gizlilik sayfası |
 | `touch.js` | Dokunma: ad söyleme, gülme, daireyle karıştırma |
 | `i18n.js` | İngilizce metinler |
 | `style.css` | Görünüm |
@@ -57,7 +59,7 @@ Sesli okuma cihazın kendi sesini kullanır; internetsiz okuması için cihazda 
 
 ## Sırada
 - Android uygulaması
-- Yöresel yemekler
+- Daha fazla yöresel yemek
 
 ## Kontrol edilmesi gerekenler
 - İftar duası, [Diyanet Hadislerle İslam](https://hadislerleislam.diyanet.gov.tr/sayfa.php?CILT=2&SAYFA=428) sayfasıyla yalnız arama özeti üzerinden karşılaştırıldı; sayfadan harf harf kontrol edilmeli. Bu Diyanet onayı değildir.

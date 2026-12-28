@@ -49,6 +49,7 @@
 <script src="names.js"></script>
 <script src="secrets.js"></script>
 <script src="shop.js"></script>
+<script src="deeds.js"></script>
 <script>
 const DISHES = [
  {id:'soup',name:'Mercimek Çorbası',icon:'soup',steps:[['add','oil','Tencereye yağ koyalım'],['add','onion','Soğanı ekleyelim'],['tap','spoon','Soğanı kavuralım',4],['add','lentil','Şimdi kırmızı mercimek'],['add','water','Su ekleyelim'],['add','salt','Biraz tuz'],['tap','spoon','Karıştır!',8],['cook','fire',"Yeşil yere gelince DUR'a bas"]]},
@@ -65,16 +66,20 @@ const DISHES = [
  {id:'hummus',name:'Humus',country:'Filistin · Lübnan · Suriye',about:'Humus, Arapçada “nohut” anlamına gelir.',icon:'hummus',steps:[['add','chickpea','Haşlanmış nohut'],['add','tahini','Tahin ekle'],['add','lemon','Limon sıkalım'],['add','garlic','Biraz sarımsak'],['tap','spoon','Ez, karıştır!',10],['add','oil','Üstüne zeytinyağı']]},
  {id:'plov',name:'Özbek Pilavı',country:'Özbekistan · Tacikistan',about:"Özbekistan'da pilav, düğünlerde büyük kazanlarda pişer.",icon:'plov',steps:[['add','oil','Kazana yağ'],['add','meat','Eti koyalım'],['add','onion','Soğan ekle'],['add','carrot','Bol havuç'],['add','rice','Pirinç ekle'],['add','water','Su ekle'],['cook','fire','Suyunu çekince al']]}
 ];
-DISHES.push(...EXTRA_DISHES);
+DISHES.push(...EXTRA_DISHES,
+ {id:'asure',name:'Aşure',country:'Muharrem ayında',about:'Aşure, Muharrem ayında pişirilip komşularla paylaşılır.',icon:'asure',ware:'pot',steps:[['add','wheat','Buğdayı koyalım'],['add','water','Su ekle'],['add','chickpea','Nohut ekle'],['add','sugar','Şeker ekle'],['tap','spoon','Karıştır!',8],['cook','fire','Kıvam alınca al'],['add','walnut','Üstüne ceviz'],['add','pomegranate','Nar serpelim']]},
+ {id:'lahmacun',name:'Lahmacun',country:'Güneydoğu Anadolu',about:'Lahmacun en çok Güneydoğu illerimizin fırınlarıyla bilinir.',icon:'lahmacun',ware:'bowl',steps:[['add','flour','Un koyalım'],['add','water','Ilık su'],['tap','hands','Hamuru yoğur!',8],['tap','roll','İncecik aç!',6],['add','meat','Kıymayı yayalım'],['add','tomato','Domates ekle'],['add','parsley','Maydanoz'],['cook','fire','Fırından tam zamanında al']]},
+ {id:'gozleme',name:'Gözleme',country:'Anadolu',about:'Gözleme, Anadolu’da sac üstünde pişirilir.',icon:'gozleme',ware:'pan',steps:[['add','flour','Un koyalım'],['add','water','Ilık su'],['tap','hands','Hamuru yoğur!',8],['tap','roll','Oklavayla aç!',7],['add','cheese','Peynir koyalım'],['add','parsley','Maydanoz'],['cook','fire','İki yüzü kızarınca al']]});
 const CUISINES = [
   {id:'turkish',name:'Türk Mutfağı',icon:'tulip',dishes:['soup','manti','kofte','borek','menemen','sutlac']},
+  {id:'regional',name:'Yöresel Tatlar',icon:'basket',dishes:['asure','lahmacun','gozleme']},
   {id:'world',name:'Dünya Sofraları',icon:'globe',dishes:['couscous','koshari','nasi','hummus','plov']},
   {id:'ramadan',name:'Ramazan Özel',icon:'lantern',dishes:['soup','pide','gullac','borek','menemen'],sahur:['menemen']},
 ];
 // Ramadan 2027 window used only to highlight the special card; not yet checked against Diyanet's calendar.
 const inRamadan = () => { const now = new Date(); return now >= new Date(2027, 1, 8) && now < new Date(2027, 2, 9); };
 const EXTRAS = ['strawberry','banana','sock','ball','corn','grape'];
-const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Süt mısır','grape':'Üzüm','date':'Hurma','olive':'Zeytin','meat':'Kıyma','rice':'Pirinç','carrot':'Havuç','chickpea':'Nohut','lemon':'Limon','garlic':'Sarımsak','yogurt':'Yoğurt','tahini':'Tahin','pasta':'Makarna','semolina':'Kuskus','bread':'Ekmek içi'};
+const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Süt mısır','grape':'Üzüm','date':'Hurma','olive':'Zeytin','meat':'Kıyma','rice':'Pirinç','carrot':'Havuç','chickpea':'Nohut','lemon':'Limon','garlic':'Sarımsak','yogurt':'Yoğurt','tahini':'Tahin','pasta':'Makarna','semolina':'Kuskus','bread':'Ekmek içi','wheat':'Buğday'};
 const label = (dish, icon) => icon === 'bread' && (dish.id === 'sandwich' || dish.id === 'toast') ? 'Ekmek' : dish.id === 'gullac' && icon === 'sheet' ? 'Güllaç yaprağı' : dish.id === 'plov' && icon === 'meat' ? 'Et' : NAMES[icon];
 const NEIGHBOURS = [['auntie','Reyhan Teyze'],['grandpa','Şaban Dede'],['grandpa2','Hüseyin Dede'],['abla','Zeynep Abla']];
 const STICKERS = ['moon','star','lantern','mosque','tulip','cat','gift','teapot'];
@@ -157,7 +162,8 @@ function start() {
 // Every place to visit, on one screen with big buttons, so the home screen stays calm.
 function explore() {
   run = null;
-  screen(`<h2>Nereye gidelim?</h2><div class="explore">${menuButton('shop', 'basket', 'Pazar')}${menuButton('grocer', 'stall', 'Bakkal')}${menuButton('paket', 'scooter', 'Paket', '', coins())}${PLACES.map(p => menuButton('pl-' + p.id, p.icon, p.name)).join('')}</div>`);
+  screen(`<h2>Nereye gidelim?</h2><div class="explore">${menuButton('shop', 'basket', 'Pazar')}${menuButton('grocer', 'stall', 'Bakkal')}${menuButton('paket', 'scooter', 'Paket', '', coins())}${PLACES.map(p => menuButton('pl-' + p.id, p.icon, p.name)).join('')}${menuButton('deeds', 'tulip', 'İyilik Ağacı', deedDoneToday() ? '' : ' ready')}</div>`);
+  on('deeds', deeds);
   on('shop', market); on('grocer', () => grocer()); on('paket', delivery);
   PLACES.forEach(p => on('pl-' + p.id, () => { sfx('plop'); menu(p); }));
 }
@@ -237,7 +243,7 @@ function step() {
     });
   }
 }
-const SWEET = ['gullac', 'sutlac', 'baklava', 'icecream', 'parfait', 'cookie', 'pancake', 'crepe', 'fruit'];
+const SWEET = ['asure', 'gullac', 'sutlac', 'baklava', 'icecream', 'parfait', 'cookie', 'pancake', 'crepe', 'fruit'];
 function served() {
   const sides = SWEET.includes(run.dish.id) ? [['water','Su'],['milk','Süt'],['fruit','Meyve'],['walnut','Ceviz']] : [['bread','Ekmek'],['water','Su'],['olive','Zeytin'],['salad','Salata'],['cheese','Peynir']];
   const items = run.ramadan ? [['date','Hurma'], ...sides.filter(x => x[0] !== 'bread')] : sides;
