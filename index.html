@@ -214,7 +214,9 @@ function step() {
   } else if (type === 'tap') {
     let n = 0;
     const stirs = icon === 'spoon';
-    screen(head + `<button class="big" id="t">${art(icon)} <span id="n">0</span>/${count}</button>${stirs ? '<p>Parmağınla tencerede daire çiz ya da düğmeye dokun</p>' : ''}`, 'cook');
+    const rub = {hands: ['y', 'Parmağını hamurun üstünde aşağı yukarı sür ya da düğmeye dokun'], roll: ['x', 'Parmağını sağa sola sürerek yuvarla ya da düğmeye dokun']}[icon];
+    const hint = stirs ? 'Parmağınla tencerede daire çiz ya da düğmeye dokun' : rub?.[1];
+    screen(head + `<button class="big" id="t">${art(icon)} <span id="n">0</span>/${count}</button>${hint ? `<p>${hint}</p>` : ''}`, 'cook');
     const stirOnce = () => {
       if (n >= count) return;
       n++; $('n').textContent = n; beep(400 + n * 40);
@@ -223,6 +225,7 @@ function step() {
     };
     on('t', stirOnce);
     if (stirs) circleToStir($('pot'), stirOnce);
+    if (rub) rubToWork($('pot'), rub[0], stirOnce);
   } else {
     let pos = 0, dir = 1, stopped = false, missed = 0;
     screen(head + `<div class="bar"><i class="go" style="left:${save.hard ? 55 : 45}%;width:${save.hard ? 28 : 44}%;background:#7bc67b">✓</i><i id="mark" style="width:14px;background:#c0392b"></i></div><button class="big" id="stop">${art(icon)} DUR!</button>`, 'cook');

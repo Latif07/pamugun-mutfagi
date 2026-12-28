@@ -32,7 +32,8 @@
 - **Rozetlerim** (Albümüm'de): sekiz rozet, yapılanlara göre dolar.
 - **Paket Servis:** sipariş götürerek ve yemek yaparak oyun içi altın kazanılır, altınla eve yemek söylenir (gerçek para yok).
 - **Dekor ve eşleştirme oyunu.**
-- **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği.
+- **Anne-Baba Köşesi:** güvenlik, alerji ve oruç notları, Kolay / Zor seçeneği, oyunu kodla yedekleme ve geri yükleme.
+- **Parmak hareketleri:** daire çizerek karıştır, aşağı yukarı yoğur, sağa sola rulo yap (düğme de çalışır).
 
 ## Çalıştırma
 - **İnternetten:** https://latif07.github.io/pamugun-mutfagi/ adresini açıp tarayıcı menüsünden **Ana ekrana ekle** (ya da **Uygulamayı yükle**) deyin. Bir kez açıldıktan sonra internetsiz de çalışır; internet varken kendini günceller.

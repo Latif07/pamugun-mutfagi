@@ -42,3 +42,21 @@ function circleToStir(pot, onStir) {
   });
   ['pointerup', 'pointercancel'].forEach(type => pot.addEventListener(type, () => { last = null; }));
 }
+
+// Kneading and rolling: every stroke back or forth across the bowl counts as one.
+const STROKE = 40;
+function rubToWork(pot, axis, onStroke) {
+  const at = e => axis === 'x' ? e.clientX : e.clientY;
+  let from = null, way = 0;
+  pot.classList.add('stirrable');
+  pot.addEventListener('pointerdown', e => { from = at(e); way = 0; try { pot.setPointerCapture(e.pointerId); } catch (x) {} });
+  pot.addEventListener('pointermove', e => {
+    if (from === null) return;
+    const moved = at(e) - from, to = Math.sign(moved);
+    // Going on the same way only moves the turning point along.
+    if (to === way) { from = at(e); return; }
+    if (Math.abs(moved) < STROKE) return;
+    way = to; from = at(e); onStroke();
+  });
+  ['pointerup', 'pointercancel'].forEach(type => pot.addEventListener(type, () => { from = null; }));
+}

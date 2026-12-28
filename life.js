@@ -89,10 +89,52 @@ function parents() {
     <p><b>Gizlilik:</b> Reklam ve satın alma yok. İlerleme yalnız bu cihazda saklanır.</p></div>
     <p><b>Zorluk:</b></p><div class="levels"><button class="quiet${save.hard ? '' : ' used'}" id="easy">Kolay</button><button class="quiet${save.hard ? ' used' : ''}" id="hard">Zor</button></div>
     <p><b>Seslendirme:</b></p><div class="levels"><button class="quiet${save.voice ? '' : ' used'}" id="voiceoff">Kapalı</button><button class="quiet${save.voice ? ' used' : ''}" id="voiceon">Açık</button></div>
+    <p><b>Yedek:</b></p><div class="levels"><button class="quiet" id="backup">Yedek al</button><button class="quiet" id="restore">Geri yükle</button></div>
     <button class="big" id="hub">Geri</button>`, 'cook');
+  on('backup', backupScreen); on('restore', restoreScreen);
   on('voiceoff', () => { save.voice = false; store(); say(''); parents(); });
   on('voiceon', () => { save.voice = true; store(); parents(); });
   on('easy', () => { save.hard = false; store(); parents(); });
   on('hard', () => { save.hard = true; store(); parents(); });
   on('hub', start);
+}
+
+// ---------- Backup: the whole saved game as one code to copy somewhere safe ----------
+const BACKUP_MARK = 'BEYZA1.';
+const backupCode = () => BACKUP_MARK + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(save))));
+// Returns the saved game inside a code, or null. Angle brackets are dropped so a pasted code cannot add markup.
+function readBackup(code) {
+  try {
+    const text = code.replace(/\s/g, '');
+    if (!text.startsWith(BACKUP_MARK)) return null;
+    const bytes = Uint8Array.from(atob(text.slice(BACKUP_MARK.length)), c => c.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder().decode(bytes), (key, value) => typeof value === 'string' ? value.replace(/[<>]/g, '') : value);
+    return typeof data?.day === 'number' ? data : null;
+  } catch (e) { return null; }
+}
+function backupScreen() {
+  screen(`<h2>Yedek al</h2><p>Bu kodu kopyalayıp kendine mesaj olarak gönder ya da bir nota yapıştır.</p>
+    <textarea class="backupcode" id="code" readonly>${backupCode()}</textarea><p id="note" data-quiet></p>
+    <button class="big" id="copy">Kopyala</button><button class="quiet" id="back">Geri</button>`, 'cook');
+  on('copy', async () => {
+    $('code').select();
+    let copied = false;
+    try { await navigator.clipboard.writeText($('code').value); copied = true; } catch (e) { try { copied = document.execCommand('copy'); } catch (x) {} }
+    $('note').textContent = tr(copied ? 'Kopyalandı.' : 'Kopyalanamadı. Kodu seçip elle kopyala.');
+  });
+  on('back', parents);
+}
+function restoreScreen() {
+  screen(`<h2>Geri yükle</h2><p>Yedek kodunu buraya yapıştır. Şimdiki oyunun yerine yedek gelir.</p>
+    <textarea class="backupcode" id="code" aria-label="Yedek kodu"></textarea><p id="note" data-quiet></p>
+    <button class="big" id="load">Yedeği yükle</button><button class="quiet" id="back">Geri</button>`, 'cook');
+  let sure = false;
+  $('code').oninput = () => { sure = false; $('note').textContent = ''; };
+  on('load', () => {
+    const data = readBackup($('code').value);
+    if (!data) return $('note').textContent = tr('Bu kod okunamadı.');
+    if (!sure) { sure = true; return $('note').textContent = tr('Emin misin? Yüklemek için bir kez daha dokun.'); }
+    save = data; store(); location.reload();
+  });
+  on('back', parents);
 }
