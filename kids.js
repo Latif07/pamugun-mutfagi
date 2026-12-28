@@ -103,10 +103,12 @@ function kid(who, pose = 'hold') {
   const [rx, ry] = style === 'man' ? [2.8, 3.5] : [3.4, 4.3];
   const eyes = pose === 'tired'
     ? line('M29 55q5 3.500 10 0M61 55q5 3.500 10 0', KID_INK, 2)
+    : pose === 'happy' ? line('M28.500 56q5.500-7 11 0M60.500 56q5.500-7 11 0', KID_INK, 2.4)
     : `<g class="eyes">${kidEye(34, 54, rx, ry)}${kidEye(66, 54, rx, ry)}</g>`;
   const glasses = pick('glasses') === 'round' ? `<g fill="none" stroke="#6b78b4" stroke-width="1.8"><circle cx="34" cy="54" r="8"/><circle cx="66" cy="54" r="8"/><path d="M42 53q8-4 16 0M26 52l-9-3M74 52l9-3"/></g>` : '';
   const mouth = pose === 'tired' ? line('M47.500 64q2.500-2 5 0', '#c4525a', 1.6)
     : pose === 'hold' ? bare(oval(50, 59.500, 1.800, 1.900, '#c8656a'))
+    : pose === 'happy' ? shape('M43 58q7 2 14 0q-1 9-7 9t-7-9z', '#e0707a')
     : pose === 'eat' ? `<g class="chomp">${oval(50, 62, 3.400, 3.600, '#e0707a')}</g>`
     : shape('M47.500 59q2.500 .800 5 0q-.400 3.600-2.500 3.600t-2.500-3.600z', '#e0707a');
   const blush = [26.500, 73.500].map(x => `<g stroke="none">${oval(x, 63, 4.800, 4.200, '#f99ca2')}</g>`).join('');

@@ -162,6 +162,38 @@ function oops(target, text, wanted) {
   setTimeout(() => el.remove(), 1800);
 }
 
+// Three bites at the eater's mouth with crumbs, then a happy face and floating hearts.
+const BITE = 420;
+function munch(eater, icon) {
+  const show = pose => { if (eater.isConnected) eater.innerHTML = figure('beyza', pose); };
+  show('eat');
+  const box = eater.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height * .68;
+  const size = box.width * .42;
+  const food = calm() ? null : fxNode(art(icon, size), 'bitefood', x - size / 2, y - size / 2);
+  [0, 1, 2].forEach(bite => setTimeout(() => {
+    if (!eater.isConnected) return food?.remove();
+    sfx('munch');
+    if (!food) return;
+    food.style.transform = `scale(${[.8, .55, .3][bite]})`;
+    for (let i = 0; i < 5; i++) {
+      const crumb = fxNode('', 'crumb', x + (i - 2) * 9, y);
+      crumb.style.setProperty('--x', (i - 2) * 14 + 'px');
+      setTimeout(() => crumb.remove(), 600);
+    }
+  }, bite * BITE));
+  setTimeout(() => {
+    food?.remove();
+    if (!eater.isConnected) return;
+    show('happy'); sfx('yay');
+    if (calm()) return;
+    for (let i = 0; i < 6; i++) {
+      const heart = fxNode(art('heart', 18 + (i % 3) * 7), 'heartfx', x + (i - 2.5) * box.width * .13, box.top + box.height * .3);
+      heart.style.animationDelay = i * 90 + 'ms';
+      setTimeout(() => heart.remove(), 1700);
+    }
+  }, 3 * BITE);
+}
+
 // ---------- Sounds ----------
 const LOUDNESS = .4;
 let audio = null;
@@ -188,6 +220,7 @@ const SOUNDS = {
   oops: () => tone(230, {to: 150, len: .28, type: 'triangle'}),
   meow: () => { tone(620, {to: 920, len: .18, type: 'triangle'}); tone(920, {at: .17, to: 520, len: .32, type: 'triangle'}); },
   yay: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, {at: i * .11, len: .3, type: 'triangle'})),
+  munch: () => { tone(190, {to: 90, len: .09, type: 'square', vol: .09}); tone(320, {at: .1, to: 140, len: .08, type: 'triangle'}); },
   chime: () => [523, 659, 784].forEach((f, i) => tone(f, {at: i * .18, len: .6})),
 };
 function sfx(name) { SOUNDS[name](); }

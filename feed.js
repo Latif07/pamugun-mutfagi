@@ -31,14 +31,14 @@ function giveFood(plate, icon) {
     if (!eater.isConnected) return;
     taskDone('beyza'); addToken();
     save.plates = waiting().filter(p => p !== icon); store();
-    eater.innerHTML = figure('beyza', 'eat'); sfx('yay'); sparkle(eater, 8);
+    munch(eater, icon);
     const full = ++bites >= FULL_AFTER;
     if (full) fullSince = Date.now();
     yum(full ? 'Doydum, Elhamdülillah!' : bites === 1 ? 'Bismillah... Ham ham!' : 'Ham ham! Çok güzel.');
-    setTimeout(() => { eater.innerHTML = figure('beyza', 'wave'); eater.classList.remove('busy'); }, 1600);
+    setTimeout(() => { eater.innerHTML = figure('beyza', 'wave'); eater.classList.remove('busy'); }, 2400);
     plate.remove();
     // The next waiting dish then moves onto the table; with none left it says to cook.
-    setTimeout(() => { if (eater.isConnected) { $('settable').parentNode.outerHTML = feast(); bindFeast(); } }, 1700);
+    setTimeout(() => { if (eater.isConnected) { $('settable').parentNode.outerHTML = feast(); bindFeast(); } }, 2500);
   }, 500);
 }
 function bindFeast() {
