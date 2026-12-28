@@ -3,7 +3,7 @@
 Çocuklar için küçük bir yemek yapma oyunu. Beyza ve kedisi Pamuk ile yemek pişirilir, sofra kurulur ve komşuya ikram edilir. Türkçe ve İngiliz İngilizcesi. Reklam, gerçek parayla satın alma ve veri toplama yoktur; ilerleme yalnız cihazda saklanır.
 
 ## Neler var
-- **Mutfaklar:** Türk Mutfağı, Yöresel Tatlar (aşure, lahmacun, gözleme), Dünya Sofraları (Müslüman ülkelerden yemekler) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
+- **Mutfaklar (35 yemek, yerlerdekilerle birlikte):** Türk Mutfağı, Kahvaltı, Yöresel Tatlar, Tatlılar, Dünya Sofraları (Müslüman ülkelerden sekiz yemek) ve özel etkinlik olarak Ramazan (iftar ve sahur sofrası).
 - **Yerler** (ana ekranda **Gezinti**): Pazar, Bakkal, Paket Servis, Piknik, Kamp, Tatlıcı, Bayram.
 - **Pamuk:** her gün acıkır, ona kedi maması hazırlanır.
 - **Karakterler:** yemeğe Beyza, Yunus, Baba ya da Anne yardım eder; karıştırır, yer, el sallar.

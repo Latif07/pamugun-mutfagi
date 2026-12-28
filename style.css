@@ -54,6 +54,7 @@ button:active{transform:translateY(4px) scale(.95)}
 .cuisines{display:flex;flex-direction:column;gap:1rem;width:100%}
 .card.cuisine{flex-direction:row;justify-content:flex-start;gap:1rem;padding:.7rem 1.2rem;font-size:1.5rem;text-align:left}
 .card.turkish{background:linear-gradient(#ffd9cf,#ff9c82)}.card.world{background:linear-gradient(#dcffd0,#8fdc7c)}
+.card.breakfast{background:linear-gradient(#dff2ff,#8ecbf5)}.card.dessert{background:linear-gradient(#ffe0ee,#ff9ec4)}
 .card.ramadan{background:linear-gradient(#5b46a8,#2c1b6b);color:#fff;border-color:#ffd83d}
 .card.cuisine em{display:block;font-style:normal;font-size:1rem;color:#ffd83d}
 .country{font-size:.85rem;font-weight:600;opacity:.75}
@@ -489,3 +490,8 @@ h1,h2{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 5
 .deed{display:flex;align-items:center;gap:.6rem;background:#fffbe9;border:3px solid #f2a65a;border-radius:1.2rem;padding:.6rem 1rem;width:min(100%,24rem);font-size:1.1rem}
 .deed .art{width:3rem;height:3rem;flex:none}
 .card.cuisine.regional{background:linear-gradient(#ffd98a,#f2a23a)}
+/* six kitchens: two to a row, so all of them fit without scrolling */
+.cuisines{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.card.cuisine{flex-direction:column;justify-content:center;text-align:center;padding:.6rem .4rem;font-size:1.2rem;min-height:8.5rem}
+.card.cuisine b .art{width:4.2rem;height:4.2rem}
+@media (orientation:landscape) and (max-height:900px){.cuisines{grid-template-columns:repeat(3,1fr)}.card.cuisine{min-height:6.5rem;font-size:1.05rem}.card.cuisine b .art{width:3rem;height:3rem}}

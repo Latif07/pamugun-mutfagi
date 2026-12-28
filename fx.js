@@ -75,7 +75,7 @@ const COOKWARE = {soup: 'pot', pide: 'bowl', gullac: 'tray', borek: 'board', men
   sutlac: 'pot', couscous: 'pot', koshari: 'pot', nasi: 'pan', hummus: 'bowl', plov: 'pot'};
 const FILLS = {oil: '#f7cb3d', onion: '#eab368', lentil: '#ef7424', water: '#8fd0f5', flour: '#fbeccb', yeast: '#eed9a8', egg: '#f7b42c', milk: '#fffaf0',
   sheet: '#ffe9bd', meat: '#a9503a', rice: '#fdf3d8', carrot: '#f08a2c', chickpea: '#e3b766', yogurt: '#fffdf8',
-  tahini: '#d9b77a', pasta: '#f2c35c', semolina: '#f4cf62', garlic: '#f3e9d2', lemon: '#f4e27a', cheese: '#fff0c4', pepper: '#c4a62e', tomato: '#e2492f'};
+  tahini: '#d9b77a', pasta: '#f2c35c', semolina: '#f4cf62', garlic: '#f3e9d2', lemon: '#f4e27a', cheese: '#fff0c4', pepper: '#c4a62e', tomato: '#e2492f', butter: '#ffe27a', cornflour: '#f6cf4a', kadayif: '#e8b25a', wheat: '#e0b56a'};
 
 function vessel(dishId, added) {
   const kind = COOKWARE[dishId] || DISHES.find(d => d.id === dishId).ware;
