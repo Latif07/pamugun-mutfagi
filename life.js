@@ -87,6 +87,7 @@ function parents() {
     <p><b>Alerji:</b> Tariflerde ceviz, susam (tahin), süt ürünleri, yumurta, buğday ve balık geçiyor.</p>
     <p><b>Oruç:</b> Çocuklar oruçla yükümlü değildir; oyun oruç tutmaya yönlendirmez.</p>
     <p><b>Gizlilik:</b> Reklam ve satın alma yok. İlerleme yalnız bu cihazda saklanır. <a href="gizlilik.html">Gizlilik sayfası</a></p></div>
+    <div class="levels"><button class="quiet" data-feedback>Yorum yaz</button></div>
     <p><b>Zorluk:</b></p><div class="levels"><button class="quiet${save.hard ? '' : ' used'}" id="easy">Kolay</button><button class="quiet${save.hard ? ' used' : ''}" id="hard">Zor</button></div>
     <p><b>Seslendirme:</b></p><div class="levels"><button class="quiet${save.voice ? '' : ' used'}" id="voiceoff">Kapalı</button><button class="quiet${save.voice ? ' used' : ''}" id="voiceon">Açık</button></div>
     <p><b>Yedek:</b></p><div class="levels"><button class="quiet" id="backup">Yedek al</button><button class="quiet" id="restore">Geri yükle</button></div>
