@@ -88,8 +88,10 @@ const CUISINES = [
   {id:'world',name:'Dünya Sofraları',icon:'globe',dishes:['couscous','tajin','koshari','hummus','falafel','biryani','plov','nasi']},
   {id:'ramadan',name:'Ramazan Özel',icon:'lantern',dishes:['soup','pide','gullac','borek','menemen'],sahur:['menemen']},
 ];
-// Ramadan 2027 window used only to highlight the special card; not yet checked against Diyanet's calendar.
-const inRamadan = () => { const now = new Date(); return now >= new Date(2027, 1, 8) && now < new Date(2027, 2, 9); };
+// First day of Ramadan, first day of Eid and the day after Eid, as [year, month - 1, day], from Diyanet's calendar. Add the next year's every year.
+const RAMADANS = [[[2027, 1, 8], [2027, 2, 9], [2027, 2, 12]]];
+const between = (from, to) => { const now = new Date(); return RAMADANS.some(r => now >= new Date(...r[from]) && now < new Date(...r[to])); };
+const inRamadan = () => between(0, 1), inEid = () => between(1, 2);
 const EXTRAS = ['strawberry','banana','sock','ball','corn','grape'];
 const NAMES = {'onion':'Soğan','lentil':'Mercimek','water':'Su','salt':'Tuz','flour':'Un','yeast':'Maya','egg':'Yumurta','nigella':'Çörek otu','milk':'Süt','sugar':'Şeker','sheet':'Yufka','walnut':'Ceviz','pomegranate':'Nar','cheese':'Peynir','parsley':'Maydanoz','oil':'Zeytinyağı','pepper':'Biber','tomato':'Domates','strawberry':'Çilek','banana':'Muz','sock':'Çorap','ball':'Top','corn':'Süt mısır','grape':'Üzüm','date':'Hurma','olive':'Zeytin','meat':'Kıyma','rice':'Pirinç','carrot':'Havuç','chickpea':'Nohut','lemon':'Limon','garlic':'Sarımsak','yogurt':'Yoğurt','tahini':'Tahin','pasta':'Makarna','semolina':'Kuskus','bread':'Ekmek içi','wheat':'Buğday','sesame':'Susam','butter':'Tereyağı','cornflour':'Mısır unu','kadayif':'Kadayıf','spice':'Baharat'};
 const label = (dish, icon) => icon === 'bread' && (dish.id === 'sandwich' || dish.id === 'toast') ? 'Ekmek' : dish.id === 'gullac' && icon === 'sheet' ? 'Güllaç yaprağı' : dish.id === 'plov' && icon === 'meat' ? 'Et' : NAMES[icon];
@@ -148,7 +150,9 @@ function start() {
   run = null;
   const item = menuButton;
   const got = STICKERS.slice(0, mealCount()).map(k => art(k)).join('');
-  screen(`<h1 translate="no"><em>Beyza's</em> Kitchen</h1>
+  const festive = inRamadan() || inEid();
+  screen(`<h1 translate="no"${festive ? ' class="lit"' : ''}>${festive ? art('lantern') : ''}<span><em>Beyza's</em> Kitchen</span>${festive ? art('lantern') : ''}</h1>
+    ${inEid() ? '<p class="eid">Bayramın mübarek olsun!</p>' : ''}
     <div class="hub">
       <nav class="side">${item('explore', 'globe', 'Gezinti', '', coins())}${item('store', 'stall', 'Dükkan')}${item('wardrobe', 'dress-' + wearing('dress'), 'Dolabım')}${item('garden', 'carrot', 'Bahçe')}</nav>
       <div class="stagehome">
@@ -163,8 +167,9 @@ function start() {
       </div>
       <nav class="side">${item('daily', 'gift', 'Hediye', canClaim() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}</nav>
     </div>
-    <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${petPicture()} Pamuk'u besle${catIsHungry() ? `<i class="badge">${PETS[myPet()].call}</i>` : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button></div>
+    <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${petPicture()} Pamuk'u besle${catIsHungry() ? `<i class="badge">${PETS[myPet()].call}</i>` : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button>${inRamadan() ? `<button class="big ramadan" id="ramadan">${art('lantern')} Ramazan sofrası</button>` : ''}</div>
     <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
+  if (inRamadan()) on('ramadan', () => { sfx('plop'); menu(CUISINES.find(c => c.id === 'ramadan')); });
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
   on('feedcat', catKitchen); on('parents', parents); on('go', cuisines); on('explore', () => { sfx('plop'); explore(); }); on('workshop', workshop); on('garden', () => garden()); on('album', openAlbum); on('pairs', games);

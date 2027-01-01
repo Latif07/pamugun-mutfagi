@@ -65,5 +65,5 @@ Sesli okuma cihazın kendi sesini kullanır; internetsiz okuması için cihazda 
 - İftar duasının okunuşu ve anlamı 1 Ocak 2027'de [Diyanet Hadislerle İslam](https://hadislerleislam.diyanet.gov.tr/sayfa.php?CILT=2&SAYFA=428) sayfasıyla harf harf karşılaştırıldı, aynı çıktı. Kaynak ekranda yazar (Ebû Dâvûd, Sıyâm 22). Bu Diyanet onayı değildir.
 - Duanın İngilizce anlamı bu proje için çevrildi, yayımlanmış bir kaynakla karşılaştırılmadı.
 - İngilizce metinleri ana dili İngilizce olan biri okumadı.
-- Ramazan kartını öne çıkaran 2027 tarihleri Diyanet takvimiyle karşılaştırılmadı.
+- Ramazan'da (8 Şubat – 8 Mart 2027) ana ekranda fenerler ve "Ramazan sofrası" düğmesi, bayramda (9–11 Mart) kutlama çıkar. Tarihler haberlerin aktardığı Diyanet takvimindendir; Diyanet'in kendi sayfasına bakılamadı. Yeni yıl için `index.html` içindeki `RAMADANS` listesine ekleme yapılır.
 - Ses ve oyun gerçek bir tablette denenmedi.
