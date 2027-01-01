@@ -23,6 +23,7 @@
 <main id="main"></main>
 </div>
 <script src="feedback.js" data-app="Beyza's Kitchen" data-adult></script>
+<script src="lt.js" data-kids></script>
 <script src="art.js"></script>
 <script src="i18n.js"></script>
 <script src="kids.js"></script>
@@ -168,7 +169,7 @@ function start() {
       <nav class="side">${item('daily', 'gift', 'Hediye', canClaim() ? ' ready' : '')}${item('pairs', 'cards', 'Oyunlar')}${item('workshop', 'cookie', 'Atölye')}${item('album', 'album', 'Albümüm')}</nav>
     </div>
     <div class="cta"><button class="big alt${catIsHungry() ? ' hungry' : ''}" id="feedcat">${petPicture()} Pamuk'u besle${catIsHungry() ? `<i class="badge">${PETS[myPet()].call}</i>` : ''}</button><button class="big" id="go">${art('soup')} Yemek yap</button>${inRamadan() ? `<button class="big ramadan" id="ramadan">${art('lantern')} Ramazan sofrası</button>` : ''}</div>
-    <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div>`);
+    <div class="foot"><button class="quiet" id="music">${save.music === false ? 'Müzik kapalı' : 'Müzik açık'}</button><button class="quiet" id="lang"><span translate="no">${isEnglish() ? 'Türkçe' : 'English'}</span></button><button class="quiet" id="parents">Anne-Baba Köşesi</button></div><lt-foot></lt-foot>`);
   if (inRamadan()) on('ramadan', () => { sfx('plop'); menu(CUISINES.find(c => c.id === 'ramadan')); });
   showStrollers(true); cycleIdeas(); on('idea', cookIdea); bindFeast();
   on('music', () => { save.music = save.music === false; store(); $('music').textContent = tr(save.music ? 'Müzik açık' : 'Müzik kapalı'); });
