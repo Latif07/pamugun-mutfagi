@@ -62,7 +62,7 @@ Sesli okuma cihazın kendi sesini kullanır; internetsiz okuması için cihazda 
 - Daha fazla yöresel yemek
 
 ## Kontrol edilmesi gerekenler
-- İftar duası, [Diyanet Hadislerle İslam](https://hadislerleislam.diyanet.gov.tr/sayfa.php?CILT=2&SAYFA=428) sayfasıyla yalnız arama özeti üzerinden karşılaştırıldı; sayfadan harf harf kontrol edilmeli. Bu Diyanet onayı değildir.
+- İftar duasının okunuşu ve anlamı 1 Ocak 2027'de [Diyanet Hadislerle İslam](https://hadislerleislam.diyanet.gov.tr/sayfa.php?CILT=2&SAYFA=428) sayfasıyla harf harf karşılaştırıldı, aynı çıktı. Kaynak ekranda yazar (Ebû Dâvûd, Sıyâm 22). Bu Diyanet onayı değildir.
 - Duanın İngilizce anlamı bu proje için çevrildi, yayımlanmış bir kaynakla karşılaştırılmadı.
 - İngilizce metinleri ana dili İngilizce olan biri okumadı.
 - Ramazan kartını öne çıkaran 2027 tarihleri Diyanet takvimiyle karşılaştırılmadı.
