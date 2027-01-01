@@ -273,7 +273,7 @@ function served() {
 }
 function iftar() {
   if (!run) return;
-  screen(`<h2>${art('mosque')} İftar vakti!</h2>${chefs()}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble" data-quiet>Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><div class="table">${sofra()}<div class="spread">${[...new Set(['date', 'water', ...run.sides])].map(k => art(k)).join('')}${art(run.dish.icon)}</div></div><button class="big" id="eat">Afiyet olsun ${art('date')}</button>`, 'iftar');
+  screen(`<h2>${art('mosque')} İftar vakti!</h2>${chefs()}<p>Büyükler orucunu açarken şu duayı okur:</p><div class="bubble" data-quiet>Allâhümme leke sumtü ve alâ rızkıke eftartü.</div><p><b>Anlamı:</b> Allah'ım! Senin rızan için oruç tuttum ve senin rızkınla orucumu açtım.</p><p class="source" data-quiet>Kaynak: Ebû Dâvûd, Sıyâm 22 (Diyanet, Hadislerle İslam 2/428)</p><div class="table">${sofra()}<div class="spread">${[...new Set(['date', 'water', ...run.sides])].map(k => art(k)).join('')}${art(run.dish.icon)}</div></div><button class="big" id="eat">Afiyet olsun ${art('date')}</button>`, 'iftar');
   sfx('chime');
   on('eat', eat);
 }
