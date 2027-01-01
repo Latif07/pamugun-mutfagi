@@ -7,6 +7,7 @@ const EN = {
   'Selamün aleyküm! Bugün ne yapalım?': 'Assalamu alaikum! What shall we do today?',
   'Miyav! Acıktım!': "Miaow! I'm hungry!", 'Yemek yap': 'Cook', 'Pazar': 'Market', 'Mutfağım': 'My kitchen', 'Dolabım': 'My wardrobe', 'Günlük Hediye': 'Daily gift',
   'Anne-Baba Köşesi': "Parents' corner", 'Hangi mutfak?': 'Which kitchen?', 'Türk Mutfağı': 'Turkish kitchen', 'Dünya Sofraları': 'Tables of the world',
+  'Ramazan sofrası': 'Ramadan table', 'Bayramın mübarek olsun!': 'Eid Mubarak!',
   'Ramazan Özel': 'Ramadan special', 'Özel etkinlik': 'Special event', 'Şimdi Ramazan!': "It's Ramadan!", 'Bugün ne pişirelim?': 'What shall we cook today?',
   'Kim yardım etsin?': 'Who will help?', 'Baba': 'Dad', 'Anne': 'Mum', 'Gerçek mutfakta ocak ve bıçak için bir büyüğünü çağır.': 'In a real kitchen, ask a grown-up to help with the hob and knives.',
   'Başlamadan önce ne diyoruz?': 'What do we say before we start?',
