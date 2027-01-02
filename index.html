@@ -324,7 +324,13 @@ function finish(name) {
 function muteIcon() { $('mute').innerHTML = art(save.mute ? 'muted' : 'speaker'); }
 function homeIcon() { $('home').innerHTML = art('home'); }
 $('replay').innerHTML = art('replay');
-on('replay', () => say(spoken, true));
+on('replay', () => {
+  if (!save.mute) return say(spoken, true);
+  // Sound off: the button says why it is quiet and the speaker moves
+  oops(null, 'Ses kapalı. Hoparlöre dokun!', 'speaker');
+  document.querySelector('.toast').style.borderColor = '#ffb020';
+  $('mute').animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 450, iterations: 3});
+});
 on('mute', () => { save.mute = !save.mute; store(); muteIcon(); if (save.mute) say(''); });
 let armed = 0;
 on('home', () => {
